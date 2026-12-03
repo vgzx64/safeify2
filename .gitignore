@@ -6,3 +6,8 @@ __pycache__
 safeify-data/transitions/out/*.npz
 # 31 MB regenerable from the rust_ecosystem mirrors
 safeify-data/transitions/out/git_history_pairs.jsonl
+# 30+ MB regenerable from compiler_result_v3 + the git mirrors
+safeify-data/transitions/out/fix_link_v1.jsonl
+# 20 MB regenerable (construct text sliced from the parent commits)
+safeify-data/transitions/out/fix_link_features_v1.jsonl
+safeify-data/transitions/out/*.log

@@ -1,0 +1,45 @@
+{
+ "rows": 37510,
+ "positives": 390,
+ "links": 62,
+ "ablation_auc": {
+  "text+cat": 0.6332562019615358,
+  "cat_only": 0.5928462887186112,
+  "text_only": 0.6076175623182739
+ },
+ "protocol": "repo-grouped 5-fold CV on the 66 fix-linked crates; per-crate AUC and recall@10%; bootstrap over crates",
+ "model_auc_mean": 0.6332562019615358,
+ "rule_auc_mean": 0.5812857569017683,
+ "auc_diff": [
+  0.05197044505976745,
+  -0.023347916711376603,
+  0.1313053198932645
+ ],
+ "model_recall10_mean": 0.22967514365363828,
+ "rule_recall10_mean": 0.2311502736350796,
+ "recall10_diff": [
+  -0.0014751299814413454,
+  -0.08888632113561987,
+  0.09642674996812432
+ ],
+ "hazard_distribution": {
+  "unsafe_contract": 1464,
+  "raw_deref": 1773,
+  "unchecked_index": 594,
+  "uninit_memory": 937,
+  "ffi_boundary": 741,
+  "raw_ownership": 2178,
+  "unsafe_call": 20396,
+  "raw_memory": 356,
+  "reinterpret": 2373,
+  "unknown": 6466,
+  "manual_capacity": 218,
+  "unsafe_trait": 14
+ },
+ "positives_by_kind": {
+  "fn/0": 12414,
+  "block/0": 24706,
+  "block/1": 303,
+  "fn/1": 87
+ }
+}

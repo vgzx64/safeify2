@@ -123,6 +123,12 @@ The DB is opened read-only. Parent commits come from `ext_commits`, because
 | `hazard_taxonomy.py`, `baseline_hazard.py` + `out/baseline_hazard_v0.1.{json,md}` | 12-class hazard taxonomy and classifier (the working target) |
 | `make_hazard_audit.py`, `score_hazard_agreement.py`, `make_hazard_valid_batches.py`, `hazard_human_eval.py` | rule labels, blind 60-row agreement, 87-row human valid labels, model-vs-human evaluation |
 | `make_hazard_train_batches.py`, `hazard_train_eval.py` + `out/hazard_human_train_v0.1.{json,md}` | 300 blind human hazard train labels and the human-supervised classifier run |
+| `link_constructs.py` + `out/fix_link_v1_stats.json` | P1: fix commit -> unsafe construct linkage over `compiler_result_v3` (448 links, 66 with a positive; output git-ignored, 30+ MB) |
+| `make_fix_link_features.py` + `out/fix_link_features_v1.jsonl` | pre-fix text + structure for the 66 positive-bearing links (37 510 constructs) |
+| `baseline_ranker.py` + `out/ranker_v1.{json,md}`, `out/ranker_v1_holdout.jsonl` | ranker v1: per-crate AUC 0.633 vs 0.581 hazard prior (CI includes 0); feature ablation |
+| `make_holdout_pool.py` + `out/holdout_pool_v1.jsonl`, `_manifest.json` | fresh holdout pool: 149 sites / 32 crates outside every corpus, sha256 manifest |
+| `make_holdout_batches.py`, `adjudication/holdout_v1/` | rubric, 5 blind label batches, a blind second pass over batch 01 |
+| `holdout_eval.py` + `out/holdout_v1.{json,md}` | label reliability (3-class kappa 0.432) and ranker-vs-rule AUC on the holdout |
 | `features_unsafe.py`, `baseline_features.py` + `out/baseline_features_v0.5.{json,md}` | fingerprint features (unsafe API, FFI, pointers, memory shape) for binary classification |
 | `make_agreement_sample.py`, `score_agreement.py` + `adjudication/agreement/` | blind 60-row re-annotation: binary κ 0.96, mechanism κ 0.80 |
 | `adjudication/gate_batches.json` | gate-closing run: 161 queue rows + 170 expansion families |
@@ -374,3 +380,42 @@ split is untouched and is reported only after freeze.
 
 See the [pilot report](../../notes/research/transition-dataset-pilot.md) for the
 counts, audit, examples, and decision.
+
+## P1 fix-commit linkage and the fresh holdout (2026-12-03)
+
+First measurement of the amended Phase 0/1 (review: [plan-review-v0.1.md](../../notes/research/plan-review-v0.1.md),
+results: [p1-fix-link-v0.1.md](../../notes/research/p1-fix-link-v0.1.md)).
+
+`link_constructs.py` reads `rust_ecosystem/compiler_result_v3`, where each
+advisory has a vulnerable and a fixed snapshot keyed by the fix commit, and
+labels a construct positive when its vulnerable-state span intersects a line the
+fix deleted or modified. Negatives are the other unsafe constructs in the same
+crate at the same commit.
+
+| quantity | value |
+|---|---:|
+| advisory-commit links attempted / with a vulnerable snapshot | 549 / 448 |
+| links with a positive | 66 (14.7 %) |
+| … with an unsafe-relevant positive | 51 |
+| constructs / positives / negatives | 128 488 / 390 / 128 005 |
+
+Ranker v1 on the 66 positive-bearing links (repo-grouped 5-fold CV, per-crate
+AUC, bootstrap over crates):
+
+| metric | learned | hazard-rule prior | difference (95 % CI) |
+|---|---:|---:|---|
+| per-crate AUC | 0.633 | 0.581 | +0.052 [-0.023, +0.131] |
+| recall@10 % | 0.230 | 0.231 | -0.001 [-0.089, +0.096] |
+
+G1 is not met: the interval includes 0. The fresh holdout (149 sites / 32 crates
+outside every corpus) shows why. Its blind labels are M 56 / N 77 / Y 10 / U 6,
+the 3-class annotator kappa is **0.432** (Y-vs-rest 0.609; the M/N boundary is
+the unstable axis), and the fix-link ranker does not transfer to remediation
+class (Y+M vs N AUC 0.386 vs the rule verdict's 0.477). The rule detector
+abstains on 93 % of real sites (M 138 / Y 10 / N 1).
+
+Conclusion: fix-link supervision carries weak signal for "which construct was
+fixed" and none for "what should be done here". The target definition, not the
+model, is the binding constraint; the next step is a Y-enriched site sample plus
+an adjudication protocol for M/N, and P2 features that the rules do not already
+contain.

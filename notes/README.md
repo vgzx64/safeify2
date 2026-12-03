@@ -13,6 +13,8 @@ Working notes for the dissertation and the SafeNet experiments.
 
 ## Notes index
 
+### Current notes (active, frozen, draft, provisional, planned)
+
 | Note | Status | Scope |
 |---|---|---|
 | [nirm3/README.md](nirm3/README.md) | Active | NIRM 3 scope, Definition of Done, readiness blockers, next actions |
@@ -25,9 +27,17 @@ Working notes for the dissertation and the SafeNet experiments.
 | [research/pair-dataset.md](research/pair-dataset.md) | Active | Pair dataset (separate line; not NIRM 4): sources, construction gates, frozen split, final sizes |
 | [research/research-vectors.md](research/research-vectors.md) | Active | Research directions beyond the SafeNet baseline |
 | [research/synthetic-data-theory.md](research/synthetic-data-theory.md) | Active | Why and how to build synthetic data without a circular evaluation |
-| [research/gnn-coder-evaluation.md](research/historical/gnn-coder-evaluation.md) | Historical | 2026-09-22 evaluation of GNN-Coder as a research candidate |
 | [research/transition-dataset.md](research/transition-dataset.md) | Active | Classification/retrieval dataset plan; `transitions-core` v0.2 frozen |
 | [research/transition-dataset-pilot.md](research/transition-dataset-pilot.md) | Frozen | v0.2 frozen: 433 rows; 8 gates pass; leakage 0; binary target verified (kappa 0.82); M/N not reproducible; one-sided model does not transfer |
+| [research/hazard-classifier-v0.1.md](research/hazard-classifier-v0.1.md) | Active | Hazard taxonomy (12 classes), rule labels, blind human agreement, hazard classifier (0.696 acc / 0.550 macro F1, human-supervised) |
+| [research/plan-review-v0.1.md](research/plan-review-v0.1.md) | Active | Review of the Nov 2026 ML plan: unit = unsafe-site verdicts, five corrections, amended Phase 0/1 and restated gates |
+| [research/p1-fix-link-v0.1.md](research/p1-fix-link-v0.1.md) | Active | P1 fix-commit linkage (448 links, 66 with positives), ranker v1 (AUC 0.633, G1 not met), fresh 149-site holdout, label reliability κ 0.432 |
+
+### Historical notes (provenance only; do not cite as current)
+
+| Note | Status | Scope |
+|---|---|---|
+| [research/gnn-coder-evaluation.md](research/historical/gnn-coder-evaluation.md) | Historical | 2026-09-22 evaluation of GNN-Coder as a research candidate |
 | [research/transition-expansion-v0.3.md](research/historical/transition-expansion-v0.3.md) | Historical | v0.3 draft: 469 audited expansion rows; held-out AUC flat; no high-precision operating point |
 | [research/mechanism-model-v0.1.md](research/historical/mechanism-model-v0.1.md) | Historical | Mechanism taxonomy + first mechanism classifier (139 Y; conditional top-1 0.455) |
 | [research/mechanism-model-v0.2.md](research/historical/mechanism-model-v0.2.md) | Historical | Version-history scale-up (train Y 84 -> 185; conditional top-1 0.636) |
@@ -35,12 +45,10 @@ Working notes for the dissertation and the SafeNet experiments.
 | [research/abstention-v0.1.md](research/historical/abstention-v0.1.md) | Historical | Precision-first abstention: best valid suggestion precision 0.545 vs target 0.80 |
 | [research/pair-ranker-v0.1.md](research/historical/pair-ranker-v0.1.md) | Historical | Auxiliary pair-ranker analysis: hard-negative AUC 0.97 but signal is shallow; near-miss at chance. Not the deliverable |
 | [research/classification-v0.1.md](research/historical/classification-v0.1.md) | Historical | Classifier view (binary/family/mechanism), blind label reliability, hazard-category target proposal |
-| [research/hazard-classifier-v0.1.md](research/hazard-classifier-v0.1.md) | Active | Hazard taxonomy (12 classes), rule labels, blind human agreement, hazard classifier (0.684 acc / 0.519 macro F1 on valid) |
 
 ## Historical material
 
-Historical snapshots have been moved to [`research/historical/`](research/historical/); git history preserves
-them too. Only canonical active, frozen, or draft documents remain in `research/`.
+Historical snapshots live in [`research/historical/`](research/historical/); git history preserves them too. They are listed in the table above and are retained for provenance only — do not cite them as current.
 
 ## Scope of the learned model
 

@@ -37,6 +37,7 @@ the model's job, it is out of scope: bring it back to classification.
 - **safeify-data:** transition and synthetic datasets exist; the frozen real-data split is available.
 - **Pair model:** not trained (separate line; not NIRM 4); see [`notes/research/bert-pair-model.md`](notes/research/bert-pair-model.md).
 - **NIRM 4** (ML warning classification for the hybrid system): not started.
+- **Fix-link supervision (P1, 2026-12-03):** 448 fix-linked advisories → 66 with an unsafe-site positive; ranker v1 per-crate AUC 0.633 vs 0.581 for the hazard-rule prior (CI includes 0, G1 not met). The fresh 149-site holdout is only 7 % `Y` and its M/N axis is not reproducible (κ 0.432), so the target definition is the next blocker. See [`notes/research/p1-fix-link-v0.1.md`](notes/research/p1-fix-link-v0.1.md).
 - **Unsafe-usage classification (this line):** frozen core v0.2 (433 rows) and expanded v0.5 (962 rows, train Y 318). Hazard classifier (12 classes) is the working target: 0.696 accuracy / 0.550 macro F1 against human labels on the frozen valid split (human-supervised, 300 train labels); mechanism classifier is 0.237 macro F1 and stays a conditional second stage. Pair ranker and compiler verification are auxiliary analyses, not deliverables. See [`notes/research/hazard-classifier-v0.1.md`](notes/research/hazard-classifier-v0.1.md).
 
 ## Key documentation
