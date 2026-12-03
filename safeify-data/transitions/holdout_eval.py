@@ -46,12 +46,12 @@ def kappa(x: dict, y: dict) -> tuple[float, float]:
     return po, (po - pe) / (1 - pe) if pe < 1 else 1.0
 
 
-def verdicts() -> dict[str, str]:
+def verdicts(detect: Path = DETECT) -> dict[str, str]:
     """id -> detector rule verdict, from the report that produced the pool."""
     out = {}
-    if not DETECT.exists():
+    if not detect.exists():
         return out
-    for rep in json.loads(DETECT.read_text())["reports"]:
+    for rep in json.loads(detect.read_text())["reports"]:
         path = Path(rep["file"])
         parts = path.parts
         if "src" not in parts:

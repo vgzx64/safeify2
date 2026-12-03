@@ -129,6 +129,10 @@ The DB is opened read-only. Parent commits come from `ext_commits`, because
 | `make_holdout_pool.py` + `out/holdout_pool_v1.jsonl`, `_manifest.json` | fresh holdout pool: 149 sites / 32 crates outside every corpus, sha256 manifest |
 | `make_holdout_batches.py`, `adjudication/holdout_v1/` | rubric, 5 blind label batches, a blind second pass over batch 01 |
 | `holdout_eval.py` + `out/holdout_v1.{json,md}` | label reliability (3-class kappa 0.432) and ranker-vs-rule AUC on the holdout |
+| `make_holdout_pool.py --tag v2 --enrich` + `out/holdout_pool_v2.jsonl`, `_manifest.json` | binary-target sample: 228 fresh sites / 26 crates, site-level Y-enriched quota (Y rate 6.7 % -> 25.0 %) |
+| `make_holdout_batches.py --tag v2`, `adjudication/holdout_v2/` | binary rubric, 6 blind batches, blind second pass over batches 01–02 |
+| `holdout_binary_eval.py` + `out/holdout_v2_binary.{json,md}`, `out/holdout_v1_plus_v2_binary.{json,md}` | binary label reliability (kappa 0.788) and rule/ranker AUC on v2 and v1+v2 |
+| `out/ranker_v1_holdout_v2.jsonl` | P1 ranker scored on the v2 sites (transfer test) |
 | `features_unsafe.py`, `baseline_features.py` + `out/baseline_features_v0.5.{json,md}` | fingerprint features (unsafe API, FFI, pointers, memory shape) for binary classification |
 | `make_agreement_sample.py`, `score_agreement.py` + `adjudication/agreement/` | blind 60-row re-annotation: binary κ 0.96, mechanism κ 0.80 |
 | `adjudication/gate_batches.json` | gate-closing run: 161 queue rows + 170 expansion families |
@@ -416,6 +420,37 @@ abstains on 93 % of real sites (M 138 / Y 10 / N 1).
 
 Conclusion: fix-link supervision carries weak signal for "which construct was
 fixed" and none for "what should be done here". The target definition, not the
-model, is the binding constraint; the next step is a Y-enriched site sample plus
-an adjudication protocol for M/N, and P2 features that the rules do not already
-contain.
+model, was the binding constraint; it was resolved on 2026-12-03 as **binary `Y`
+vs not-`Y`** (holdout v2, below), and P2 features are the next step.
+
+## Binary target and holdout v2 (2026-12-03)
+
+Target (plan-review-v0.1 §3.7): `Y` = a safe `std`/`core` API does the same job
+at the site; `M`/`N` collapse to not-`Y`; `U` is excluded. Sample built with
+`make_holdout_pool.py --tag v2 --enrich`: repos disjoint from v1 and from every
+corpus, 351 files from 60 sampled crates, 784 judged-API sinks, quotas keeping
+228 sites from 26 crates. Site-level enrichment (higher quota for the APIs that
+produced `Y` in v1) raises the `Y` density from 6.7 % to **25.0 %**.
+
+| label | v2 sites |
+|---|---:|
+| Y | 57 |
+| N | 158 |
+| U | 13 |
+
+Blind second pass over batches 01–02 (80 sites): raw agreement 0.948, binary
+kappa **0.788**. Combined with v1 (102 non-`U` pairs): 0.892 / **0.835**.
+
+| sample | arm | AUC [95 % boot CI] |
+|---|---|---:|
+| v2 | detector rule verdict | 0.493 [0.467, 0.524] |
+| v2 | P1 fix-link ranker | 0.331 [0.225, 0.498] |
+| v1+v2 | detector rule verdict | 0.494 [0.467, 0.530] |
+| v1+v2 | P1 fix-link ranker | 0.325 [0.236, 0.481] |
+
+The rule detector says `M` on 221 of 228 sites (`Y` 7, `N` 0), so its binary
+verdict carries no signal; the fix-link ranker is *anti*-correlated with
+replaceability. `Y` clusters by API and pattern (`write_bytes` 20/20,
+`transmute` 19/20, `assume_init` 0/31, `ptr::deref` 0/20), i.e. the missing
+information is about provenance and ownership, which the rule inventory does
+not emit. Full note: [site-verdict-v0.1.md](../../notes/research/site-verdict-v0.1.md).

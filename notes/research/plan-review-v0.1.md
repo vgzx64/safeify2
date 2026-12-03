@@ -127,6 +127,37 @@ plan says "1,050 advisories" and "766 unique fix commits". Reconcile the
 provenance before any of those numbers enters the manuscript; until then quote
 the local counts and their source files.
 
+### 3.7 Target definition — decided: binary `Y` vs not-`Y` (2026-12-03)
+
+The plan left the target ambiguous (hazard class, remediation class, or a mix)
+and our holdout left it open between `Y`-vs-`N` and an adjudicated `M`/`N`.
+**Decision: the learned target is binary** — `Y` = a safe `std`/`core` API does
+the same job at this site, vs **not-`Y`** = no replacement (`M` and `N`
+collapsed). `M` remains an annotation descriptor and is folded into not-`Y`.
+
+Reasons, in order of weight:
+
+1. **It is the axis the labels reproduce.** In the v1 holdout, Y-vs-rest raw
+   agreement was 0.90 (κ 0.609) against 3-class κ 0.432; the frozen v0.2 corpus
+   reached the same conclusion independently (95 % Y-vs-not-Y agreement,
+   κ 0.82, but κ 0.42–0.52 on `M` vs `N`).
+2. **It matches the frozen split's own convention** (`target`: `Y` = 1,
+   `M`/`N` = 0), so the new sample is comparable to the 962-row corpus.
+3. **It is the claim the deliverable can support** — "this site is replaceable"
+   — rather than a repair plan, which stays out of scope.
+
+`U` (undetermined) is excluded from training and evaluation and reported
+separately. Because a uniform fresh-code sample is only ~7 % `Y`, the sample is
+**enriched at the site level**: a higher quota for the APIs that produced `Y`
+in v1 (`as_ref`, `CStr::from_ptr`, `CString::from_raw`, `assume_init`,
+`offset_from`; base rate 6.7 %). File-level weighting was rejected as a no-op —
+`as_ref` alone matches most unsafe files. The achieved enrichment is measured
+and reported, not assumed.
+
+Consequence for the gates: G1 becomes a paired ranking comparison of `Y`
+vs not-`Y` on this sample; G2 becomes FP-on-not-`Y` at fixed recall, with the
+not-`Y` half ≥ 100 sites (v1's 139 not-`Y` plus v2).
+
 ## 4. What survives unchanged from our own work
 
 - The frozen v0.5 corpus (962 rows, train `Y` 318) and its 300 human hazard
@@ -147,16 +178,18 @@ the local counts and their source files.
 | C | Fresh holdout: unsafe sites from crates outside the 962-row corpus and outside SafeNet testdata, sampled by API, blind Y/M/N labels, manifest + hashes | `out/holdout_pool_v1.jsonl` + manifest; `out/holdout_v1.{json,md}` | **done** — 149 sites / 32 crates, 3-class κ 0.432, Y-vs-rest κ 0.609 |
 | D | Ranker v1 on construct features; paired comparison vs the rule baseline (G1) | `out/ranker_v1.{json,md}` | **done** — AUC 0.633 vs 0.581 prior, CI [−0.023, +0.131]: G1 not met; no transfer to the holdout |
 | E | P2 re-scoped: three named features (provenance path, guard-dominance depth, interprocedural depth) over the unsafe inventory, each with a measured engine change | engine change + note | next — G1 did not gate it in |
+| F | Binary target: Y-enriched fresh site sample, blind Y-vs-not-Y labels, re-score the rule verdict and the learned arms on it | `out/holdout_pool_v2.jsonl`, `adjudication/holdout_v2/`, `out/holdout_v2_binary.{json,md}` | **done** — 228 fresh sites / 26 crates, 57 `Y`, κ 0.788; rule AUC 0.493, fix-link ranker 0.331; see [site-verdict-v0.1.md](site-verdict-v0.1.md) |
 
-Gates in operational form:
+Gates in operational form, now stated for the binary target (§3.7):
 
-- **G1** — ranker `v1` beats the rule-label baseline by a paired bootstrap
-  interval that excludes 0 (AUC and recall@10 % per crate). **Not met** on the
-  construct task (+0.052 [−0.023, +0.131]) and not met on the holdout (0.386 vs
-  0.477 for Y+M vs N). P1's supervision carries weak signal, not a claim.
-- **G2** — at fixed recall (11/22 gold `Y` on the existing set, or the
-  holdout's equivalent), FP-on-`N` reduced ≥ 30 % with an interval that
-  excludes 0, on a holdout with ≥100 gold `N`.
+- **G1** — the learned arm beats the rule-label baseline on `Y` vs not-`Y` by a
+  paired, crate-clustered bootstrap interval that excludes 0 (AUC; secondary
+  recall@10 %). **Not met** so far: on the 149-site v1 holdout the fix-link
+  ranker is below the rule verdict (Y-vs-rest 0.481 vs 0.523; Y+M-vs-N 0.386 vs
+  0.477). Re-run on the v2 binary sample before any P1 claim.
+- **G2** — at fixed recall on gold `Y`, FP-on-not-`Y` reduced ≥ 30 % with an
+  interval that excludes 0, on ≥ 100 gold not-`Y` sites. v1 (139 not-`Y`) plus
+  v2 supplies the mass; the gate was unmeasurable on 27 negatives.
 - **G3** — hybrid risk-coverage curve dominates both components (unchanged).
 
 ## 6. Open risks

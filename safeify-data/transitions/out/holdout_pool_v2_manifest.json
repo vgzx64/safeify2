@@ -1,0 +1,74 @@
+{
+ "pool": "safeify-data/transitions/out/holdout_pool_v2.jsonl",
+ "sha256": "1758d99635ea4aa54b66a68a01b898c97c8bfd705be8fd061fbaa0be1a0767d7",
+ "rows": 228,
+ "repos": 26,
+ "by_api_family": {
+  "ptr::deref": 20,
+  "CStr::from_ptr": 30,
+  "mem::zeroed": 10,
+  "as_ref": 28,
+  "Box::from_raw": 20,
+  "offset_from": 2,
+  "mem::transmute": 20,
+  "ptr::write": 6,
+  "ptr::read": 11,
+  "assume_init": 31,
+  "set_len": 8,
+  "ptr::copy_nonoverlapping": 17,
+  "Vec::from_raw_parts": 4,
+  "ptr::write_bytes": 20,
+  "mem::transmute_copy": 1
+ },
+ "by_repo": {
+  "solana-labs_solana-program-library": 1,
+  "Metaswitch_cassandra-rs": 15,
+  "GNOME_librsvg": 24,
+  "aep_interfaces-rs": 7,
+  "rust-bpf_rust-bcc": 5,
+  "myrrlyn_endian_trait": 12,
+  "CloudCannon_pagefind": 10,
+  "risc0_zirgen": 3,
+  "Noxime_steamworks-rs": 24,
+  "maciejhirsz_json-rust": 18,
+  "phylum-dev_birdcage": 3,
+  "filecoin-project_mapr": 1,
+  "bitvecto-rs_bitvec": 5,
+  "aws_aws-lc-rs": 24,
+  "shadowsocks_crypto2": 5,
+  "parallaxsecond_parsec": 3,
+  "vertexclique_lever": 8,
+  "hyyking_rustracts": 5,
+  "bbqsrc_registry-rs": 1,
+  "rust-vmm_kvm-ioctls": 24,
+  "aldanor_fast-float-rust": 1,
+  "ticki_tfs": 17,
+  "maciejhirsz_ordnung": 3,
+  "kanidm_webauthn-rs": 3,
+  "Stebalien_term": 1,
+  "aeickhoff_chunky": 5
+ },
+ "excluded_repos": {
+  "corpus": "out/mechanism_dataset_v05.jsonl repo_key",
+  "overlay": "/mnt/tc2015_p5/Code/rust_ecosystem/compiler_result_v3",
+  "other_pools": [
+   "holdout_pool_v1.jsonl"
+  ]
+ },
+ "enrich": {
+  "on": true,
+  "y_bias_apis": [
+   "as_ref",
+   "CStr::from_ptr",
+   "CString::from_raw",
+   "assume_init",
+   "offset_from"
+  ],
+  "y_bias_cap": 60,
+  "other_cap": 20,
+  "basis": "APIs with Y rate >= v1 base rate 6.7 %"
+ },
+ "seed": 2026,
+ "sites": "safeify-ai/detect.py --no-lsp, api in API_FAMILY",
+ "label_target": "binary Y vs not-Y (plan-review-v0.1 \u00a73.7)"
+}

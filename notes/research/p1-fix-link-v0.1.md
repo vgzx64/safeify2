@@ -133,8 +133,14 @@ remediation-class classifier.
    (the axis with 0.90 raw agreement) on an *enriched* site sample (sample by
    API family weighted toward replaceable operations, ~400 sites), or (b) run a
    two-pass adjudication protocol on M/N and keep a documented decision rule.
+   **Decision 2026-12-03: (a), binary `Y` vs not-`Y`; (b) is dropped.** See
+   [plan-review-v0.1.md](plan-review-v0.1.md) §3.7; executed as holdout v2
+   (Y-enriched pool at the site level, same blind protocol).
 2. **Y-enriched sampling**: the current pool is 7 % Y; a 400-site pool from
    `set_len`/`as_ref`/`deref`/`transmute`-heavy files should reach 40+ Y.
+   Measured basis: v1's Y sites were concentrated in `as_ref`, `CStr::from_ptr`,
+   `CString::from_raw`, `assume_init`, `offset_from`, so those get the higher
+   quota; the achieved rate is reported.
 3. **P2 first feature**: provenance/guard features that the rule verdict lacks
    (the rule arm is currently right more often than the learned arm, so the
    learned arm needs information the rules do not have).

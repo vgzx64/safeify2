@@ -1,24 +1,32 @@
-"""Phase C: build the fresh finding-level holdout pool (sites, no labels).
+"""Phase C: build a fresh finding-level holdout pool (sites, no labels).
 
 The learned unit is an **unsafe site**: a call inside an `unsafe` region, as
 `safeify-ai/detect.py` finds it. The existing 105-sink gold set is synthetic
-SafeNet testdata; this pool is real code from crates that appear in *none* of
-our corpora (not in the 962-row transition corpus, not in the fix-link
-overlay), so it can hold out against both.
+SafeNet testdata; a pool is real code from crates that appear in *none* of our
+corpora (not in the 962-row transition corpus, not in the fix-link overlay), so
+it can hold out against both.
 
-Stages (idempotent, cached under .cache/holdout/):
+Tags:
+  - `v1` — the frozen pilot (149 sites, 32 crates, uniform API quotas);
+  - `v2` — the binary-target sample (plan-review-v0.1 §3.7): fresh repos
+    (other pools' repos are excluded) and, with `--enrich`, a higher site quota
+    for the APIs that produced `Y` in v1, so the `Y` rate rises above 6.7 %.
+
+Stages (idempotent, cached under .cache/holdout[_<tag>]/):
   1. repos: mirrors minus corpus mirrors minus overlay repos (by repo URL)
   2. files: `git grep` for the 18 judged APIs at the default-branch head
-  3. extract with `git show <commit>:<path>` into .cache/holdout/src/
+  3. extract with `git show <commit>:<path>` into .cache/holdout[_<tag>]/src/
   4. `detect.py --no-lsp` over the extracts, keep judged APIs
-  5. write out/holdout_pool_v1.jsonl + out/holdout_pool_v1_manifest.json
+  5. write out/holdout_pool_<tag>.jsonl + out/holdout_pool_<tag>_manifest.json
 
 Sites carry no verdict: labels are added blind in a separate pass
 (`make_holdout_batches.py`).
 
 Usage:
-    python make_holdout_pool.py --repos 40 --files-per-repo 4
-    python make_holdout_pool.py --stage sinks      # rerun detection only
+    python make_holdout_pool.py --repos 40 --files-per-repo 4          # v1
+    python make_holdout_pool.py --tag v2 --enrich --repos 60 \\
+        --files-per-repo 8 --per-api 20 --per-api-y 60 --per-repo 24
+    python make_holdout_pool.py --tag v2 --stage sinks   # rerun detection only
 """
 
 from __future__ import annotations
@@ -47,7 +55,8 @@ PY = ROOT / ".venv/bin/python"
 
 # The judged API set is the KB's; one source of truth.
 KB = ROOT / "safeify-data/synth/splits/kb_verdicts.json"
-APIS = sorted(a for a in json.loads(KB.read_text())["apis"] if not a.startswith("_"))
+_KB_APIS = json.loads(KB.read_text())["apis"]
+APIS = sorted(a for a in _KB_APIS if not a.startswith("_"))
 
 
 def api_family(api: str) -> str | None:
@@ -59,6 +68,12 @@ def api_family(api: str) -> str | None:
 
 
 GREP_PAT = "|".join(sorted({re.escape(a) for a in APIS}))
+# Site-level enrichment for the binary `Y` target: APIs that produced `Y` in the
+# v1 holdout at or above its 6.7 % base rate (as_ref 2/23, CStr::from_ptr 2/15,
+# CString::from_raw 2/3, assume_init 1/6, offset_from 1/1). File-level weighting
+# by API is useless here because `as_ref` alone matches most unsafe files.
+Y_BIAS = ("as_ref", "CStr::from_ptr", "CString::from_raw", "assume_init",
+          "offset_from")
 
 
 def git(repo: Path, *args: str, timeout: int = 120):
@@ -66,13 +81,13 @@ def git(repo: Path, *args: str, timeout: int = 120):
                           text=True, errors="replace", timeout=timeout)
 
 
-def fresh_repos() -> list[Path]:
+def fresh_repos(exclude: set[str]) -> list[Path]:
     corpus = {r["repo_key"] for r in map(json.loads, CORPUS.open())
               if r.get("repo_key")}
     overlay = {p.name for p in OVERLAY.iterdir() if p.is_dir()}
     out = []
     for repo in sorted(p for p in MIRROR.iterdir() if p.is_dir()):
-        if repo.name in overlay:
+        if repo.name in overlay or repo.name in exclude:
             continue
         url = git(repo, "config", "--get", "remote.origin.url").stdout.strip()
         if canon_url(url) in corpus:
@@ -165,17 +180,34 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--stage", choices=["all", "sinks"], default="all")
     ap.add_argument("--per-api", type=int, default=25)
+    ap.add_argument("--per-api-y", type=int, default=60,
+                    help="cap for Y_BIAS APIs when --enrich")
     ap.add_argument("--per-repo", type=int, default=10)
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--tag", default="v1", help="pool/cache suffix; v2 = Y-enriched sample")
+    ap.add_argument("--enrich", action="store_true",
+                    help="raise the site quota for APIs that produced Y in v1")
     args = ap.parse_args()
 
-    src = CACHE / "src"
-    picked = CACHE / "picked.json"
-    report = CACHE / "detect.json"
+    cache = ROOT / (".cache/holdout" if args.tag == "v1" else f".cache/holdout_{args.tag}")
+    cache.mkdir(parents=True, exist_ok=True)
+    src = cache / "src"
+    picked = cache / "picked.json"
+    report = cache / "detect.json"
+
+    # Repos already sampled by another pool are excluded, so each pool is fresh.
+    # v1 is the frozen pilot: keep its documented rerun unchanged.
+    exclude = set()
+    if args.tag != "v1":
+        for p in OUT.glob("holdout_pool_*.jsonl"):
+            if p.stem == f"holdout_pool_{args.tag}":
+                continue
+            exclude |= {r["repo"] for r in map(json.loads, p.open())}
+    print(f"excluding {len(exclude)} repos from other pools", flush=True)
 
     if args.stage == "all":
         rng = random.Random(args.seed)
-        repos = fresh_repos()
+        repos = fresh_repos(exclude)
         rng.shuffle(repos)
         picks, srcs = [], []
         for repo in repos:
@@ -222,7 +254,8 @@ def main() -> int:
             fam = api_family(api)
             if fam is None:
                 continue
-            if by_api[fam] >= args.per_api or by_repo[repo] >= args.per_repo:
+            cap = args.per_api_y if args.enrich and fam in Y_BIAS else args.per_api
+            if by_api[fam] >= cap or by_repo[repo] >= args.per_repo:
                 continue
             region_text = ""
             if s.get("region"):
@@ -252,7 +285,7 @@ def main() -> int:
             by_repo[repo] += 1
 
     OUT.mkdir(exist_ok=True)
-    dest = OUT / "holdout_pool_v1.jsonl"
+    dest = OUT / f"holdout_pool_{args.tag}.jsonl"
     with dest.open("w") as f:
         for r in sorted(rows, key=lambda r: (r["api_family"], r["id"])):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -264,11 +297,18 @@ def main() -> int:
         "by_api_family": dict(by_api),
         "by_repo": dict(by_repo),
         "excluded_repos": {"corpus": "out/mechanism_dataset_v05.jsonl repo_key",
-                           "overlay": str(OVERLAY)},
+                           "overlay": str(OVERLAY),
+                           "other_pools": sorted(str(p.name) for p in
+                                                 OUT.glob("holdout_pool_*.jsonl")
+                                                 if p.name != dest.name)},
+        "enrich": {"on": args.enrich, "y_bias_apis": list(Y_BIAS),
+                   "y_bias_cap": args.per_api_y, "other_cap": args.per_api,
+                   "basis": "APIs with Y rate >= v1 base rate 6.7 %"},
         "seed": args.seed,
         "sites": "safeify-ai/detect.py --no-lsp, api in API_FAMILY",
+        "label_target": "binary Y vs not-Y (plan-review-v0.1 §3.7)",
     }
-    (OUT / "holdout_pool_v1_manifest.json").write_text(json.dumps(manifest, indent=1))
+    (OUT / f"holdout_pool_{args.tag}_manifest.json").write_text(json.dumps(manifest, indent=1))
     print(json.dumps({k: v for k, v in manifest.items() if k != "by_repo"}, indent=1))
     return 0
 

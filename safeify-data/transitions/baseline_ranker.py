@@ -143,20 +143,20 @@ def cross_validate(rows, use_text=True, use_cat=True):
     return oof
 
 
-def score_holdout(rows) -> None:
-    """Fit on all linked constructs, score the fresh holdout sites."""
+def score_holdout(rows, pool_path: Path, scores_path: Path) -> None:
+    """Fit on all linked constructs, score a fresh holdout pool."""
     text, cat = matrix(rows)
     feat = Cat().fit(text, cat)
     clf = LogisticRegression(max_iter=2000, class_weight="balanced",
                              random_state=SEED)
     clf.fit(feat.transform(text, cat), [r["y"] for r in rows])
-    pool = [json.loads(x) for x in (OUT / "holdout_pool_v1.jsonl").open()]
+    pool = [json.loads(x) for x in pool_path.open() if x.strip()]
     h_text = [r["snippet"] for r in pool]
     h_cat = [[r.get("region_kind") or "unknown", "0",
               "short" if r["snippet"].count("\n") <= 5 else
               "mid" if r["snippet"].count("\n") <= 50 else "long"] for r in pool]
     scores = clf.predict_proba(feat.transform(h_text, h_cat))[:, 1]
-    with (OUT / "ranker_v1_holdout.jsonl").open("w") as f:
+    with scores_path.open("w") as f:
         for r, sc in zip(pool, scores):
             f.write(json.dumps({"id": r["id"], "score": float(sc)}) + "\n")
     print(f"holdout scored: {len(pool)} sites")
@@ -165,7 +165,9 @@ def score_holdout(rows) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--holdout", action="store_true",
-                    help="also score out/holdout_pool_v1.jsonl")
+                    help="also score a fresh holdout pool")
+    ap.add_argument("--holdout-pool", default="out/holdout_pool_v1.jsonl")
+    ap.add_argument("--holdout-scores", default="out/ranker_v1_holdout.jsonl")
     args = ap.parse_args()
     rows = load()
     pos = sum(r["y"] for r in rows)
@@ -222,7 +224,9 @@ def main() -> int:
           f"[{lo_r10:+.3f}, {hi_r10:+.3f}] |", ""]
     (OUT / "ranker_v1.md").write_text("\n".join(md))
     if args.holdout:
-        score_holdout(rows)
+        pool, scores = Path(args.holdout_pool), Path(args.holdout_scores)
+        score_holdout(rows, pool if pool.is_absolute() else HERE / pool,
+                      scores if scores.is_absolute() else HERE / scores)
     print(json.dumps({k: v for k, v in result.items()
                       if k not in ("hazard_distribution", "positives_by_kind")},
                      indent=1))
