@@ -4,12 +4,12 @@
 >
 > Training data is leakage-gated against valid/test. The pair-model plan and
 > remaining blockers are in
-> [notes/research/bert-pair-model.md](../../notes/research/bert-pair-model.md).
+> [notes/pair-model.md](../../notes/pair-model.md).
 
 Implements strategies **A (counterfactual injection)** and **B (template/rule
-generation)** from `notes/research/synthetic-data-theory.md`. No LLM is used:
+generation)** from `notes/pair-model.md`. No LLM is used:
 everything is deterministic, rustc-verified, and re-runnable on consumer
-hardware (per `notes/research/research-vectors.md`).
+hardware (per `notes/ml-plan.md`).
 
 ```
 safe → unsafe by a known inverse transform ⇒ the safe original IS the ground-truth replacement
@@ -117,7 +117,7 @@ Pattern ids and Y/M/N assignments follow
    to *identical* sequences (`varN`), so 1164 generated snippets collapse to
    141 distinct training rows. Only *structural* changes create new rows —
    direct empirical support for the GNN/flattening vector in
-   `notes/research/research-vectors.md`.
+   `notes/ml-plan.md`.
 3. The committed `simplifyast.py` renames *all* idents, but the shipped CSV
    keeps known idents literal (`mem`, `transmute`, `NonNull`) — so the port in
    `pipe/preprocess.py` applies the ident filter found in the sibling
@@ -156,7 +156,7 @@ Pattern ids and Y/M/N assignments follow
   gold verdicts live in `splits/kb_verdicts.json`.
 - Never report a synthetic-measured number as a result.
 - Pair-model plan and current blockers:
-  [notes/research/bert-pair-model.md](../../notes/research/bert-pair-model.md).
+  [notes/pair-model.md](../../notes/pair-model.md).
 - Before any run: `python splits/make_splits.py --check` must print `OK`
   three times (the freeze did not drift),
   `python splits/make_eval_full.py --check` must print `OK` (the committed

@@ -5,8 +5,8 @@ Counterexamples-in-Safe-Rust patterns: safe `std::fs` / `std::process` /
 `std::env` / `build.rs` code that becomes a security risk through OS interfaces.
 Every decision is made on rust-analyzer's resolved model (name resolution,
 types, macro expansion), not on source text. Design and measurements:
-[`notes/research/counterexamples.md`](../notes/research/counterexamples.md) and
-[`notes/research/engine.md`](../notes/research/engine.md).
+[`notes/counterexample-lints.md`](../notes/counterexample-lints.md) and
+[`notes/semantic-engine.md`](../notes/semantic-engine.md).
 
 ## Usage
 
@@ -102,7 +102,7 @@ input. Field reads use a crate-wide `(struct, field)` summary; guards
 dominated path; macros are expanded, including `try!`, `assert!` and
 `matches!`.
 
-Limits, measured in [`engine.md` §4.3](../notes/research/engine.md#43-what-is-not-implemented-and-the-report-must-say-so):
+Limits, measured in [`semantic-engine.md` §4.3](../notes/semantic-engine.md#43-what-is-not-implemented-and-the-report-must-say-so):
 dependency sources are not loaded (`no_deps`), so a wrapper in another crate is
 `unknown` and never fires; there is no branch-sensitive or heap/aliasing model;
 a recursive return is cut to `unknown`; `read_line` writes into its buffer
@@ -130,7 +130,7 @@ against the frozen text-engine census;
 and diffs against the census. [`audit_lint.py`](audit_lint.py) builds the
 precision-audit sheet and computes Wilson and crate-clustered intervals from
 recorded labels. Regenerated numbers live in [`out/`](out/) and are summarised
-in [`notes/research/engine.md` §7](../notes/research/engine.md#7-measurements-the-engine-must-produce).
+in [`notes/semantic-engine.md` §7](../notes/semantic-engine.md#7-measurements-the-engine-must-produce).
 
 This product is independent of `safeify-ai`'s Y/M/N verdicts: Safe-Rust findings
 use those levels; unsafe replaceability judgments use Y/M/N, and the two are not

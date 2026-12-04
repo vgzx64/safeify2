@@ -8,7 +8,7 @@
 >
 > It is a **post-baseline** augmentation: the first pair-model baseline is the
 > frozen-BERT cache + pair head in
-> [notes/research/bert-pair-model.md](../../notes/research/bert-pair-model.md).
+> [notes/pair-model.md](../../notes/pair-model.md).
 > Do not use the GNN prototype to skip that baseline.
 
 ## Overview
@@ -153,6 +153,6 @@ This is the BERT-only control; it does not use graph inputs.
 
 ## Related documents
 
-- [Research rationale](../../notes/research/historical/gnn-coder-evaluation.md)
-- [Research vectors](../../notes/research/research-vectors.md)
+- GNN-Coder rationale: archived in git history (`notes/research/historical/gnn-coder-evaluation.md`)
+- [Research vectors](../../notes/ml-plan.md)
 - [Repository index](../../README.md)

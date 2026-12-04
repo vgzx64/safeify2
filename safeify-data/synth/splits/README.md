@@ -247,10 +247,10 @@ claim.
    negatives, so its old FP slice was `n/a`) is kept for backward
    compatibility.
 4. Never report a synthetic-measured number as a result
-   (`notes/research/synthetic-data-theory.md`).
+   (`notes/pair-model.md`).
 
 Gold verdicts per (api, pattern) live in `kb_verdicts.json`, transcribed from
 `vendors/SafeNet/knowledgebase/README.md`.
 
 The pair-model plan and current blockers are in
-[notes/research/bert-pair-model.md](../../../notes/research/bert-pair-model.md).
+[notes/pair-model.md](../../../notes/pair-model.md).

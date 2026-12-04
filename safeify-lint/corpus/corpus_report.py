@@ -8,7 +8,7 @@ with `--extra-cfg windows,target_family=windows,target_os=windows`), because
 
 The census is the frozen text-engine artifact (`lint_corpus_2026-11-19.json`).
 This script is the only supported way to state corpus-level numbers, so every
-number in `notes/research/engine.md` can be regenerated from committed files.
+number in `notes/semantic-engine.md` can be regenerated from committed files.
 
 Usage (from the repository root):
     python3 safeify-lint/corpus/corpus_report.py \

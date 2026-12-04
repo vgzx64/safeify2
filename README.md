@@ -32,28 +32,35 @@ the model's job, it is out of scope: bring it back to classification.
 
 ## Current status
 
-- **safeify-ai:** experimental; its fixed NIRM 3 report is superseded by no final sign-off result.
-- **safeify-lint:** rust-analyzer semantic engine implemented and tested.
-- **safeify-data:** transition and synthetic datasets exist; the frozen real-data split is available.
-- **Pair model:** not trained (separate line; not NIRM 4); see [`notes/research/bert-pair-model.md`](notes/research/bert-pair-model.md).
-- **NIRM 4** (ML warning classification for the hybrid system): not started.
-- **Target decision + holdout v2 (2026-12-03):** the learned target is binary — `Y` (a safe API does the same job at this site) vs not-`Y` (`M`/`N` collapsed); the three-way Y/M/N target is not reproducible (M/N κ 0.42–0.52). Holdout v2: 228 fresh sites / 26 crates, 57 `Y`, blind binary κ 0.788. Neither current arm predicts it — the rule verdict is a constant `M` (AUC 0.493) and the fix-link ranker is anti-correlated (0.331) — so the next work is a provenance feature, not more P1 data. See [`notes/research/plan-review-v0.1.md`](notes/research/plan-review-v0.1.md) §3.7 and [`notes/research/site-verdict-v0.1.md`](notes/research/site-verdict-v0.1.md).
-- **P2 origin feature (2026-12-04):** unsafe-site call arguments now carry an ownership origin (`owned`/`borrowed`/`ffi`/`alloc`/`scalar`/`null`/`unknown`) from the semantic inventory, receiver included; 117 of 215 labeled v2 sites get a known class. API identity alone predicts `Y` at 0.87 AUC (leave-one-crate-out 0.82) versus the rule verdict's 0.49, and origin resolves the families API cannot separate (`CStr::from_ptr` 4/4 owned vs 0/5 ffi; `copy_nonoverlapping` 3/3 borrowed vs 3/13 unknown). Marginal over API: +0.06 [−0.01, +0.19]. See [`notes/research/site-verdict-v0.2.md`](notes/research/site-verdict-v0.2.md).
-- **P2 guard dominance (2026-12-04):** calls and derefs now report the guard kinds that dominate the site (`if <guard> { return }`, `if <guard> { ..site.. }`, `assert!`) and the depth of that stack, resolved per site instead of per function. On holdout v2 only 15 of 215 sites have a dominating guard and the feature adds nothing to the binary target (+0.005 AUC); a checked precondition supports keeping an operation behind a boundary, not replacing it. Kept for M/N triage. See [`notes/research/site-verdict-v0.3.md`](notes/research/site-verdict-v0.3.md).
-- **Fix-link supervision (P1, 2026-12-03):** 448 fix-linked advisories → 66 with an unsafe-site positive; ranker v1 per-crate AUC 0.633 vs 0.581 for the hazard-rule prior (CI includes 0, G1 not met). The fresh 149-site holdout is only 7 % `Y` and its M/N axis is not reproducible (κ 0.432), which is why the target moved to binary `Y` vs not-`Y` (holdout v2). See [`notes/research/p1-fix-link-v0.1.md`](notes/research/p1-fix-link-v0.1.md).
-- **Unsafe-usage classification (this line):** frozen core v0.2 (433 rows) and expanded v0.5 (962 rows, train Y 318). Hazard classifier (12 classes) is the working target: 0.696 accuracy / 0.550 macro F1 against human labels on the frozen valid split (human-supervised, 300 train labels); mechanism classifier is 0.237 macro F1 and stays a conditional second stage. Pair ranker and compiler verification are auxiliary analyses, not deliverables. See [`notes/research/hazard-classifier-v0.1.md`](notes/research/hazard-classifier-v0.1.md).
+- **safeify-lint:** `rust-analyzer` semantic engine implemented and tested; it
+  emits the unsafe-site inventory the ML line consumes.
+- **safeify-ai:** rule-based replaceability detector from NIRM 3; it is the
+  baseline the learned classifier has to beat, not the takeaway.
+- **safeify-data:** frozen transition corpora (v0.2: 433 rows; v0.5: 962 rows,
+  318 train `Y`) and the frozen site holdouts.
+- **NIRM 4 (active):** the deliverable is a classifier of unsafe sites, target
+  binary — `Y` = a safe `std`/`core` API does the same job here vs not-`Y`
+  (`M`/`N` collapsed, `U` excluded). The rule verdict does not predict `Y`
+  (AUC 0.49); API identity plus argument origin does (0.87 API-only, 0.92 with
+  origin on holdout v2), but the marginal over API is inconclusive
+  (+0.06 [−0.01, +0.19]). See [`notes/site-classifier.md`](notes/site-classifier.md).
+- **Fix-link supervision:** linking fix commits to unsafe constructs does not
+  transfer to the site target (ranker AUC 0.33 vs 0.49 rule); reported as a
+  negative result. See [`notes/fix-link-supervision.md`](notes/fix-link-supervision.md).
+- **Hazard target:** the 12-class hazard taxonomy is frozen and classifiable
+  (0.696 accuracy / 0.550 macro-F1 against human labels); it is a second head,
+  not the main target. See [`notes/hazard-classifier.md`](notes/hazard-classifier.md).
+- **Pair model:** dormant line, frozen data, model never trained; not the
+  deliverable. See [`notes/pair-model.md`](notes/pair-model.md).
 
 ## Key documentation
 
-- [`notes/README.md`](notes/README.md) — canonical notes index
-- [`notes/nirm3/report.md`](notes/nirm3/report.md) — historical NIRM 3 supervisor report draft
-- [`notes/nirm3/results.md`](notes/nirm3/results.md) — NIRM 3 result protocol and caveats
-- [`notes/research/counterexamples.md`](notes/research/counterexamples.md) — Safe-Rust counterexample design
-- [`notes/research/engine.md`](notes/research/engine.md) — semantic engine documentation
-- [`notes/research/bert-pair-model.md`](notes/research/bert-pair-model.md) — planned pair-model work
-- [`notes/research/pair-dataset.md`](notes/research/pair-dataset.md) — pair-classification dataset: sources, construction gates, final sizes
-- [`notes/research/classification-v0.1.md`](notes/research/historical/classification-v0.1.md) — classifier view: binary/family/mechanism targets, label reliability, hazard-category proposal
-- [`notes/research/hazard-classifier-v0.1.md`](notes/research/hazard-classifier-v0.1.md) — hazard taxonomy, label agreement, hazard classifier results
+- [`notes/README.md`](notes/README.md) — notes index and reading order
+- [`notes/glossary.md`](notes/glossary.md) — terms, stage names, label definitions
+- [`notes/ml-plan.md`](notes/ml-plan.md) — governing ML plan, decisions, gates
+- [`notes/site-classifier.md`](notes/site-classifier.md) — the current target and its evidence
+- [`notes/semantic-engine.md`](notes/semantic-engine.md) — semantic engine documentation
+- [`notes/counterexample-lints.md`](notes/counterexample-lints.md) — safe-Rust counterexample design
 - [`papers/my_dissertation_plan.md`](papers/my_dissertation_plan.md) — formal milestones
 
 ## Shared inputs

@@ -8,8 +8,8 @@
 
 > **Status: v0.2 FROZEN · 2026-11-08 · 433 rows · 8 gates pass · split leakage 0 · binary label target verified by two blind spot-checks**
 >
-> Design: [transition dataset plan](../../notes/research/transition-dataset.md)
-> Findings: [pilot report](../../notes/research/transition-dataset-pilot.md)
+> Design: [transition dataset plan](../../notes/transition-corpus.md)
+> Findings: [pilot report](../../notes/transition-corpus.md)
 
 This directory contains three independent extractors over
 `rust_ecosystem/CVEfixes.db` and the cloned repositories:
@@ -190,7 +190,7 @@ recall 0.318 -> 0.364 at 0.5). The hard ceiling is that **no operating point
 on valid reaches precision 0.7** (max 0.625), so there is nothing to calibrate
 a high-precision abstaining tool on. No GPU fine-tune; the next lever is more
 audited positives (crates.io advisory pairs) and a pair-classification setup.
-Full write-up: [transition-expansion-v0.3.md](../../notes/research/historical/transition-expansion-v0.3.md).
+Write-up archived in git history (transition-expansion-v0.3.md).
 
 ## Mechanism model (2026-11-23)
 
@@ -210,8 +210,7 @@ Top-3 is clearly above the constant baseline, so the ranking carries signal;
 top-1 is at the dominant-class rate and the label budget (84 train Y) is the
 limit. Train/valid mechanism mixes differ sharply (`checked_api` 20 train vs 0
 valid), so the estimate is fragile. Next: scale mechanism labels from crate
-version history. Full write-up:
-[mechanism-model-v0.1.md](../../notes/research/historical/mechanism-model-v0.1.md).
+version history. Write-up archived in git history (mechanism-model-v0.1.md).
 
 ## Mechanism scaling (2026-11-23, v0.2)
 
@@ -230,8 +229,7 @@ First positive scaling signal in this track: the 84-row ceiling was data, not
 architecture. Abstention in the joint task regressed (26 mechanism suggestions
 on 65 M/N valid rows), so that still needs a calibrated stage. The rule labeller
 is too weak (0.65 fine precision at 47 % coverage) to supervise training; it is
-used only for sampling strata. Full write-up:
-[mechanism-model-v0.2.md](../../notes/research/historical/mechanism-model-v0.2.md).
+used only for sampling strata. Write-up archived in git history (mechanism-model-v0.2.md).
 
 ## Mechanism scaling from rust_ecosystem (2026-11-23, v0.3)
 
@@ -251,7 +249,7 @@ abstention got worse (47/65 M/N rows get a mechanism), so the next problem is a
 calibration stage, then a pair-level ranker. The vulnerability study's
 `compiler_result_v3` spans and `repos_worktree` trees are structural material
 for later features; `CVEfixes.db` block tables carry spans but no text.
-Full write-up: [mechanism-model-v0.3.md](../../notes/research/historical/mechanism-model-v0.3.md).
+Write-up archived in git history (mechanism-model-v0.3.md).
 
 ## Abstention (2026-11-23)
 
@@ -269,8 +267,7 @@ and scored once on valid:
 The CV-selected margin reaches 0.806 precision at 4.8 % coverage, but on valid
 it flags 11 rows at 0.545; no margin gets above 0.545. Calibration cannot create
 the missing signal. The next lever is a pair-level ranker that receives the
-candidate fix as an input. Full write-up:
-[abstention-v0.1.md](../../notes/research/historical/abstention-v0.1.md).
+candidate fix as an input. Write-up archived in git history (abstention-v0.1.md).
 
 ## Pair-level ranker (2026-11-23)
 
@@ -285,7 +282,7 @@ candidate) the ranker is at chance: real above perturbed in 0.611 of 36
 comparisons, and it prefers a guard-dropped candidate 75 % of the time. The
 compiler/tests must therefore be the verification authority; the model is a
 compatibility ranker.
-Full write-up: [pair-ranker-v0.1.md](../../notes/research/historical/pair-ranker-v0.1.md).
+Write-up archived in git history (pair-ranker-v0.1.md).
 
 ## Classification view (2026-11-23)
 
@@ -297,7 +294,7 @@ the labels describe the fix while the model sees only the warning. The proposed
 well-posed target is the **hazard category** of the unsafe site (ffi_boundary,
 unchecked_index, uninit_memory, manual_capacity, raw_ownership, reinterpret,
 unsafe_trait, unsafe_contract), with the mechanism kept as a conditional second
-stage. See [classification-v0.1.md](../../notes/research/historical/classification-v0.1.md).
+stage. Archived in git history (`classification-v0.1.md`).
 
 ## Hazard classifier (2026-11-23)
 
@@ -308,7 +305,7 @@ when trained on 300 blind human labels (rule-trained: 0.684 / 0.519), versus
 0.237 macro F1 for the mechanism target. The
 gap is `ffi_boundary` (rules cannot see C calls behind Rust wrappers) and
 `unsafe_call` (42 % of the corpus delegates its contract). Full write-up:
-[hazard-classifier-v0.1.md](../../notes/research/hazard-classifier-v0.1.md).
+[hazard-classifier-v0.1.md](../../notes/hazard-classifier.md).
 
 ## Important caveats
 
@@ -384,13 +381,13 @@ raw neighbouring code does not transfer, so the next model needs curated
 API/contract features (and more positives) rather than a text window. The test
 split is untouched and is reported only after freeze.
 
-See the [pilot report](../../notes/research/transition-dataset-pilot.md) for the
+See the [pilot report](../../notes/transition-corpus.md) for the
 counts, audit, examples, and decision.
 
 ## P1 fix-commit linkage and the fresh holdout (2026-12-03)
 
-First measurement of the amended Phase 0/1 (review: [plan-review-v0.1.md](../../notes/research/plan-review-v0.1.md),
-results: [p1-fix-link-v0.1.md](../../notes/research/p1-fix-link-v0.1.md)).
+First measurement of the amended Phase 0/1 (review: [plan-review-v0.1.md](../../notes/ml-plan.md),
+results: [p1-fix-link-v0.1.md](../../notes/fix-link-supervision.md)).
 
 `link_constructs.py` reads `rust_ecosystem/compiler_result_v3`, where each
 advisory has a vulnerable and a fixed snapshot keyed by the fix commit, and
@@ -455,7 +452,7 @@ verdict carries no signal; the fix-link ranker is *anti*-correlated with
 replaceability. `Y` clusters by API and pattern (`write_bytes` 20/20,
 `transmute` 19/20, `assume_init` 0/31, `ptr::deref` 0/20), i.e. the missing
 information is about provenance and ownership, which the rule inventory does
-not emit. Full note: [site-verdict-v0.1.md](../../notes/research/site-verdict-v0.1.md).
+not emit. Full note: [site-verdict-v0.1.md](../../notes/site-classifier.md).
 
 ## P2 origin feature (2026-12-04)
 
@@ -489,7 +486,7 @@ Feasibility model (repo-grouped OOF AUC, crate bootstrap; features only):
 Origin's marginal over API is +0.057 [−0.012, +0.188] — directional at 26
 crates. The level is the result: the binary target is learnable from API
 identity at 0.87, while the rule verdict on the same labels is 0.49. Full note:
-[site-verdict-v0.2.md](../../notes/research/site-verdict-v0.2.md).
+[site-verdict-v0.2.md](../../notes/site-classifier.md).
 
 ## P2 guard-dominance depth (2026-12-04)
 
@@ -506,4 +503,4 @@ function. `Y` rate 20 % guarded vs 27 % unguarded; `len_cap` is 3/3. Model
 **+0.005 [+0.000, +0.016]**. A checked precondition supports keeping an
 operation behind a boundary (the dropped `M` descriptor), not replacing it with
 a safe API, so the feature is kept for triage rather than the binary model.
-Full note: [site-verdict-v0.3.md](../../notes/research/site-verdict-v0.3.md).
+Full note: [site-verdict-v0.3.md](../../notes/site-classifier.md).

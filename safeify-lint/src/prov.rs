@@ -137,7 +137,7 @@ const MAX_DEPTH: usize = 24;
 const MAX_CALL_DEPTH: usize = 8;
 
 /// How a sink argument was classified, for the coverage metric in
-/// `notes/research/engine.md` §7 ("how many sink calls are still `unknown`").
+/// `notes/semantic-engine.md` §7 ("how many sink calls are still `unknown`").
 #[derive(Default)]
 pub struct ProvCounts {
     literal: Cell<u64>,

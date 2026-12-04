@@ -166,7 +166,7 @@ they are skipped, not repaired:
 
 ## 4. Evaluation protocol (do NOT benchmark on synthetic)
 
-Per `notes/research/synthetic-data-theory.md`:
+Per `notes/pair-model.md`:
 
 1. **Real-only baseline**: train on `train_real.csv`, test on held-out real
    snippets (project-wise split of `testdata/`). Do not train on the shipped
@@ -176,7 +176,7 @@ Per `notes/research/synthetic-data-theory.md`:
 3. **Real + synthetic**: train on `train_mixed.csv`, test on the same hold-out.
 4. **+ hard negatives**: add `train_hard.csv` rows to training.
 5. Report per-pattern recall and the FP rate on `verdict=irreplaceable`
-   snippets — the FP-reduction target of `notes/research/research-vectors.md`.
+   snippets — the FP-reduction target of `notes/ml-plan.md`.
 
 Never report a number measured on synthetic data as a result. The shipped
 valid pair file is 10 pairs (5 pos / 5 neg); the enlarged

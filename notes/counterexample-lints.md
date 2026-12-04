@@ -4,7 +4,7 @@
 >
 > Source paper: M. Hassnain, C. Stanford, *Counterexamples in Safe Rust*,
 > ASEW '24, [doi:10.1145/3691621.3694943](https://doi.org/10.1145/3691621.3694943).
-> Implementation: [`safeify-lint/`](../../safeify-lint/)
+> Implementation: [`safeify-lint/`](../safeify-lint/)
 
 ## 1. Why this is a separate analysis from NIRM 3's verdicts
 
@@ -63,7 +63,7 @@ analysis, and is not implemented.
 `literal < param < tainted < unknown`, plus `trusted` for values Cargo
 provides (`OUT_DIR`, `CARGO_*`) that are safe whoever calls them. `unknown`
 never produces a finding; precision comes from refusing to guess. Implemented in
-[`safeify-lint/src/prov.rs`](../../safeify-lint/src/prov.rs):
+[`safeify-lint/src/prov.rs`](../safeify-lint/src/prov.rs):
 
 - **literal** — string/byte/raw literal, `Path::new`, `PathBuf::from`,
   `Some(..)`/`Ok(..)`, `concat!` of literals;
@@ -179,12 +179,12 @@ by `(rule, path, line)`:
 | **total** | **0** | **23** | **247** |
 
 **270 findings in 93 of 8,426 files** (1.1%). Artifacts:
-[`lint_corpus_semantic_2026-11-21d_union.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-21d_union.json)
+[`lint_corpus_semantic_2026-11-21d_union.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-21d_union.json)
 (host and Windows passes separately in `_host.json` / `_win.json`, and the
 `SAFEIFY_INTERPROC=0` A/B in `_nointerproc.json`); the per-rule diff against the
 frozen census is printed by
-[`run_semantic_corpus.py`](../../safeify-lint/corpus/run_semantic_corpus.py) and
-summarised in [engine.md §7](engine.md#7-measurements-the-engine-must-produce).
+[`run_semantic_corpus.py`](../safeify-lint/corpus/run_semantic_corpus.py) and
+summarised in [semantic-engine.md §7](semantic-engine.md#7-measurements-the-engine-must-produce).
 The step-3 run (286 sites, 2026-11-21c), the step-2 run (284, 2026-11-21b),
 the step-1 run (263, 2026-11-21) and the pre-review run (261, 2026-11-20) are
 kept under their dates for the deltas.
@@ -207,7 +207,7 @@ Against the frozen census (249 distinct sites in 91 files) the union shares
   only to build scripts, not to library code) stops reporting them.
 - **Old-only, 4 / new-only, 4:** the same `simd-json` `examples/perf.rs` sites,
   now reported at the *argument's* line rather than the multi-line call's first
-  line (the `format!` argument; see engine.md §5c).
+  line (the `format!` argument; see semantic-engine.md §5c).
 - **New-only, 34:** writes composed from a caller directory
   (`out_dir.join(..)`, `parent.join(..)`, `self.write().join(file)`) that the
   text engine left `unknown`: `mdbook` 14, `openssl-src` 10,
@@ -249,7 +249,7 @@ justified the port, on the same corpus:
 251 findings in 91 of 8,426 files; 26 in `build.rs`, 41 in
 `tests/`+`examples/`; concentration `mdbook` 48, `openssl-src` 45,
 `slice-deque` 27, `bam` 24, `tough` 22, `arrayfire` 16. Artifact:
-[`lint_corpus_2026-11-19.json`](../../safeify-lint/out/lint_corpus_2026-11-19.json).
+[`lint_corpus_2026-11-19.json`](../safeify-lint/out/lint_corpus_2026-11-19.json).
 
 Caveats: this is a *pilot* corpus, not the paper's crates.io selection, so the
 counts are not comparable with their Table 2 rates. `fs_tainted_path` dominates
@@ -450,7 +450,7 @@ function depth.
    (2), `temporary` (2), `tough` (3). The same function also collapsed
    `literal + literal` to `unknown`, so `Path::new("/etc").join("ld.so.preload")`
    could never reach the danger table — a recall hole, not just noise. Fixed in
-   [`sink::join_prov`](../../safeify-lint/src/sink.rs) (composition keeps the
+   [`sink::join_prov`](../safeify-lint/src/sink.rs) (composition keeps the
    class of the more caller-controlled part and concatenates two literals),
    pinned by `joined_caller_path` and `joined_special_path` in `fixtures/rules`.
 7. **A closure parameter claimed caller control.** `local_prov` classified any
@@ -548,7 +548,7 @@ third (`xcb`'s parameter-chosen `rustfmt`) was a genuine finding.
 ## 9. Known limitations
 
 Semantic-analysis limits (the engine side is documented in
-[engine.md §4.3](engine.md#43-what-is-not-implemented-and-the-report-must-say-so)):
+[semantic-engine.md §4.3](semantic-engine.md#43-what-is-not-implemented-and-the-report-must-say-so)):
 
 - **Cross-crate depth is out of scope.** `no_deps` is deliberate: dependency
   sources are not loaded, so a wrapper in another crate classifies `unknown`

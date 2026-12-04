@@ -4,7 +4,7 @@
 > cross-target coverage; crate-local calls interpreted at the call site;
 > `format!` arguments resolved) · 2026-11-21**
 >
-> Code: [`safeify-lint/`](../../safeify-lint/).
+> Code: [`safeify-lint/`](../safeify-lint/).
 >
 > The engine is the rust-analyzer implementation of `safeify-lint`. The removed
 > regex-era Python files are no longer maintained or used for parity.
@@ -87,7 +87,7 @@ resolution result:
 
 The lattice is unchanged — `literal < param < tainted < trusted < unknown`,
 `unknown` never fires, `trusted` covers Cargo-provided variables — because the
-25-site audit in [counterexamples.md](counterexamples.md) was labelled against
+25-site audit in [counterexamples.md](counterexample-lints.md) was labelled against
 it, and the labels must stay comparable. What changes is how a value's
 position in the lattice is *computed*.
 
@@ -128,7 +128,7 @@ path helpers, re-evaluating a body at a call site is cheaper than building,
 joining and re-joining per-function summaries, and it is more precise where it
 matters: `fn resolve_binary()` is `trusted` only where it actually canonicalises.
 
-Bounds, both in [`safeify-lint/src/prov.rs`](../../safeify-lint/src/prov.rs):
+Bounds, both in [`safeify-lint/src/prov.rs`](../safeify-lint/src/prov.rs):
 `MAX_DEPTH = 24` expression levels and `MAX_CALL_DEPTH = 8` crate-local calls
 along one path. A function already on the traversal stack is not entered again,
 so a recursive helper yields `unknown` on that branch; because `unknown`
@@ -137,7 +137,7 @@ Interprocedural evaluation is switched off while the field index is built
 (§4.2), where the only question is "what is assigned to this field".
 
 Measured effect on the corpus is in §7; the regression fixture
-([`fixtures/interproc`](../../safeify-lint/fixtures/interproc)) fixes
+([`fixtures/interproc`](../safeify-lint/fixtures/interproc)) fixes
 five behaviours: a helper, a two-hop chain and a local method carry the
 caller's path into the sink; a literal return makes the sink see the literal; a
 callee that keeps only `file_name()` is trusted (silent); a recursive return is
@@ -207,7 +207,7 @@ diff; the results are the corpus tables in §7. What stays is the Python
 orchestration — corpus walking, the frozen split, report generation and the
 audit sheet builder are I/O and bookkeeping, not analysis — and the
 reproducible rule-level comparison against the frozen census that
-[`run_semantic_corpus.py`](../../safeify-lint/corpus/run_semantic_corpus.py)
+[`run_semantic_corpus.py`](../safeify-lint/corpus/run_semantic_corpus.py)
 prints on every run.
 
 ## 5b. What the semantic engine does that text cannot
@@ -235,7 +235,7 @@ contains `std` with an empty dependency list, and everything re-exported from
 `alloc` (`String`, `Vec`, `Box`) or resolved through std impls (`Deref`,
 `AsRef`, `ToString`) silently fails to resolve — `String::new()` comes back as a
 type error. The engine carries a one-line fix in
-[`safeify-lint/patches/rust-analyzer-sysroot-deps.patch`](../../safeify-lint/patches/rust-analyzer-sysroot-deps.patch)
+[`safeify-lint/patches/rust-analyzer-sysroot-deps.patch`](../safeify-lint/patches/rust-analyzer-sysroot-deps.patch)
 (pass `false` for the sysroot load; `no_deps` describes the analysed package
 only), applied by `cargo.sh`. Without it, measured resolution on fixtures drops
 from `String`/`PathBuf` methods resolving to *nothing* resolving.
@@ -258,7 +258,7 @@ arguments are expressions, and `Semantics::as_format_args_parts` returns the
 resolution of every *implicit capture* in the template (`{name}`), so
 `format!("{root}/{name}")` and `format!("{}/{}", root, name)` are both "join of
 the pieces". The engine reads exactly that node
-([`prov.rs::format_args_prov`](../../safeify-lint/src/prov.rs)).
+([`prov.rs::format_args_prov`](../safeify-lint/src/prov.rs)).
 Two consequences worth recording: the result carries no literal *value* (the
 pieces are formatted into a new string, so a literal-path rule must not read the
 format string as the path), and a multi-line call is reported at the
@@ -287,7 +287,7 @@ recall hole, not a false positive).
 - One local patch to the vendored tree (sysroot dependency edges, §5c),
   checked in as a patch file and applied by `cargo.sh`.
 - Built from the vendored source at
-  [`vendors/rust-analyzer`](../../vendors/rust-analyzer) (git `aa198229`,
+  [`vendors/rust-analyzer`](../vendors/rust-analyzer) (git `aa198229`,
   2026-11-19) via path dependencies, so the analysis engine is pinned to code
   checked into this repository. Release build: 9m21s cold, 0.8s incremental.
   A compatible prebuilt server is also installed at `/usr/bin/rust-analyzer`.
@@ -295,10 +295,10 @@ recall hole, not a false positive).
   resolves in ~50 ms per crate, needs no network, and does not write a
   `Cargo.lock` into the vendored corpus.
 - Standard library comes from the same `rust-src` shim sysroot the LSP path
-  already uses ([`safeify-ai/ra_client.py`](../../safeify-ai/ra_client.py),
+  already uses ([`safeify-ai/ra_client.py`](../safeify-ai/ra_client.py),
   `~/.local/share/ra-detect/sysroot`), so `std::fs`/`std::process` paths
   resolve identically in both paths.
-- Build wrapper [`safeify-lint/cargo.sh`](../../safeify-lint/cargo.sh)
+- Build wrapper [`safeify-lint/cargo.sh`](../safeify-lint/cargo.sh)
   points `CARGO_HOME` at `.tools/cargo-home` (the global one is read-only here) and
   the target dir at `.tools/cargo-target`, outside the repository tree.
 
@@ -308,7 +308,7 @@ The frozen NIRM-3 evaluation never used `lint_safe.py`: it used `inventory.py`,
 which found `unsafe` regions, the calls inside them, raw-pointer dereferences
 and the enclosing function's guard context by scanning masked text. That was
 the last regex analysis on the critical path.
-[`safeify-ai/semantic_inventory.py`](../../safeify-ai/semantic_inventory.py)
+[`safeify-ai/semantic_inventory.py`](../safeify-ai/semantic_inventory.py)
 adapts `safeify-lint --inventory <file.rs>` into the same shape, and
 `detect.py` consumes it; the text scanner and its parity harness were retired
 after the parity result below, with the artifacts kept for provenance.
@@ -341,14 +341,14 @@ What the engine resolves where the text scanner guessed:
   `let` initializer and one method receiver; it is *not* the taint provenance
   lattice of `prov.rs` (that one is for the safe-code lints) and it is not
   points-to dataflow. Rationale and measurement: see
-  [site-verdict-v0.2.md](site-verdict-v0.2.md);
+  [site-classifier.md](site-classifier.md);
 - **guard dominance** (2026-12-04, P2): each call and deref carries
   `guards_dominating` and `guard_depth` — the guard kinds whose scope encloses
   the site *and* whose failure exits before it (`if <guard> { return }`,
   `if <guard> { ..site.. }`, `assert!`), not the function-level "a guard exists
   somewhere" summary. Negated conditions and `&&`/`||` chains are skipped
   rather than guessed. Rationale and measurement:
-  [site-verdict-v0.3.md](site-verdict-v0.3.md).
+  [site-classifier.md](site-classifier.md).
 
 ### Parity over the frozen 288 / 69 / 97 files
 
@@ -358,7 +358,7 @@ callees/spans/arguments, deref offsets, and each region's function
 name/signature/guards — after converting the text scanner's character offsets to
 the engine's byte offsets (one non-ASCII character before a site shifts every
 offset by two). Artifact:
-[`inventory_parity_2026-11-20.json`](../../safeify-ai/out/inventory_parity_2026-11-20.json).
+[`inventory_parity_2026-11-20.json`](../safeify-ai/out/inventory_parity_2026-11-20.json).
 
 **454 files, 217 with at least one difference, 452 differences. No site the
 detector acts on is lost**: zero text-only regions and zero text-only spec-DB
@@ -392,7 +392,7 @@ argument lists only.
 ### Re-measured frozen evaluation
 
 Same protocol as the NIRM-3 report, `detect.py` on the semantic inventory
-([`nirm3_eval_lsp_semantic_score.txt`](../../safeify-ai/out/nirm3_eval_lsp_semantic_score.txt)):
+([`nirm3_eval_lsp_semantic_score.txt`](../safeify-ai/out/nirm3_eval_lsp_semantic_score.txt)):
 
 | Metric | text inventory | semantic inventory |
 |---|---:|---:|
@@ -418,14 +418,14 @@ report documents the sensitivity). Re-running the four files whose verdicts
 moved reproduced two of them (`Box::from_raw/1-8.rs` and
 `CStr::from_ptr/1-12.rs` are claimed `N`, matching the frozen gold) and one
 moved back (`Vec::from_raw_parts/3-2.rs` claims `N` again) —
-[recheck artifact](../../safeify-ai/out/nirm3_eval_semantic_recheck_2026-11-20.json)
+[recheck artifact](../safeify-ai/out/nirm3_eval_semantic_recheck_2026-11-20.json)
 — so the per-site flips are hover variance, not the inventory.
 
 ## 7. Measurements the engine must produce
 
 Recorded here as they land, so the claim "semantic > text" is a number and not
 an assertion. The semantic column is the 2026-11-21d run after the final review
-pass ([counterexamples.md §8](counterexamples.md#defects-found-in-the-2026-11-21-review));
+pass ([counterexamples.md §8](counterexample-lints.md#defects-found-in-the-2026-11-21-review));
 the step-3 run (2026-11-21c), the step-2 run (2026-11-21b), the step-1 run
 (2026-11-21), the pre-review run (2026-11-20) and the `_prejoin_` artifacts are
 retained for the deltas.
@@ -444,53 +444,53 @@ retained for the deltas.
 Corpus-wide differential (329 crate versions, 8,426 files). The harness runs
 `--scope all`, so tests and examples stay in the census surface (the tool's own
 default is `--scope lib`). Artifacts, all regenerated by
-[`corpus_report.py`](../../safeify-lint/corpus/corpus_report.py):
+[`corpus_report.py`](../safeify-lint/corpus/corpus_report.py):
 
-- [`lint_corpus_semantic_2026-11-21d_union.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-21d_union.json)
+- [`lint_corpus_semantic_2026-11-21d_union.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-21d_union.json)
   — host ∪ Windows pass, **270 findings in 93 files** (census: 249 distinct
   sites in 91 files); severity 23 `warn` / 247 `info` (census: 31 `warn`).
   204 sites are shared with the census; the 45 old-only and 66 new-only sites
   are each accounted for in
-  [counterexamples.md §7.2](counterexamples.md#72-corpus-prevalence-current).
+  [counterexamples.md §7.2](counterexample-lints.md#72-corpus-prevalence-current).
   Old-only: 27 non-target `ci/` files, 4 argument-line shifts, 2 `copy`
   sources retired, 12 allowlisted build-tool basenames. New-only: 34 composed
   `param` writes the text engine could not see, 4 new warnings, 1 Windows-only
   `cmd`, 2 argv writes through an iterator adapter, 17 `parent`/`canonicalize`
   writes, 4 `file_name`-descendant writes.
-- [`lint_corpus_semantic_2026-11-21d_host.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-21d_host.json) /
-  [`_win.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-21d_win.json)
+- [`lint_corpus_semantic_2026-11-21d_host.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-21d_host.json) /
+  [`_win.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-21d_win.json)
   — the two cfg passes (329 packages each, **261 / 266** sites; 8 host-only,
   13 Windows-only).
-- [`lint_corpus_semantic_2026-11-21d_nointerproc.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-21d_nointerproc.json)
+- [`lint_corpus_semantic_2026-11-21d_nointerproc.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-21d_nointerproc.json)
   — the same host pass with `SAFEIFY_INTERPROC=0`, the A/B for the call-site
   interpretation: it closes 18 calls (298 → 280 `unknown`) and the report
   changes by 1 `info` site (`lettre` `tests/transport_file.rs`: a local
   helper's return supplies the path). The actionable set is identical.
-- [`lint_corpus_semantic_2026-11-21c_union.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-21c_union.json)
+- [`lint_corpus_semantic_2026-11-21c_union.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-21c_union.json)
   — the step-3 run (286 sites in 97 files), kept for the delta: 2 `info`
   `copy` sources retired and 4 `file_name`-descendant writes added.
-- [`lint_corpus_semantic_2026-11-21b_union.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-21b_union.json)
+- [`lint_corpus_semantic_2026-11-21b_union.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-21b_union.json)
   — the step-2 run (284 sites in 97 files), kept for the delta: 21 `info`
   `parent`/`canonicalize` writes.
-- [`lint_corpus_semantic_2026-11-21_union.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-21_union.json)
+- [`lint_corpus_semantic_2026-11-21_union.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-21_union.json)
   — the step-1 run (263 sites in 96 files), kept for the delta: 2 `info` argv
   writes through `nth`.
-- [`lint_corpus_semantic_2026-11-20_union.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-20_union.json)
+- [`lint_corpus_semantic_2026-11-20_union.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-20_union.json)
   — the pre-review run (261 sites in 94 files).
-- [`lint_corpus_semantic_2026-11-20_prejoin_union.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-20_prejoin_union.json)
+- [`lint_corpus_semantic_2026-11-20_prejoin_union.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-20_prejoin_union.json)
   — the pre-fix measurement (263 sites, 65 `warn`) kept for the delta:
   `join` no longer promotes a `param` to `tainted`, so its false warnings are
   now `info` (§7.1 and counterexamples §8).
 - the pre-interprocedural measurement (259 findings, commit `6c8f0d8`) stays at
-  [`lint_corpus_semantic_2026-11-20.json`](../../safeify-lint/out/lint_corpus_semantic_2026-11-20.json)
+  [`lint_corpus_semantic_2026-11-20.json`](../safeify-lint/out/lint_corpus_semantic_2026-11-20.json)
   so the delta is reproducible: `corpus_report.py --union ...--baseline` on the
   two files.
-- [`stats_2026-11-21d_host.jsonl`](../../safeify-lint/out/stats_2026-11-21d_host.jsonl) /
-  [`_win.jsonl`](../../safeify-lint/out/stats_2026-11-21d_win.jsonl) /
-  [`_nointerproc.jsonl`](../../safeify-lint/out/stats_2026-11-21d_nointerproc.jsonl)
+- [`stats_2026-11-21d_host.jsonl`](../safeify-lint/out/stats_2026-11-21d_host.jsonl) /
+  [`_win.jsonl`](../safeify-lint/out/stats_2026-11-21d_win.jsonl) /
+  [`_nointerproc.jsonl`](../safeify-lint/out/stats_2026-11-21d_nointerproc.jsonl)
   — per-crate classification counters behind the first four rows (the corpus
   driver aggregates them; the logs are
-  [`corpus_run_2026-11-21d_host.log`](../../safeify-lint/out/corpus_run_2026-11-21d_host.log)
+  [`corpus_run_2026-11-21d_host.log`](../safeify-lint/out/corpus_run_2026-11-21d_host.log)
   and `_win.log`).
 
 Reproduce the corpus numbers from the repository root:
@@ -514,7 +514,7 @@ Of the 169 unique sites, 18 are actionable (`warn`/`deny`) in 9 crates; all 18
 were read with four lines of context (15 labels carry over from the text-era
 sheet, 3 were new in the 2026-11-20 audit, and the build-tool allowlist retired
 10 carry-over sites), and the labels live in
-[`lint_audit_labels_2026-11-21d.json`](../../safeify-lint/out/lint_audit_labels_2026-11-21d.json):
+[`lint_audit_labels_2026-11-21d.json`](../safeify-lint/out/lint_audit_labels_2026-11-21d.json):
 
 | Rule | sites | correct (TP+TL) | strict TP |
 |---|---|---|---|
@@ -531,7 +531,7 @@ crate (`which`), which `no_deps` cannot see, and the field summary is a
 may-join. The allowlist changed the *denominator*, not the detections: the 10
 retired sites were "correct but useless" build-tool invocations, so strict TP
 rose from 12/28 to 12/18. The complete argument is in
-[counterexamples.md §7.3](counterexamples.md#73-precision-audit-current-2026-11-21d).
+[counterexamples.md §7.3](counterexample-lints.md#73-precision-audit-current-2026-11-21d).
 
 ```sh
 python3 safeify-lint/audit_lint.py \

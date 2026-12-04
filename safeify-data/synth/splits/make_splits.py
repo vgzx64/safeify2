@@ -331,7 +331,7 @@ verify an untouched checkout: `python splits/make_splits.py --check`.
 3. **Report once** on `test`: pair metrics + per-pattern recall + FP rate on
    `verdict=N` (irreplaceable) — `python splits/eval_protocol.py --preds ...`
 4. Never report a synthetic-measured number as a result
-   (`notes/research/synthetic-data-theory.md`).
+   (`notes/pair-model.md`).
 
 Gold verdicts per (api, pattern) live in `kb_verdicts.json`, transcribed from
 `vendors/SafeNet/knowledgebase/README.md`.

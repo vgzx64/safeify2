@@ -11,7 +11,7 @@ Modes
                          / F1 (macro), per-(api,pattern) recall on
                          gold-positive pairs, and FP rate on pairs whose BOTH
                          endpoints have verdict=N (irreplaceable) — the
-                         FP-reduction target of notes/research/research-vectors.md.
+                         FP-reduction target of notes/ml-plan.md.
 --pairs-preds FILE.csv --full
                          same, but scores the ENLARGED set
                          <split>_pairs_full.csv (see make_eval_full.py):
@@ -29,7 +29,7 @@ Modes
                          queries.
 
 Use `--split valid` to select epochs/thresholds; `--split test` is the
-report-once evaluation.  Protocol (notes/research/synthetic-data-theory.md):
+report-once evaluation.  Protocol (notes/pair-model.md):
 tune on `valid`, report `test` ONCE per model, never report a synthetic number.
 """
 

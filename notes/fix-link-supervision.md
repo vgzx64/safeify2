@@ -5,7 +5,7 @@
 > with blind labels. The headline is a negative result on both gates, with the
 > label definition identified as the binding problem.
 
-Governing note: [plan-review-v0.1.md](plan-review-v0.1.md). Scope unchanged:
+Governing note: [ml-plan.md](ml-plan.md). Scope unchanged:
 the deliverable is a classifier of unsafe usage.
 
 ## 1. Fix-link dataset (`link_constructs.py`)
@@ -134,7 +134,7 @@ remediation-class classifier.
    API family weighted toward replaceable operations, ~400 sites), or (b) run a
    two-pass adjudication protocol on M/N and keep a documented decision rule.
    **Decision 2026-12-03: (a), binary `Y` vs not-`Y`; (b) is dropped.** See
-   [plan-review-v0.1.md](plan-review-v0.1.md) §3.7; executed as holdout v2
+   [ml-plan.md](ml-plan.md) §3.7; executed as holdout v2
    (Y-enriched pool at the site level, same blind protocol).
 2. **Y-enriched sampling**: the current pool is 7 % Y; a 400-site pool from
    `set_len`/`as_ref`/`deref`/`transmute`-heavy files should reach 40+ Y.
