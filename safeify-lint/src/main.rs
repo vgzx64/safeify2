@@ -7,6 +7,7 @@
 mod fields;
 mod inventory;
 mod load;
+mod origin;
 mod paths;
 mod prov;
 mod rules;

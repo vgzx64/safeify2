@@ -11,9 +11,13 @@ use std::path::PathBuf;
 use std::process::Command;
 
 fn inventory() -> (String, serde_json::Value) {
+    inventory_of("inventory_snippet.rs")
+}
+
+fn inventory_of(name: &str) -> (String, serde_json::Value) {
     let file = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("fixtures")
-        .join("inventory_snippet.rs");
+        .join(name);
     let output = Command::new(env!("CARGO_BIN_EXE_safeify-lint"))
         .arg("--inventory")
         .arg(&file)
@@ -110,4 +114,77 @@ fn unsafe_regions_calls_derefs_and_guards() {
     );
     assert_eq!(block_derefs, ["*ptr"]);
     assert!(block["calls"].as_array().unwrap().is_empty());
+}
+
+/// Argument ownership origins: the feature the binary remediation target needs
+/// beyond the verdict rules. One case per class, in source order.
+#[test]
+fn argument_origins() {
+    let (_source, inv) = inventory_of("origin_snippet.rs");
+    let mut got: Vec<(String, Vec<String>)> = Vec::new();
+    for region in inv["regions"].as_array().unwrap() {
+        for call in region["calls"].as_array().unwrap() {
+            let callee = call["callee"].as_str().unwrap_or("").to_string();
+            if !(callee.ends_with("write_bytes") || callee.ends_with("transmute")) {
+                continue;
+            }
+            let args = call["args"].as_array().unwrap().len();
+            let origins = strings(call["arg_origins"].as_array().unwrap().iter().cloned());
+            assert_eq!(args, origins.len(), "one origin per argument: {callee}");
+            got.push((callee.rsplit("::").next().unwrap_or("").to_string(), origins));
+        }
+    }
+    let expected: &[(&str, &[&str])] = &[
+        ("write_bytes", &["ffi", "scalar", "scalar"]),
+        ("write_bytes", &["owned", "scalar", "scalar"]),
+        ("write_bytes", &["owned", "scalar", "scalar"]),
+        ("write_bytes", &["null", "scalar", "scalar"]),
+        ("write_bytes", &["borrowed", "scalar", "scalar"]),
+        ("write_bytes", &["ffi", "scalar", "scalar"]),
+        ("write_bytes", &["owned", "scalar", "scalar"]),
+        ("write_bytes", &["owned", "scalar", "scalar"]),
+        ("write_bytes", &["alloc", "scalar", "scalar"]),
+        ("write_bytes", &["owned", "scalar", "scalar"]),
+        ("transmute", &["scalar"]),
+    ];
+    let expected: Vec<(String, Vec<String>)> = expected
+        .iter()
+        .map(|(callee, origins)| {
+            (
+                callee.to_string(),
+                origins.iter().map(|s| s.to_string()).collect(),
+            )
+        })
+        .collect();
+    assert_eq!(got, expected);
+}
+
+/// The receiver is the value a method acts on: for `assume_init()`/`as_ptr()`
+/// it is the only origin the site has.
+#[test]
+fn receiver_origins() {
+    let (_source, inv) = inventory_of("origin_snippet.rs");
+    let mut got: Vec<(String, String)> = Vec::new();
+    for region in inv["regions"].as_array().unwrap() {
+        for call in region["calls"].as_array().unwrap() {
+            if let Some(recv) = call["recv_origin"].as_str() {
+                got.push((
+                    call["callee"].as_str().unwrap().to_string(),
+                    recv.to_string(),
+                ));
+            }
+        }
+    }
+    let expected: &[(&str, &str)] = &[
+        ("as_mut_ptr", "owned"),
+        ("as_mut_ptr", "owned"),
+        ("as_mut_ptr", "borrowed"),
+        ("as_mut_ptr", "owned"),
+        ("assume_init", "owned"),
+    ];
+    let expected: Vec<(String, String)> = expected
+        .iter()
+        .map(|(a, b)| (a.to_string(), b.to_string()))
+        .collect();
+    assert_eq!(got, expected);
 }

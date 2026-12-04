@@ -35,10 +35,15 @@ The corpus harness uses `--scope all` so its census surface stays comparable.
 
 `--inventory <FILE>` is the unsafe-region inventory consumed by
 [`safeify-ai`](../safeify-ai/README.md) for replaceability judging: unsafe
-regions, the calls inside them, raw derefs with the operand type classified, and
-the enclosing function's guards, all as JSON. It loads a standalone snippet the
-same way the LSP evidence path does, so `std::ptr::read` resolves without a
-`use` statement.
+regions, the calls inside them, raw derefs with the operand type classified, the
+enclosing function's guards, and for every call argument an **ownership origin**
+(`src/origin.rs`: `owned`, `borrowed`, `ffi`, `alloc`, `scalar`, `null`,
+`unknown`), plus the receiver's origin for method calls (the receiver is what
+the method acts on, so for `assume_init()`/`as_ptr()` it is the only origin),
+all as JSON. The origin is where the memory behind the value comes from — one
+level of `let` initializer and one level of method receiver; anything deeper is
+`unknown` rather than a guess. It loads a standalone snippet the same way the
+LSP evidence path does, so `std::ptr::read` resolves without a `use` statement.
 
 ## Rules
 

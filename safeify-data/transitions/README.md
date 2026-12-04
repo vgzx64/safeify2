@@ -133,6 +133,7 @@ The DB is opened read-only. Parent commits come from `ext_commits`, because
 | `make_holdout_batches.py --tag v2`, `adjudication/holdout_v2/` | binary rubric, 6 blind batches, blind second pass over batches 01–02 |
 | `holdout_binary_eval.py` + `out/holdout_v2_binary.{json,md}`, `out/holdout_v1_plus_v2_binary.{json,md}` | binary label reliability (kappa 0.788) and rule/ranker AUC on v2 and v1+v2 |
 | `out/ranker_v1_holdout_v2.jsonl` | P1 ranker scored on the v2 sites (transfer test) |
+| `score_origin_v2.py` + `out/holdout_v2_origin.{json,md}` | P2 origin feature: re-detect v2 with argument/receiver origins, coverage + within-family tables + feasibility AUC (API 0.87, API+origin 0.92) |
 | `features_unsafe.py`, `baseline_features.py` + `out/baseline_features_v0.5.{json,md}` | fingerprint features (unsafe API, FFI, pointers, memory shape) for binary classification |
 | `make_agreement_sample.py`, `score_agreement.py` + `adjudication/agreement/` | blind 60-row re-annotation: binary κ 0.96, mechanism κ 0.80 |
 | `adjudication/gate_batches.json` | gate-closing run: 161 queue rows + 170 expansion families |
@@ -454,3 +455,37 @@ replaceability. `Y` clusters by API and pattern (`write_bytes` 20/20,
 `transmute` 19/20, `assume_init` 0/31, `ptr::deref` 0/20), i.e. the missing
 information is about provenance and ownership, which the rule inventory does
 not emit. Full note: [site-verdict-v0.1.md](../../notes/research/site-verdict-v0.1.md).
+
+## P2 origin feature (2026-12-04)
+
+`safeify-lint --inventory` now emits an ownership origin per call argument and
+per method receiver (`safeify-lint/src/origin.rs`): `owned`, `borrowed`, `ffi`,
+`alloc`, `scalar`, `null`, `unknown`. `score_origin_v2.py` re-detected the 228
+v2 sites with the rebuilt engine and joined them to the blind labels (215 sites
+without `U`, 57 `Y`).
+
+| coverage | sites |
+|---|---:|
+| at least one argument/receiver origin | 185 |
+| at least one known origin | 117 |
+| `unknown` only | 98 |
+
+`Y` rate by first-argument origin: `scalar` 14/14, `owned` 28/66, `borrowed`
+4/13, `unknown` 9/83, `ffi` 0/7, `null`/`alloc` 0/2. The within-family cases
+are the point: `CStr::from_ptr` with an `owned` origin is 4/4 `Y`, with `ffi`
+0/5; `copy_nonoverlapping` with a `borrowed` origin is 3/3, with `unknown` 3/13.
+
+Feasibility model (repo-grouped OOF AUC, crate bootstrap; features only):
+
+| features | AUC [95 % CI] |
+|---|---:|
+| API family + origin | 0.922 [0.814, 0.978] |
+| API family only | 0.869 [0.656, 0.975] |
+| API family only (leave-one-crate-out) | 0.823 [0.573, 0.963] |
+| origin only | 0.836 [0.699, 0.933] |
+| detector rule verdict | 0.493 [0.467, 0.524] |
+
+Origin's marginal over API is +0.057 [−0.012, +0.188] — directional at 26
+crates. The level is the result: the binary target is learnable from API
+identity at 0.87, while the rule verdict on the same labels is 0.49. Full note:
+[site-verdict-v0.2.md](../../notes/research/site-verdict-v0.2.md).

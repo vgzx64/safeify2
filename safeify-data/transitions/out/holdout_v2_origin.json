@@ -1,0 +1,316 @@
+{
+ "sites": 215,
+ "crates": 26,
+ "Y": 57,
+ "coverage": {
+  "with_arg_origins": 185,
+  "with_known_origin": 117,
+  "unknown_only": 98
+ },
+ "origin_counts": {
+  "unknown": 103,
+  "ffi": 7,
+  "owned": 69,
+  "borrowed": 13,
+  "null": 1,
+  "scalar": 84,
+  "alloc": 1
+ },
+ "per_origin_y_rate": {
+  "alloc": {
+   "n": 1,
+   "Y": 0
+  },
+  "borrowed": {
+   "n": 13,
+   "Y": 4
+  },
+  "ffi": {
+   "n": 7,
+   "Y": 0
+  },
+  "missing": {
+   "n": 30,
+   "Y": 2
+  },
+  "null": {
+   "n": 1,
+   "Y": 0
+  },
+  "owned": {
+   "n": 66,
+   "Y": 28
+  },
+  "scalar": {
+   "n": 14,
+   "Y": 14
+  },
+  "unknown": {
+   "n": 83,
+   "Y": 9
+  }
+ },
+ "per_api_first_origin": {
+  "Box::from_raw": {
+   "unknown": 16,
+   "ffi": 2,
+   "owned": 1,
+   "borrowed": 1
+  },
+  "CStr::from_ptr": {
+   "missing": 1,
+   "unknown": 19,
+   "owned": 4,
+   "null": 1,
+   "ffi": 5
+  },
+  "Vec::from_raw_parts": {
+   "owned": 1,
+   "unknown": 2,
+   "alloc": 1
+  },
+  "as_ref": {
+   "missing": 2,
+   "unknown": 22,
+   "borrowed": 1
+  },
+  "assume_init": {
+   "owned": 31
+  },
+  "mem::transmute": {
+   "scalar": 14,
+   "unknown": 3,
+   "owned": 2
+  },
+  "mem::zeroed": {
+   "missing": 8
+  },
+  "offset_from": {
+   "unknown": 2
+  },
+  "ptr::copy_nonoverlapping": {
+   "unknown": 13,
+   "borrowed": 3,
+   "owned": 1
+  },
+  "ptr::deref": {
+   "missing": 19
+  },
+  "ptr::read": {
+   "unknown": 3,
+   "borrowed": 4,
+   "owned": 1
+  },
+  "ptr::write": {
+   "unknown": 2,
+   "borrowed": 4
+  },
+  "ptr::write_bytes": {
+   "owned": 20
+  },
+  "set_len": {
+   "owned": 5,
+   "unknown": 1
+  }
+ },
+ "per_api_origin_label": {
+  "Box::from_raw": {
+   "unknown": {
+    "n": 16,
+    "Y": 1
+   },
+   "ffi": {
+    "n": 2,
+    "Y": 0
+   },
+   "owned": {
+    "n": 1,
+    "Y": 0
+   },
+   "borrowed": {
+    "n": 1,
+    "Y": 0
+   }
+  },
+  "CStr::from_ptr": {
+   "missing": {
+    "n": 1,
+    "Y": 0
+   },
+   "unknown": {
+    "n": 19,
+    "Y": 1
+   },
+   "owned": {
+    "n": 4,
+    "Y": 4
+   },
+   "null": {
+    "n": 1,
+    "Y": 0
+   },
+   "ffi": {
+    "n": 5,
+    "Y": 0
+   }
+  },
+  "Vec::from_raw_parts": {
+   "owned": {
+    "n": 1,
+    "Y": 0
+   },
+   "unknown": {
+    "n": 2,
+    "Y": 0
+   },
+   "alloc": {
+    "n": 1,
+    "Y": 0
+   }
+  },
+  "as_ref": {
+   "missing": {
+    "n": 2,
+    "Y": 2
+   },
+   "unknown": {
+    "n": 22,
+    "Y": 1
+   },
+   "borrowed": {
+    "n": 1,
+    "Y": 1
+   }
+  },
+  "assume_init": {
+   "owned": {
+    "n": 31,
+    "Y": 0
+   }
+  },
+  "mem::transmute": {
+   "scalar": {
+    "n": 14,
+    "Y": 14
+   },
+   "unknown": {
+    "n": 3,
+    "Y": 3
+   },
+   "owned": {
+    "n": 2,
+    "Y": 2
+   }
+  },
+  "mem::zeroed": {
+   "missing": {
+    "n": 8,
+    "Y": 0
+   }
+  },
+  "offset_from": {
+   "unknown": {
+    "n": 2,
+    "Y": 0
+   }
+  },
+  "ptr::copy_nonoverlapping": {
+   "unknown": {
+    "n": 13,
+    "Y": 3
+   },
+   "borrowed": {
+    "n": 3,
+    "Y": 3
+   },
+   "owned": {
+    "n": 1,
+    "Y": 0
+   }
+  },
+  "ptr::deref": {
+   "missing": {
+    "n": 19,
+    "Y": 0
+   }
+  },
+  "ptr::read": {
+   "unknown": {
+    "n": 3,
+    "Y": 0
+   },
+   "borrowed": {
+    "n": 4,
+    "Y": 0
+   },
+   "owned": {
+    "n": 1,
+    "Y": 0
+   }
+  },
+  "ptr::write": {
+   "unknown": {
+    "n": 2,
+    "Y": 0
+   },
+   "borrowed": {
+    "n": 4,
+    "Y": 0
+   }
+  },
+  "ptr::write_bytes": {
+   "owned": {
+    "n": 20,
+    "Y": 20
+   }
+  },
+  "set_len": {
+   "owned": {
+    "n": 5,
+    "Y": 2
+   },
+   "unknown": {
+    "n": 1,
+    "Y": 0
+   }
+  }
+ },
+ "model": {
+  "api_only": {
+   "auc": 0.8690317566067066,
+   "ci95": [
+    0.6564385667298802,
+    0.975125796131415
+   ]
+  },
+  "api_plus_origin": {
+   "auc": 0.9215522984676882,
+   "ci95": [
+    0.8142452685783435,
+    0.9776045724903831
+   ]
+  },
+  "origin_only": {
+   "auc": 0.8360537419498112,
+   "ci95": [
+    0.6989584126068242,
+    0.9327402270548242
+   ]
+  },
+  "api_only_loco": {
+   "auc": 0.8234510326449034,
+   "ci95": [
+    0.5729756913798175,
+    0.9626751705565715
+   ]
+  }
+ },
+ "api_plus_origin_minus_api_only": {
+  "mean": 0.05659282959913228,
+  "ci95": [
+   -0.01233563916341963,
+   0.18781251710360689
+  ]
+ },
+ "protocol": "repo-grouped 5-fold OOF, crate bootstrap; labels without U; first-argument origin for the tables"
+}

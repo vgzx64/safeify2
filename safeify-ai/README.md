@@ -121,9 +121,9 @@ with `root` and `name` (calls are cut to `unknown` at recursion and at depth 8).
 including implicit captures.
 
 The frozen NIRM-3 evaluation (`detect.py`) consumes this inventory through
-`semantic_inventory.py`, so the unsafe regions, calls, raw derefs and guard
-context there come from the syntax tree and resolved types, not from masked
-source text. Historical parity records are retained under
+`semantic_inventory.py`, so the unsafe regions, calls (with each argument's and
+the receiver's ownership origin), raw derefs and guard context there come from
+the syntax tree and resolved types, not from masked source text. Historical parity records are retained under
 `research/detect/out/` for provenance.
 
 `--stats <FILE>` (or `--stats -` for one stderr line) writes classification
@@ -156,9 +156,15 @@ splits (288/69/97) are read-only inputs.
 
 ## JSON schema (per sink)
 
-`file, line, col, api, kind, callee, call_text, args, span, region, fn{name,
-signature,guards}, evidence{arg_types,ret_type,lsp}, verdict{v, confidence,
-reason, safe_alternative, encapsulate, pattern_hint, kb_gold, rules}`
+`file, line, col, api, kind, callee, call_text, args, arg_origins,
+recv_origin, span, region, fn{name, signature,guards}, evidence{arg_types,
+ret_type,lsp}, verdict{v, confidence, reason, safe_alternative, encapsulate,
+pattern_hint, kb_gold, rules}`
+
+`arg_origins`/`recv_origin` are the P2 ownership-origin classes from
+`safeify-lint --inventory` (`owned`, `borrowed`, `ffi`, `alloc`, `scalar`,
+`null`, `unknown`); they are evidence for a learned classifier, not inputs to
+the Y/M/N rules.
 
 ## rust-analyzer notes (this build, tag 2026-08-24)
 

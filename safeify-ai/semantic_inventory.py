@@ -49,6 +49,12 @@ class Call:
     span: tuple[int, int]
     args: list[str] = field(default_factory=list)
     arg_spans: list[tuple[int, int]] = field(default_factory=list)
+    # Ownership origin per argument (safeify-lint `origin` classes); empty when
+    # the call was reconstructed from an unresolved macro's tokens.
+    arg_origins: list[str] = field(default_factory=list)
+    # Method receiver origin; the receiver is the value the method acts on, so
+    # for `assume_init()`/`as_ref()` it is the only origin available.
+    recv_origin: str | None = None
     resolved: str | None = None
 
 
@@ -111,6 +117,8 @@ class Inventory:
                     span=(ch(c["span"][0]), ch(c["span"][1])),
                     args=list(c["args"]),
                     arg_spans=[(ch(a), ch(b)) for a, b in c["arg_spans"]],
+                    arg_origins=list(c.get("arg_origins") or []),
+                    recv_origin=c.get("recv_origin"),
                     resolved=c["resolved"],
                 )
                 for c in raw["calls"]

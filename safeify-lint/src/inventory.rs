@@ -58,6 +58,13 @@ pub struct Call {
     pub span: (u32, u32),
     pub args: Vec<String>,
     pub arg_spans: Vec<(u32, u32)>,
+    /// Ownership origin per argument (`crate::origin`), same order as `args`.
+    /// Empty for calls reconstructed from an unresolved macro's tokens.
+    pub arg_origins: Vec<&'static str>,
+    /// Ownership origin of the receiver for a method call (`None` for path
+    /// calls). The receiver is the value the method acts on, so for
+    /// argument-less methods (`assume_init`, `as_ref`) it is the only origin.
+    pub recv_origin: Option<&'static str>,
     /// Resolved `module::Type::fn` when rust-analyzer can resolve it.
     pub resolved: Option<String>,
     /// Offset of the callee name, used to decide which region owns the call.
@@ -261,6 +268,8 @@ fn clone_call(c: &Call) -> Call {
         span: c.span,
         args: c.args.clone(),
         arg_spans: c.arg_spans.clone(),
+        arg_origins: c.arg_origins.clone(),
+        recv_origin: c.recv_origin,
         resolved: c.resolved.clone(),
         member_start: c.member_start,
     }
@@ -333,6 +342,8 @@ fn call_out(
         span: (start, end),
         args: arg_texts(&arg_list),
         arg_spans: arg_spans(sema, db, file_id, &arg_list),
+        arg_origins: arg_origins(sema, db, &arg_list),
+        recv_origin: None,
         resolved,
         member_start: start,
     })
@@ -360,6 +371,10 @@ fn method_out(
         span: (start, end),
         args: arg_texts(&arg_list),
         arg_spans: arg_spans(sema, db, file_id, &arg_list),
+        arg_origins: arg_origins(sema, db, &arg_list),
+        recv_origin: method
+            .receiver()
+            .map(|receiver| crate::origin::of_arg(sema, db, &receiver)),
         resolved,
         member_start: start + 1,
     })
@@ -391,6 +406,17 @@ fn arg_spans(
     arg_list
         .args()
         .filter_map(|arg| source_range(sema, db, file_id, arg.syntax()))
+        .collect()
+}
+
+fn arg_origins(
+    sema: &Semantics<'_, RootDatabase>,
+    db: &RootDatabase,
+    arg_list: &ast::ArgList,
+) -> Vec<&'static str> {
+    arg_list
+        .args()
+        .map(|arg| crate::origin::of_arg(sema, db, &arg))
         .collect()
 }
 
@@ -626,6 +652,8 @@ fn parsed_macro_args(
                 span: (offset(path.syntax().text_range()), end(r_paren.text_range())),
                 args: arg_texts(&arg_list),
                 arg_spans: spanned_args(&arg_list, &offset, &end),
+                arg_origins: Vec::new(),
+                recv_origin: None,
                 resolved: None,
                 member_start: offset(path.syntax().text_range()),
             });
@@ -643,6 +671,8 @@ fn parsed_macro_args(
                 span: (offset(name.syntax().text_range()), end(r_paren.text_range())),
                 args: arg_texts(&arg_list),
                 arg_spans: spanned_args(&arg_list, &offset, &end),
+                arg_origins: Vec::new(),
+                recv_origin: None,
                 resolved: None,
                 member_start: offset(name.syntax().text_range()),
             });

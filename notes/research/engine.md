@@ -330,7 +330,18 @@ What the engine resolves where the text scanner guessed:
   pointer / not a raw pointer / unknown. `unknown` is kept (a frozen snippet is
   full of types nothing in the file defines), `not a raw pointer` is excluded;
 - **guards**: resolved call names and macro invocations, including calls found
-  in macro expansions, so `assert!(p.is_null())` is a `null_check`.
+  in macro expansions, so `assert!(p.is_null())` is a `null_check`;
+- **call-argument ownership origin** (2026-12-04, P2): each argument carries an
+  origin class — `owned` (a `Vec`/`String`/`Box`/array/`MaybeUninit` local or a
+  pointer derived from one), `borrowed` (a `&[T]`/`&mut [T]` view), `ffi`
+  (an `extern` function's parameter or return), `alloc` (`alloc::alloc*`,
+  `malloc`/`calloc`/`realloc`), `scalar`, `null`, `unknown`. A method call also
+  carries its receiver's origin, because the receiver is the value the method
+  acts on (`assume_init()`, `as_ptr()` have no other argument). It follows one
+  `let` initializer and one method receiver; it is *not* the taint provenance
+  lattice of `prov.rs` (that one is for the safe-code lints) and it is not
+  points-to dataflow. Rationale and measurement: see
+  [site-verdict-v0.2.md](site-verdict-v0.2.md).
 
 ### Parity over the frozen 288 / 69 / 97 files
 

@@ -1,9 +1,9 @@
 """CLI: detect replaceable-unsafe sinks and emit Y/M/N verdicts.
 
-Unsafe regions, the calls inside them and the raw derefs come from
-`safeify-lint --inventory` (rust-analyzer's syntax tree), not from masked
-source text; `semantic_inventory` adapts that JSON. LSP hover evidence for the
-type-based verdict rules is unchanged and optional.
+Unsafe regions, the calls inside them (with each argument's ownership origin),
+and the raw derefs come from `safeify-lint --inventory` (rust-analyzer's syntax
+tree), not from masked source text; `semantic_inventory` adapts that JSON. LSP
+hover evidence for the type-based verdict rules is unchanged and optional.
 
 Usage (from the repository root):
   source .venv/bin/activate
@@ -40,6 +40,8 @@ class Sink:
     call_text: str
     args: list[str] = field(default_factory=list)
     arg_spans: list[tuple[int, int]] = field(default_factory=list)
+    arg_origins: list[str] = field(default_factory=list)
+    recv_origin: str | None = None
     span: tuple[int, int] = (0, 0)
     region: object = None  # semantic_inventory.UnsafeRegion (innermost)
 
@@ -94,12 +96,13 @@ def find_sinks(src: str, inv: semantic_inventory.Inventory,
                 text = src[s:e].strip()
             region_sinks.append(Sink(api, "call", c.callee, text,
                                      list(c.args), list(c.arg_spans),
+                                     list(c.arg_origins), c.recv_origin,
                                      (s, e), region_for(s)))
         if not region_sinks:
             # no API call: fall back to raw-deref evidence -> ptr::deref family
             for d in inv.derefs_in(r):
                 region_sinks.append(Sink("ptr::deref", "raw_deref", d.snippet,
-                                         d.snippet, [], [],
+                                         d.snippet, [], [], [], None,
                                          (d.offset, d.offset + len(d.snippet)),
                                          region_for(d.offset)))
         sinks.extend(region_sinks)
@@ -155,6 +158,8 @@ def analyze_file(path: Path, db: spec_db.SpecDB,
             "callee": sink.callee,
             "call_text": sink.call_text,
             "args": sink.args,
+            "arg_origins": sink.arg_origins,
+            "recv_origin": sink.recv_origin,
             "span": list(sink.span),
             "region": None if reg is None else {
                 "kind": reg.kind, "name": reg.name,

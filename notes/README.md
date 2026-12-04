@@ -33,6 +33,7 @@ Working notes for the dissertation and the SafeNet experiments.
 | [research/plan-review-v0.1.md](research/plan-review-v0.1.md) | Active | Review of the Nov 2026 ML plan: unit = unsafe-site verdicts, five corrections, amended Phase 0/1 and restated gates |
 | [research/p1-fix-link-v0.1.md](research/p1-fix-link-v0.1.md) | Active | P1 fix-commit linkage (448 links, 66 with positives), ranker v1 (AUC 0.633, G1 not met), fresh 149-site holdout, label reliability κ 0.432 |
 | [research/site-verdict-v0.1.md](research/site-verdict-v0.1.md) | Active | Binary `Y` vs not-`Y` target: 228 fresh sites (57 `Y`), blind κ 0.788; rule verdict AUC 0.493, fix-link ranker 0.331 — no transfer |
+| [research/site-verdict-v0.2.md](research/site-verdict-v0.2.md) | Active | P2 origin feature (owned/borrowed/ffi/alloc/scalar/null/unknown): API-only AUC 0.87 (LOCO 0.82) vs rule 0.49; origin resolves within-family confusion, marginal +0.06 [−0.01, +0.19] |
 
 ### Historical notes (provenance only; do not cite as current)
 
