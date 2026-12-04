@@ -65,6 +65,12 @@ pub struct Call {
     /// calls). The receiver is the value the method acts on, so for
     /// argument-less methods (`assume_init`, `as_ref`) it is the only origin.
     pub recv_origin: Option<&'static str>,
+    /// Guard kinds that *dominate* this call: a check whose scope encloses the
+    /// call and whose failure exits before it. Function-level `FnContext.guards`
+    /// says a check exists somewhere; this says it covers the site.
+    pub guards_dominating: Vec<&'static str>,
+    /// Number of dominating guard scopes (the depth of the guard stack).
+    pub guard_depth: u32,
     /// Resolved `module::Type::fn` when rust-analyzer can resolve it.
     pub resolved: Option<String>,
     /// Offset of the callee name, used to decide which region owns the call.
@@ -80,6 +86,9 @@ pub struct Deref {
     /// `null` when the operand's type did not resolve, which is common in the
     /// frozen snippet corpus; `false` when it resolved to a non-raw-pointer.
     pub raw_ptr: Option<bool>,
+    /// Guard kinds that dominate this deref (see `Call.guards_dominating`).
+    pub guards_dominating: Vec<&'static str>,
+    pub guard_depth: u32,
 }
 
 /// A region before its call/deref lists are attached.
@@ -113,6 +122,8 @@ pub fn collect(
 ) -> FileInventory {
     let mut calls = all_calls(sema, db, file_id, source, ast.syntax());
     let mut derefs = all_derefs(sema, db, file_id, ast.syntax());
+    let guard_events = guard_events(ast, &calls);
+    attach_guards(&mut calls, &mut derefs, &guard_events);
 
     let mut descs = source_regions(ast);
     let mut expansion_descs: Vec<RegionDesc> = Vec::new();
@@ -161,6 +172,8 @@ pub fn collect(
                     offset: d.offset,
                     snippet: d.snippet.clone(),
                     raw_ptr: d.raw_ptr,
+                    guards_dominating: d.guards_dominating.clone(),
+                    guard_depth: d.guard_depth,
                 })
                 .collect(),
         })
@@ -270,6 +283,8 @@ fn clone_call(c: &Call) -> Call {
         arg_spans: c.arg_spans.clone(),
         arg_origins: c.arg_origins.clone(),
         recv_origin: c.recv_origin,
+        guards_dominating: c.guards_dominating.clone(),
+        guard_depth: c.guard_depth,
         resolved: c.resolved.clone(),
         member_start: c.member_start,
     }
@@ -344,6 +359,8 @@ fn call_out(
         arg_spans: arg_spans(sema, db, file_id, &arg_list),
         arg_origins: arg_origins(sema, db, &arg_list),
         recv_origin: None,
+        guards_dominating: Vec::new(),
+        guard_depth: 0,
         resolved,
         member_start: start,
     })
@@ -375,6 +392,8 @@ fn method_out(
         recv_origin: method
             .receiver()
             .map(|receiver| crate::origin::of_arg(sema, db, &receiver)),
+        guards_dominating: Vec::new(),
+        guard_depth: 0,
         resolved,
         member_start: start + 1,
     })
@@ -471,6 +490,8 @@ fn deref_out(
         offset,
         snippet: source_text(sema, db, prefix.syntax()),
         raw_ptr,
+        guards_dominating: Vec::new(),
+        guard_depth: 0,
     })
 }
 
@@ -654,6 +675,8 @@ fn parsed_macro_args(
                 arg_spans: spanned_args(&arg_list, &offset, &end),
                 arg_origins: Vec::new(),
                 recv_origin: None,
+                guards_dominating: Vec::new(),
+                guard_depth: 0,
                 resolved: None,
                 member_start: offset(path.syntax().text_range()),
             });
@@ -673,6 +696,8 @@ fn parsed_macro_args(
                 arg_spans: spanned_args(&arg_list, &offset, &end),
                 arg_origins: Vec::new(),
                 recv_origin: None,
+                guards_dominating: Vec::new(),
+                guard_depth: 0,
                 resolved: None,
                 member_start: offset(name.syntax().text_range()),
             });
@@ -684,6 +709,8 @@ fn parsed_macro_args(
                 offset: offset(prefix.syntax().text_range()),
                 snippet: prefix.syntax().text().to_string(),
                 raw_ptr: None,
+                guards_dominating: Vec::new(),
+                guard_depth: 0,
             });
         } else if let Some(block) = ast::BlockExpr::cast(node.clone()) {
             let (Some(unsafe_token), Some(stmt_list)) = (block.unsafe_token(), block.stmt_list())
@@ -802,6 +829,204 @@ fn callee_name(
             .unwrap_or_default(),
         _ => String::new(),
     }
+}
+
+/// A recognised check whose scope encloses the nodes in `start..end`.
+struct GuardEvent {
+    kinds: Vec<&'static str>,
+    start: u32,
+    end: u32,
+}
+
+/// Attach the dominating guards to every call and deref.
+fn attach_guards(calls: &mut [Call], derefs: &mut [Deref], events: &[GuardEvent]) {
+    for call in calls.iter_mut() {
+        let (kinds, depth) = dominating(events, call.member_start);
+        call.guards_dominating = kinds;
+        call.guard_depth = depth;
+    }
+    for deref in derefs.iter_mut() {
+        let (kinds, depth) = dominating(events, deref.offset);
+        deref.guards_dominating = kinds;
+        deref.guard_depth = depth;
+    }
+}
+
+fn dominating(events: &[GuardEvent], offset: u32) -> (Vec<&'static str>, u32) {
+    let mut kinds: BTreeSet<&'static str> = BTreeSet::new();
+    let mut depth = 0;
+    for event in events {
+        if event.start < offset && offset < event.end {
+            kinds.extend(event.kinds.iter().copied());
+            depth += 1;
+        }
+    }
+    (kinds.into_iter().collect(), depth)
+}
+
+/// Statement-level checks that dominate what follows them:
+///
+/// * `if <guard> { return/panic/break/continue }` — after the if, the check
+///   held, so it dominates the rest of the enclosing block;
+/// * `if <guard> { ..site.. }` — the site only runs when the check held;
+/// * `assert!(..)`/`assert_eq!(..)` statements.
+///
+/// Negated conditions (`if !p.is_null() { return }` establishes the opposite)
+/// and conditions containing `&&`/`||` (the polarity of one conjunct is not
+/// established by the other) are skipped rather than guessed.
+fn guard_events(ast: &ast::SourceFile, calls: &[Call]) -> Vec<GuardEvent> {
+    let mut events = Vec::new();
+    for node in ast.syntax().descendants() {
+        if let Some(if_expr) = ast::IfExpr::cast(node.clone()) {
+            let (Some(condition), Some(branch)) = (if_expr.condition(), if_expr.then_branch())
+            else {
+                continue;
+            };
+            if is_negated(&condition) || has_bool_chain(&condition) {
+                continue;
+            }
+            let kinds = predicate_kinds(&condition, calls);
+            if kinds.is_empty() {
+                continue;
+            }
+            let Some(block) = statement_block(if_expr.syntax()) else {
+                continue;
+            };
+            if block_diverges(&branch) {
+                events.push(GuardEvent {
+                    kinds,
+                    start: if_expr.syntax().text_range().end().into(),
+                    end: block.syntax().text_range().end().into(),
+                });
+            } else {
+                events.push(GuardEvent {
+                    kinds,
+                    start: branch.syntax().text_range().start().into(),
+                    end: branch.syntax().text_range().end().into(),
+                });
+            }
+        } else if let Some(mac) = ast::MacroCall::cast(node) {
+            if !macro_is_assert(&mac) {
+                continue;
+            }
+            let Some(block) = statement_block(mac.syntax()) else {
+                continue;
+            };
+            events.push(GuardEvent {
+                kinds: vec!["assert"],
+                start: mac.syntax().text_range().end().into(),
+                end: block.syntax().text_range().end().into(),
+            });
+        }
+    }
+    events
+}
+
+/// The block that owns this node as a *statement*, or `None` when the node is
+/// nested in an expression (`let x = if ..`, a call argument, a tail expr).
+fn statement_block(node: &SyntaxNode) -> Option<ast::BlockExpr> {
+    let mut saw_stmt = false;
+    for parent in node.ancestors().skip(1) {
+        match parent.kind() {
+            syntax::SyntaxKind::EXPR_STMT => saw_stmt = true,
+            syntax::SyntaxKind::MACRO_EXPR if saw_stmt => {}
+            syntax::SyntaxKind::STMT_LIST => {
+                // Statement-level when an expression statement was crossed;
+                // otherwise only the list's tail expression qualifies.
+                let is_tail = node.parent().is_some_and(|inner| inner == parent);
+                if saw_stmt || is_tail {
+                    return ast::BlockExpr::cast(parent.parent()?);
+                }
+                return None;
+            }
+            _ if saw_stmt => return None,
+            _ => {}
+        }
+    }
+    None
+}
+
+fn is_negated(condition: &ast::Expr) -> bool {
+    match condition {
+        ast::Expr::ParenExpr(paren) => paren.expr().is_some_and(|inner| is_negated(&inner)),
+        ast::Expr::PrefixExpr(prefix) => prefix.op_kind() == Some(ast::UnaryOp::Not),
+        _ => false,
+    }
+}
+
+fn has_bool_chain(condition: &ast::Expr) -> bool {
+    condition
+        .syntax()
+        .descendants()
+        .filter_map(ast::BinExpr::cast)
+        .any(|bin| {
+            matches!(
+                bin.op_kind(),
+                Some(ast::BinaryOp::LogicOp(ast::LogicOp::And | ast::LogicOp::Or))
+            )
+        })
+}
+
+/// Guard kinds named by the calls whose spans lie inside the condition.
+fn predicate_kinds(condition: &ast::Expr, calls: &[Call]) -> Vec<&'static str> {
+    let range = condition.syntax().text_range();
+    let (lo, hi) = (u32::from(range.start()), u32::from(range.end()));
+    let mut kinds: BTreeSet<&'static str> = BTreeSet::new();
+    for call in calls {
+        if call.span.0 >= lo && call.span.1 <= hi {
+            let name = call.callee.rsplit("::").next().unwrap_or(&call.callee);
+            if let Some(kind) = classify_guard(name, false) {
+                kinds.insert(kind);
+            }
+        }
+    }
+    kinds.into_iter().collect()
+}
+
+/// Does the branch always leave (`return`/`break`/`continue`/`panic!`)?
+fn block_diverges(block: &ast::BlockExpr) -> bool {
+    let Some(list) = block.stmt_list() else {
+        return false;
+    };
+    list.statements().any(|stmt| match stmt {
+        ast::Stmt::ExprStmt(expr_stmt) => {
+            expr_stmt.expr().is_some_and(|expr| expr_diverges(&expr))
+        }
+        _ => false,
+    })
+}
+
+fn expr_diverges(expr: &ast::Expr) -> bool {
+    match expr {
+        ast::Expr::ReturnExpr(_) | ast::Expr::BreakExpr(_) | ast::Expr::ContinueExpr(_) => true,
+        ast::Expr::MacroExpr(mac) => mac.macro_call().is_some_and(|call| macro_is_panic(&call)),
+        ast::Expr::BlockExpr(block) => block_diverges(block),
+        _ => false,
+    }
+}
+
+fn macro_is_panic(mac: &ast::MacroCall) -> bool {
+    macro_name(mac).is_some_and(|name| {
+        matches!(
+            name.as_str(),
+            "panic" | "unreachable" | "todo" | "unimplemented"
+        )
+    })
+}
+
+fn macro_is_assert(mac: &ast::MacroCall) -> bool {
+    macro_name(mac).is_some_and(|name| {
+        matches!(
+            name.as_str(),
+            "assert" | "assert_eq" | "assert_ne" | "debug_assert"
+                | "debug_assert_eq" | "debug_assert_ne"
+        )
+    })
+}
+
+fn macro_name(mac: &ast::MacroCall) -> Option<String> {
+    let path = mac.path()?;
+    path.segment()?.name_ref().map(|name| name.text().to_string())
 }
 
 fn classify_guard(name: &str, is_macro: bool) -> Option<&'static str> {

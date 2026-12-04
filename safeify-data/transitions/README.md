@@ -134,6 +134,7 @@ The DB is opened read-only. Parent commits come from `ext_commits`, because
 | `holdout_binary_eval.py` + `out/holdout_v2_binary.{json,md}`, `out/holdout_v1_plus_v2_binary.{json,md}` | binary label reliability (kappa 0.788) and rule/ranker AUC on v2 and v1+v2 |
 | `out/ranker_v1_holdout_v2.jsonl` | P1 ranker scored on the v2 sites (transfer test) |
 | `score_origin_v2.py` + `out/holdout_v2_origin.{json,md}` | P2 origin feature: re-detect v2 with argument/receiver origins, coverage + within-family tables + feasibility AUC (API 0.87, API+origin 0.92) |
+| `score_guard_v2.py` + `out/holdout_v2_guard.{json,md}` | P2 guard-dominance depth: 15/215 sites guarded, no marginal signal (+0.005 AUC); guards reserved for M/N triage |
 | `features_unsafe.py`, `baseline_features.py` + `out/baseline_features_v0.5.{json,md}` | fingerprint features (unsafe API, FFI, pointers, memory shape) for binary classification |
 | `make_agreement_sample.py`, `score_agreement.py` + `adjudication/agreement/` | blind 60-row re-annotation: binary κ 0.96, mechanism κ 0.80 |
 | `adjudication/gate_batches.json` | gate-closing run: 161 queue rows + 170 expansion families |
@@ -489,3 +490,20 @@ Origin's marginal over API is +0.057 [−0.012, +0.188] — directional at 26
 crates. The level is the result: the binary target is learnable from API
 identity at 0.87, while the rule verdict on the same labels is 0.49. Full note:
 [site-verdict-v0.2.md](../../notes/research/site-verdict-v0.2.md).
+
+## P2 guard-dominance depth (2026-12-04)
+
+Calls and derefs now carry `guards_dominating`/`guard_depth`: a check whose
+scope encloses the site and whose failure exits before it (`if <guard> {
+return }`, `if <guard> { ..site.. }`, `assert!`). This replaces the
+function-level "a guard exists somewhere" summary for per-site use. Negated and
+`&&`/`||` conditions are skipped rather than guessed.
+
+On holdout v2 (215 labeled sites, 57 `Y`): **15 sites** have a dominating guard
+(`assert` 11, `len_cap` 3, `null_check` 1), 54 have a guard somewhere in the
+function. `Y` rate 20 % guarded vs 27 % unguarded; `len_cap` is 3/3. Model
+(API + origin + guard) 0.926 [0.822, 0.979] versus API + origin 0.922 → marginal
+**+0.005 [+0.000, +0.016]**. A checked precondition supports keeping an
+operation behind a boundary (the dropped `M` descriptor), not replacing it with
+a safe API, so the feature is kept for triage rather than the binary model.
+Full note: [site-verdict-v0.3.md](../../notes/research/site-verdict-v0.3.md).

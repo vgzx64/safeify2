@@ -56,7 +56,7 @@ def detect(files: list[Path], report: Path, jobs: int) -> None:
 
 
 def origins_of(report: Path) -> dict[str, dict]:
-    """id -> {"recv": origin|None, "args": [origin, ...]}."""
+    """id -> {"recv", "args", "guards", "depth"} (origin and guard evidence)."""
     out: dict[str, dict] = {}
     for rep in json.loads(report.read_text())["reports"]:
         parts = Path(rep["file"]).parts
@@ -68,6 +68,9 @@ def origins_of(report: Path) -> dict[str, dict]:
             out[f"{repo}:{rel}:{s['line']}"] = {
                 "recv": s.get("recv_origin"),
                 "args": list(s.get("arg_origins") or []),
+                "guards": list(s.get("guards_dominating") or []),
+                "depth": int(s.get("guard_depth") or 0),
+                "fn_guards": list((s.get("fn") or {}).get("guards") or []),
             }
     return out
 
@@ -85,11 +88,14 @@ def load_rows() -> list[dict]:
         lab = labels.get(r["id"])
         if lab is None:
             continue
-        got = origin.get(r["id"]) or {"recv": None, "args": []}
+        got = origin.get(r["id"]) or {"recv": None, "args": [], "guards": [],
+                                     "depth": 0, "fn_guards": []}
         # Method receivers are the value the method acts on; count them as
         # argument 0, as Rust does for `self`.
         combined = ([got["recv"]] if got["recv"] else []) + got["args"]
-        r = dict(r, label=lab, origins=combined, recv_origin=got["recv"])
+        r = dict(r, label=lab, origins=combined, recv_origin=got["recv"],
+                 guards=got["guards"], guard_depth=got["depth"],
+                 fn_guards=got["fn_guards"])
         rows.append(r)
     return rows
 

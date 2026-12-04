@@ -42,8 +42,12 @@ enclosing function's guards, and for every call argument an **ownership origin**
 the method acts on, so for `assume_init()`/`as_ptr()` it is the only origin),
 all as JSON. The origin is where the memory behind the value comes from — one
 level of `let` initializer and one level of method receiver; anything deeper is
-`unknown` rather than a guess. It loads a standalone snippet the same way the
-LSP evidence path does, so `std::ptr::read` resolves without a `use` statement.
+`unknown` rather than a guess. Each call and deref also carries
+`guards_dominating` (guard kinds whose scope encloses the site and whose failure
+exits before it: `if <guard> { return }`, `if <guard> { ..site.. }`, `assert!`)
+and `guard_depth` (how many of those scopes cover it). It loads a standalone
+snippet the same way the LSP evidence path does, so `std::ptr::read` resolves
+without a `use` statement.
 
 ## Rules
 

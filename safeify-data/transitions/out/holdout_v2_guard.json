@@ -1,0 +1,141 @@
+{
+ "sites": 215,
+ "crates": 26,
+ "Y": 57,
+ "coverage": {
+  "with_dominating_guard": 15,
+  "guard_depth_counts": {
+   "0": 200,
+   "1": 15
+  }
+ },
+ "kind_counts": {
+  "assert": 11,
+  "null_check": 1,
+  "len_cap": 3
+ },
+ "per_kind": {
+  "null_check": {
+   "n": 1,
+   "Y": 0
+  },
+  "len_cap": {
+   "n": 3,
+   "Y": 3
+  },
+  "assert": {
+   "n": 11,
+   "Y": 0
+  }
+ },
+ "y_rate_by_guard": {
+  "guarded": {
+   "n": 15,
+   "Y": 3
+  },
+  "unguarded": {
+   "n": 200,
+   "Y": 54
+  }
+ },
+ "fn_level_guard": {
+  "n": 54,
+  "Y": 10
+ },
+ "per_api_guard_coverage": {
+  "Box::from_raw": {
+   "n": 20,
+   "guarded": 2
+  },
+  "CStr::from_ptr": {
+   "n": 30,
+   "guarded": 5
+  },
+  "Vec::from_raw_parts": {
+   "n": 4,
+   "guarded": 0
+  },
+  "as_ref": {
+   "n": 25,
+   "guarded": 0
+  },
+  "assume_init": {
+   "n": 31,
+   "guarded": 0
+  },
+  "mem::transmute": {
+   "n": 19,
+   "guarded": 0
+  },
+  "mem::zeroed": {
+   "n": 8,
+   "guarded": 5
+  },
+  "offset_from": {
+   "n": 2,
+   "guarded": 0
+  },
+  "ptr::copy_nonoverlapping": {
+   "n": 17,
+   "guarded": 2
+  },
+  "ptr::deref": {
+   "n": 19,
+   "guarded": 0
+  },
+  "ptr::read": {
+   "n": 8,
+   "guarded": 0
+  },
+  "ptr::write": {
+   "n": 6,
+   "guarded": 0
+  },
+  "ptr::write_bytes": {
+   "n": 20,
+   "guarded": 0
+  },
+  "set_len": {
+   "n": 6,
+   "guarded": 1
+  }
+ },
+ "model": {
+  "api_plus_origin": {
+   "auc": 0.9215522984676882,
+   "ci95": [
+    0.8142452685783435,
+    0.9776045724903831
+   ]
+  },
+  "api_plus_origin_plus_guard": {
+   "auc": 0.926104819009549,
+   "ci95": [
+    0.8219540532919236,
+    0.9791855243902892
+   ]
+  },
+  "guard_only": {
+   "auc": 0.6253608705307573,
+   "ci95": [
+    0.5041010796035411,
+    0.776752873833534
+   ]
+  },
+  "api_plus_origin_plus_guard_loco": {
+   "auc": 0.9159449256051521,
+   "ci95": [
+    0.8034362697398962,
+    0.974074609524336
+   ]
+  }
+ },
+ "guard_minus_no_guard": {
+  "mean": 0.005313836365124073,
+  "ci95": [
+   -1.1102230246251565e-16,
+   0.0164048601896898
+  ]
+ },
+ "protocol": "repo-grouped 5-fold OOF, crate bootstrap; labels without U"
+}

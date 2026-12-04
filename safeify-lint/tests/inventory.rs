@@ -188,3 +188,33 @@ fn receiver_origins() {
         .collect();
     assert_eq!(got, expected);
 }
+
+/// Guard dominance: a check elsewhere in the function is not enough; it has to
+/// cover the site. Negated and `&&`/`||` conditions are not guessed.
+#[test]
+fn dominating_guards() {
+    let (_source, inv) = inventory_of("guard_snippet.rs");
+    let mut got: Vec<(Vec<String>, u32)> = Vec::new();
+    for region in inv["regions"].as_array().unwrap() {
+        for call in region["calls"].as_array().unwrap() {
+            if !call["callee"].as_str().unwrap_or("").ends_with("write_bytes") {
+                continue;
+            }
+            got.push((
+                strings(call["guards_dominating"].as_array().unwrap().iter().cloned()),
+                call["guard_depth"].as_u64().unwrap() as u32,
+            ));
+        }
+    }
+    let expected: Vec<(Vec<String>, u32)> = vec![
+        (vec!["null_check".to_string()], 1),
+        (vec!["null_check".to_string()], 2),
+        (vec!["assert".to_string()], 1),
+        (vec!["len_cap".to_string()], 1),
+        (vec![], 0), // check after the site
+        (vec![], 0), // negated condition
+        (vec![], 0), // `&&`/`||` chain
+        (vec![], 0), // unguarded
+    ];
+    assert_eq!(got, expected);
+}

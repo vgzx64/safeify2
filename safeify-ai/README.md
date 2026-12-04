@@ -157,13 +157,15 @@ splits (288/69/97) are read-only inputs.
 ## JSON schema (per sink)
 
 `file, line, col, api, kind, callee, call_text, args, arg_origins,
-recv_origin, span, region, fn{name, signature,guards}, evidence{arg_types,
-ret_type,lsp}, verdict{v, confidence, reason, safe_alternative, encapsulate,
-pattern_hint, kb_gold, rules}`
+recv_origin, guards_dominating, guard_depth, span, region, fn{name,
+signature,guards}, evidence{arg_types, ret_type,lsp},
+verdict{v, confidence, reason, safe_alternative, encapsulate, pattern_hint,
+kb_gold, rules}`
 
 `arg_origins`/`recv_origin` are the P2 ownership-origin classes from
 `safeify-lint --inventory` (`owned`, `borrowed`, `ffi`, `alloc`, `scalar`,
-`null`, `unknown`); they are evidence for a learned classifier, not inputs to
+`null`, `unknown`), and `guards_dominating`/`guard_depth` are the guards that
+dominate the site; they are evidence for a learned classifier, not inputs to
 the Y/M/N rules.
 
 ## rust-analyzer notes (this build, tag 2026-08-24)

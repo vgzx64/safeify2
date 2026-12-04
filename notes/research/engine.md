@@ -341,7 +341,14 @@ What the engine resolves where the text scanner guessed:
   `let` initializer and one method receiver; it is *not* the taint provenance
   lattice of `prov.rs` (that one is for the safe-code lints) and it is not
   points-to dataflow. Rationale and measurement: see
-  [site-verdict-v0.2.md](site-verdict-v0.2.md).
+  [site-verdict-v0.2.md](site-verdict-v0.2.md);
+- **guard dominance** (2026-12-04, P2): each call and deref carries
+  `guards_dominating` and `guard_depth` — the guard kinds whose scope encloses
+  the site *and* whose failure exits before it (`if <guard> { return }`,
+  `if <guard> { ..site.. }`, `assert!`), not the function-level "a guard exists
+  somewhere" summary. Negated conditions and `&&`/`||` chains are skipped
+  rather than guessed. Rationale and measurement:
+  [site-verdict-v0.3.md](site-verdict-v0.3.md).
 
 ### Parity over the frozen 288 / 69 / 97 files
 

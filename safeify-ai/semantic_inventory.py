@@ -55,6 +55,10 @@ class Call:
     # Method receiver origin; the receiver is the value the method acts on, so
     # for `assume_init()`/`as_ref()` it is the only origin available.
     recv_origin: str | None = None
+    # Guard kinds that dominate the call (a check whose scope encloses it) and
+    # the number of dominating guard scopes.
+    guards_dominating: list[str] = field(default_factory=list)
+    guard_depth: int = 0
     resolved: str | None = None
 
 
@@ -63,6 +67,8 @@ class Deref:
     offset: int
     snippet: str
     raw_ptr: bool | None
+    guards_dominating: list[str] = field(default_factory=list)
+    guard_depth: int = 0
 
 
 @dataclass
@@ -119,12 +125,16 @@ class Inventory:
                     arg_spans=[(ch(a), ch(b)) for a, b in c["arg_spans"]],
                     arg_origins=list(c.get("arg_origins") or []),
                     recv_origin=c.get("recv_origin"),
+                    guards_dominating=list(c.get("guards_dominating") or []),
+                    guard_depth=int(c.get("guard_depth") or 0),
                     resolved=c["resolved"],
                 )
                 for c in raw["calls"]
             ]
             self._derefs[region.start] = [
-                Deref(offset=ch(d["offset"]), snippet=d["snippet"], raw_ptr=d["raw_ptr"])
+                Deref(offset=ch(d["offset"]), snippet=d["snippet"], raw_ptr=d["raw_ptr"],
+                      guards_dominating=list(d.get("guards_dominating") or []),
+                      guard_depth=int(d.get("guard_depth") or 0))
                 for d in raw["derefs"]
             ]
         self.functions = [
