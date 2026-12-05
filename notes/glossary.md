@@ -21,7 +21,8 @@ materials will be assembled separately.
   snippet around it. The unit the model scores.
 - **Y** — a safe `std`/`core` API does the same job at that site; dropping it in
   preserves observable behaviour (turning UB into a panic is allowed).
-  Annotator judgment under the rubric, not a proof.
+  Annotator judgment under the rubric, not a proof; the exact convention (what
+  "same job" allows) is in [site-classifier.md §2.1b](site-classifier.md#21b-target-convention-what-the-same-job-means).
 - **M** — replaceable only through a wrapper or a redesign; **N** — no safe
   replacement (inherently unsafe). Kept as annotation descriptors.
 - **U** — cannot decide from the snippet.

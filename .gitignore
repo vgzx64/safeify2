@@ -11,3 +11,8 @@ safeify-data/transitions/out/fix_link_v1.jsonl
 # 20 MB regenerable (construct text sliced from the parent commits)
 safeify-data/transitions/out/fix_link_features_v1.jsonl
 safeify-data/transitions/out/*.log
+
+# site model intermediates (regenerate with site_model.py)
+safeify-data/transitions/out/site_model_rows_v0.1.json
+safeify-data/transitions/out/site_enc_*_v0.1.npz
+safeify-data/transitions/out/.site_enc_*_state.npz

@@ -135,6 +135,7 @@ The DB is opened read-only. Parent commits come from `ext_commits`, because
 | `out/ranker_v1_holdout_v2.jsonl` | P1 ranker scored on the v2 sites (transfer test) |
 | `score_origin_v2.py` + `out/holdout_v2_origin.{json,md}` | P2 origin feature: re-detect v2 with argument/receiver origins, coverage + within-family tables + feasibility AUC (API 0.87, API+origin 0.92) |
 | `score_guard_v2.py` + `out/holdout_v2_guard.{json,md}` | P2 guard-dominance depth: 15/215 sites guarded, no marginal signal (+0.005 AUC); guards reserved for M/N triage |
+| `site_model.py` + `out/site_model_modernbert_v0.1.{json,md}`, `out/site_model_minilm_v0.1.{json,md}` | first model arm: frozen encoder + two heads on 358 combined sites; engine features 0.834 AUC, encoder adds nothing (0.828), calibration improves |
 | `features_unsafe.py`, `baseline_features.py` + `out/baseline_features_v0.5.{json,md}` | fingerprint features (unsafe API, FFI, pointers, memory shape) for binary classification |
 | `make_agreement_sample.py`, `score_agreement.py` + `adjudication/agreement/` | blind 60-row re-annotation: binary κ 0.96, mechanism κ 0.80 |
 | `adjudication/gate_batches.json` | gate-closing run: 161 queue rows + 170 expansion families |
@@ -504,3 +505,28 @@ function. `Y` rate 20 % guarded vs 27 % unguarded; `len_cap` is 3/3. Model
 operation behind a boundary (the dropped `M` descriptor), not replacing it with
 a safe API, so the feature is kept for triage rather than the binary model.
 Full note: [site-verdict-v0.3.md](../../notes/site-classifier.md).
+
+## Model v0.1 (2026-12-05)
+
+The first model on the combined v1+v2 site sample: a frozen pretrained encoder
+(ModernBERT-base, 768-d; MiniLM-L6 as the cheap arm) feeding a shared trunk with
+a binary `Y` head and an auxiliary 12-class hazard head trained on the 962-row
+corpus. Site features (API, origin, guards) are concatenated into the trunk.
+Protocol: repository-grouped 5-fold OOF, crate bootstrap 2 000, all arms on the
+same folds.
+
+| arm | AUC | 95 % CI |
+|---|---:|---|
+| rule verdict | 0.493 | [0.466, 0.528] |
+| API + origin + guards (LR) | 0.834 | [0.678, 0.917] |
+| frozen embedding only (LR) | 0.667 | [0.555, 0.746] |
+| embedding + engine features (LR) | 0.837 | [0.679, 0.917] |
+| MLP single head | 0.816 | [0.601, 0.934] |
+| **MLP two heads** | **0.828** | [0.628, 0.935] |
+
+Leave-one-crate-out (linear arms): API + origin + guards 0.845 [0.684, 0.922],
+embedding + features 0.843 [0.681, 0.922]. Two heads over one head:
++0.012 [−0.006, +0.041]; two heads over the feature LR: −0.006 [−0.089, +0.058]. The encoder does not add ranking power at this label
+mass; the MLP's contribution is calibration (ECE 0.113 vs 0.160). The corpus test
+split stays sealed. Full note and reproduction:
+[site-classifier.md §8](../../notes/site-classifier.md#8-model-v01--frozen-encoder--two-heads).

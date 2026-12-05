@@ -42,6 +42,44 @@ every number below. The collapse of `M` was decided on 2026-12-03; the reasoning
 and gate consequences are in `notes/ml-plan.md`. `M` survives only as an
 *annotation descriptor* — why a site is not replaceable — never as a third class.
 
+### 2.1b Target convention (what "the same job" means)
+
+`Y` is judged under the following convention, which every annotator applied and
+every model number is relative to. It is part of the label definition, not a
+footnote.
+
+1. **The replacement must exist at the site.** A named safe API
+   (`std`/`core`, or an already-available safe method on the site's types) must
+   be usable with the values the site already has. It is not enough that some
+   redesign could avoid the unsafe code.
+2. **Observable behaviour is preserved; panicking instead of UB is allowed.**
+   Replacing undefined behaviour with a panic, `Result`, or `Option` is a `Y`.
+   Replacing defined behaviour with a panic is not.
+3. **Allocation and performance differences are ignored.** A replacement that
+   reallocates or copies (e.g. `Box::<[T]>::from`, `extend_from_slice`) still
+   counts as `Y`.
+4. **The error channel may change.** `Y` does not promise that the caller can
+   see the same errors; it promises that the site's job is done safely. Callers
+   are out of scope, because only the site is annotated.
+5. **The annotator judges from the clipped snippet and its visible types.** If
+   the provenance or type needed to choose a replacement is not visible, the
+   verdict is `M` or `U`, not a guess.
+6. **`Y` is not a claim that the replacement compiles, is tested, or is
+   semantically equivalent.** No compiler, test suite, or proof is run. The
+   label is an operational judgement; κ 0.788–0.835 is the measured size of the
+   remaining ambiguity.
+7. **Not-`Y` is a complement, not a class.** `M` (wrapper/encapsulation needed)
+   and `N` (inherently unsafe) are collapsed because the `M`/`N` boundary is
+   not reproducible; a model score of 0 means "no drop-in safe replacement is
+   visible", not "a specific defect".
+8. **`U` is excluded** from training and evaluation, and is reported
+   separately. `U` means the snippet did not carry enough information, not that
+   the site is hard.
+
+Consequences for reporting: a model here predicts an **annotator judgement under
+this convention**, not a theorem. Results are comparable only to labels produced
+with the same rubric and the same enrichment protocol (§3).
+
 ### 2.2 What it is not
 
 - **Not a claim of semantic equivalence.** "A safe API does the same job" is an
@@ -342,7 +380,120 @@ The feature is kept anyway: it is the natural evidence for the M/triage axis
 (whose labels do not reproduce, κ 0.42–0.52), it is cheap, and the negative
 result is reportable: guard presence is **not** evidence of replaceability.
 
-## 8. What the evidence says
+## 8. Model v0.1 — frozen encoder + two heads
+
+The first model on the combined sample, built to answer one question the
+feature studies cannot: **does a pretrained code encoder add anything, and does
+sharing a representation with the hazard head help the `Y` head?** The encoder
+is frozen (no GPU; fine-tuning a 149 M-parameter encoder on 67 positives is not
+a defensible use of the data), so the result is a representation probe, not an
+upper bound.
+
+**Design.** Sites: 358 labelled non-`U` sites from v1+v2 (67 `Y`, 58 crates).
+Auxiliary task: the 832 train+valid rows of the 962-row corpus carrying a rule
+hazard label; the corpus test split (130 rows) stays sealed. Shared trunk:
+`Linear(d_emb + d_struct, 64) → ReLU → Dropout(0.2)`. Two heads:
+`y_head` (1 logit, weighted BCE) and `h_head` (12-class CE on corpus rows).
+`d_struct` is the engine features: API one-hot, origin composition, dominating
+guards, guard depth and function-level guards. Corpus rows enter with zero
+engine features, so the hazard head trains the text path of the trunk.
+
+**Encoders tested** (both frozen, mean-pooled, L2-normalised, 256 tokens):
+
+| encoder | params | embedding | CPU cost |
+|---|---:|---:|---|
+| `answerdotai/ModernBERT-base` (2024-12, the modern BERT) | 149 M | 768-d | ~8 tok/s; 1.9 h for the 1 190 snippets |
+| `sentence-transformers/all-MiniLM-L6-v2` (lightweight sentence encoder) | 23 M | 384-d | ~30 min for the same set |
+
+`nomic-ai/CodeRankEmbed` (code-retrieval encoder, 2024) was tried first and
+rejected: its remote modeling code calls `get_extended_attention_mask`, removed
+in transformers 5.x. The modern-encoder arm therefore uses natively supported
+ModernBERT; the cost is stated because it bounds what the dissertation can run
+on CPU.
+
+**Protocol.** Repository-grouped 5-fold OOF, crate-cluster bootstrap (2 000
+resamples), identical folds for every arm. MLP: 300 epochs, Adam 3e-3, weight
+decay 1e-4, batch 32 for sites and 128 for corpus rows, multi-task loss
+`BCE + 0.5·CE`. `mlp_single` is the same trunk and features without the hazard
+head, so the paired difference isolates the auxiliary task.
+
+### 8.1 Result (ModernBERT)
+
+| arm | AUC | 95 % CI | acc@0.5 | ECE |
+|---|---:|---|---:|---:|
+| rule verdict | 0.493 | [0.466, 0.528] | 0.782 | 0.218 |
+| API one-hot (LR) | 0.696 | [0.490, 0.849] | 0.723 | 0.188 |
+| API + origin + guards (LR) | 0.834 | [0.678, 0.917] | 0.885 | 0.160 |
+| frozen embedding only (LR) | 0.667 | [0.555, 0.746] | 0.654 | 0.282 |
+| embedding + engine features (LR) | 0.837 | [0.679, 0.917] | 0.897 | 0.161 |
+| MLP trunk, `Y` head only | 0.816 | [0.601, 0.934] | 0.880 | 0.110 |
+| **MLP trunk + hazard head (two heads)** | **0.828** | [0.628, 0.935] | 0.880 | **0.113** |
+
+Paired crate-bootstrap differences:
+
+| comparison | Δ AUC | 95 % CI |
+|---|---:|---|
+| two heads − single head | +0.012 | [−0.006, +0.041] |
+| two heads − API + origin + guards | −0.006 | [−0.089, +0.058] |
+| two heads − rule verdict | +0.323 | [+0.138, +0.450] |
+
+Leave-one-crate-out, computed for the two linear arms (58 refits): API + origin +
+guards 0.845 [0.684, 0.922], embedding + features 0.843 [0.681, 0.922]. The
+cross-crate transfer is as good as the grouped CV, so the level is not an
+in-sample artefact. The MLP variant was not run LOCO: 58 refits of a two-task
+network are a multi-hour CPU run with the same expected answer, and the CPU
+budget is stated rather than hidden.
+
+With MiniLM the pattern repeats almost exactly: embedding-only 0.617, embedding
++ features 0.833, single head 0.812, two heads 0.828 [0.665, 0.918], paired
++0.012. The encoder choice moves the text-only arm (0.617 → 0.667) and the
+auxiliary hazard head, not the `Y` result.
+
+**Risk-coverage** (OOF, confidence = |p − 0.5|): at 75 % coverage the two-head
+model answers 268 sites at 0.929 accuracy / 0.870 precision on `Y`, versus
+0.910 / 0.875 for the LR on engine features; at 50 % coverage 0.911 / 0.905
+versus 0.939 / 0.917. Calibration is better for the MLP (ECE 0.113 vs 0.160),
+which is the one place the trunk adds value.
+
+**Auxiliary hazard head.** Trained on rule labels, scored on the 87 human valid
+labels (12-class): MiniLM 0.609 accuracy / 0.558 macro-F1, ModernBERT 0.448 /
+0.415. This is not comparable to the frozen human-supervised hazard classifier
+(0.696 / 0.550, trained on 300 human labels), and the encoder dependence is
+large — the auxiliary number says the multi-task signal is noisy, not that the
+hazard head is a deliverable.
+
+### 8.2 What it says
+
+- **The encoder is not the missing signal.** Frozen ModernBERT embeddings are
+  weak alone (0.667) and add nothing measurable over the engine features
+  (0.837 vs 0.834 for the LR; the two-head model is 0.828 and its CI overlaps
+  every structured arm).
+- **The auxiliary task is a probe, not a win.** Two heads are +0.012 over one
+  head with a CI that includes 0. At 67 positives, a 12-class auxiliary loss on
+  rule-labelled corpus rows does not buy a better `Y` head.
+- **What the model does add is calibration.** ECE drops from 0.160 to 0.113 and
+  the risk-coverage curve is comparable at 75 % coverage, so the MLP is a better
+  probability model than the LR even when the ranking is the same.
+- **The target is still the binding constraint.** The distance from 0.83 to a
+  useful operating point is label mass and a better `Y` head, not a bigger
+  encoder: 67 positives cannot distinguish these arms.
+
+### 8.3 Reproduction
+
+```
+cd safeify-data/transitions
+python site_model.py --stage detect --tag v1      # engine evidence, cached
+python site_model.py --stage detect --tag v2
+python site_model.py --stage data                 # join pools + labels + features
+python site_model.py --stage embed --encoder modernbert   # ~2 h on CPU
+python site_model.py --stage train --encoder modernbert   # arms + CIs
+```
+
+Outputs: `out/site_model_modernbert_v0.1.{json,md}`,
+`out/site_model_minilm_v0.1.{json,md}`; the rows join and the embedding arrays
+are regenerable intermediates (git-ignored).
+
+## 9. What the evidence says
 
 - **The target is measurable.** The binary question reproduces under blind
   re-labelling (κ 0.788 on v2, 0.835 combined) across 58 crates; the three-class
@@ -363,10 +514,11 @@ result is reportable: guard presence is **not** evidence of replaceability.
   supplies 15. Every headline is really about a handful of repositories.
 
 A first real model is justified **now** — API + origin, repository-grouped CV,
-risk-coverage against the rule arm on combined v1+v2 — but it has not been run
-yet; this note reports only the baselines that make it worth running.
+risk-coverage against the rule arm on combined v1+v2 — and §8 reports it: the
+engine features set the level (0.834), the frozen encoder does not beat them,
+and the two-head model adds calibration rather than ranking power.
 
-## 9. Known limits
+## 10. Known limits
 
 - **Labels are operational.** 148 of the 228 v2 primary labels are
   single-annotator; the doubled 80 sites give binary κ 0.788. Noise deflates
@@ -393,14 +545,18 @@ yet; this note reports only the baselines that make it worth running.
 - **Negation and boolean chains are skipped by construction.**
   `if p.is_null() || q.is_null() { return }` establishes both non-null and could
   be added safely; the cost was not worth it before the feature showed signal.
-- **No risk-coverage curve yet**: the gates that matter (FP-on-not-`Y` at fixed
-  recall, not-`Y` half at least ~100 sites) are defined for the combined sample
-  and are neither met nor refuted by the AUCs here.
+- **Risk-coverage exists but is not a gate.** §8 reports the curve on OOF
+  scores; G2 (FP-on-not-`Y` at fixed recall on ≥ 100 negatives) is still stated
+  against a held-out sample, and the combined 358-site set is what the model was
+  trained on, not a fresh test.
+- **No fine-tuned encoder and no text-context beyond the snippet.** The encoder
+  is frozen and sees 256 tokens; a GPU fine-tune is the obvious next arm, and
+  cannot be justified on 67 positives yet.
 
-## 10. Where the numbers live
+## 11. Where the numbers live
 
-Paths are as recorded by the three source studies; `out/` and `adjudication/`
-are under `safeify-data/transitions/`.
+Paths are as recorded by the four studies merged here; `out/` and
+`adjudication/` are under `safeify-data/transitions/`.
 
 **Sample and labels (v0.1).** `make_holdout_pool.py --tag v2 --enrich` →
 `out/holdout_pool_v2.jsonl` (228 sites) + `out/holdout_pool_v2_manifest.json`;
@@ -426,6 +582,12 @@ are under `safeify-data/transitions/`.
 `out/holdout_v2_guard.{json,md}`; the same detection cache (regenerable,
 git-ignored).
 
-This note merges three earlier study notes (the binary-target measurement, the
-argument-origin feature, and the guard-dominance feature); the wider plan and
-gates are in `notes/ml-plan.md`.
+**Model v0.1.** `site_model.py` (`--stage detect|data|embed|train`) →
+`out/site_model_modernbert_v0.1.{json,md}` and
+`out/site_model_minilm_v0.1.{json,md}`; `safeify-lint` evidence cache for v1 at
+`.cache/holdout/origin/` and for v2 at `.cache/holdout_v2/origin/` (regenerable,
+git-ignored).
+
+This note merges four earlier study notes (the binary-target measurement, the
+argument-origin feature, the guard-dominance feature, and the encoder model);
+the wider plan and gates are in `notes/ml-plan.md`.

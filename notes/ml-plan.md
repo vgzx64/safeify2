@@ -181,6 +181,7 @@ not-`Y` half ≥ 100 sites (v1's 139 not-`Y` plus v2).
 | D | Ranker on construct features; paired comparison vs the rule baseline (G1) | `out/ranker_v1.{json,md}` | **done** — AUC 0.633 vs 0.581 prior, CI [−0.023, +0.131]: G1 not met; no transfer to the holdout |
 | E | Engine features over the unsafe inventory: origin, guard dominance, interprocedural depth, each with a measured engine change | engine change + note | **in progress** — origin landed 2026-12-04 (117/215 v2 sites known; API+origin 0.92 vs 0.87 API-only); guard dominance landed (15/215 dominant, no binary signal, kept for triage); interprocedural depth not started — see [site-classifier.md](site-classifier.md) |
 | F | Binary target: Y-enriched fresh site sample, blind Y-vs-not-Y labels, re-score the rule verdict and the learned arms on it | `out/holdout_pool_v2.jsonl`, `adjudication/holdout_v2/`, `out/holdout_v2_binary.{json,md}` | **done** — 228 fresh sites / 26 crates, 57 `Y`, κ 0.788; rule AUC 0.493, fix-link ranker 0.331; see [site-classifier.md](site-classifier.md) |
+| G | First model: frozen encoder + two heads (Y + hazard) on the combined v1+v2 sites, compare with the engine-feature LR | `safeify-data/transitions/site_model.py`, `out/site_model_modernbert_v0.1.{json,md}` | **done 2026-12-05** — two heads 0.828 [0.628, 0.935] vs 0.834 feature LR; no encoder gain, calibration improves; see [site-classifier.md](site-classifier.md) §8 |
 
 Gates in operational form, stated for the binary target (§3.7):
 

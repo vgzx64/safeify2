@@ -47,6 +47,11 @@ the model's job, it is out of scope: bring it back to classification.
 - **Fix-link supervision:** linking fix commits to unsafe constructs does not
   transfer to the site target (ranker AUC 0.33 vs 0.49 rule); reported as a
   negative result. See [`notes/fix-link-supervision.md`](notes/fix-link-supervision.md).
+- **Encoder model v0.1 (2026-12-05):** the first model on the combined 358-site
+  sample — frozen ModernBERT + a shared trunk with a `Y` head and an auxiliary
+  hazard head. It matches the engine-feature baseline (0.828 vs 0.834 AUC, CI
+  includes 0) and improves calibration (ECE 0.113 vs 0.160); the frozen encoder
+  adds no ranking power at 67 positives. See [`notes/site-classifier.md`](notes/site-classifier.md) §8.
 - **Hazard target:** the 12-class hazard taxonomy is frozen and classifiable
   (0.696 accuracy / 0.550 macro-F1 against human labels); it is a second head,
   not the main target. See [`notes/hazard-classifier.md`](notes/hazard-classifier.md).
