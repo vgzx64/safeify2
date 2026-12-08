@@ -64,6 +64,31 @@ materials will be assembled separately.
   crate-clustered AUC); cut FP-on-not-`Y` at fixed recall on ≥ 100 negatives;
   risk-coverage curve that dominates both components.
 
+## Model architecture terms
+
+The model in [site-classifier.md §8](site-classifier.md#8-model-v01--frozen-encoder--two-heads)
+is small; these are all the moving parts it has.
+
+- **Encoder** — a pretrained language model that turns text into a fixed-length
+  vector. Ours: `ModernBERT-base` (768 numbers per snippet), with
+  `MiniLM-L6` as the cheap comparison.
+- **Frozen** — the encoder's weights are not updated during training. Every
+  snippet is embedded once and cached to disk; only the small network on top
+  is trained. The opposite is **fine-tuning**, where the encoder's weights
+  change too (needs a GPU and far more labels).
+- **MLP** (multi-layer perceptron) — a stack of linear layers with a nonlinear
+  activation between them. Our trunk is a two-layer MLP:
+  `Linear(in → 64) → ReLU → Dropout(0.2)`.
+- **Trunk** — the part of the network that both outputs read from (the 64-d
+  layer above), as opposed to the output layers.
+- **Head** — an output layer for one task. Ours: a **`Y` head** (one score) and
+  a **hazard head** (12 scores, one per hazard class). Two heads on one trunk
+  are trained together so the hazard task can shape the trunk.
+- **Arm** — one configuration in a controlled comparison, after clinical trials.
+  The arms here are: rule verdict, LR on engine features, LR on embeddings, MLP
+  single head, MLP two heads. All arms use identical folds, so a difference is
+  attributable to the arm and not to the split.
+
 ## Measurement vocabulary
 
 - **κ (Cohen's kappa)** — chance-corrected agreement between two annotation
@@ -76,3 +101,19 @@ materials will be assembled separately.
   which is what prevents a model from memorising a project's style.
 - **Risk-coverage** — accuracy/FP rate as a function of how many sites the model
   is allowed to answer; how an abstention operating point is chosen.
+- **AUC** — area under the ROC curve: the probability that a randomly chosen
+  `Y` site is scored above a randomly chosen not-`Y` site. 0.5 = coin flip,
+  1.0 = perfect ranking. A ranking measure, independent of any threshold.
+- **CI / bootstrap** — the 95 % interval around a number, obtained by resampling
+  sites (here: whole crates) with replacement thousands of times and taking the
+  middle 95 % of the results. It says how much the number could move on a
+  different sample; with 67 positives these intervals are wide on purpose.
+- **Paired interval** — a CI on the *difference* between two arms scored on the
+  same sites, which is tighter than comparing two separate intervals.
+- **ECE** (expected calibration error) — whether a predicted probability means
+  what it says: group predictions by confidence and average
+  `|accuracy − mean confidence|` per group. ECE 0.11 ≈ stated probabilities are
+  off by about 11 percentage points on average. Lower is better.
+- **macro-F1** — per-class F1 (harmonic mean of precision and recall) averaged
+  with equal weight per class, so a rare hazard class counts as much as a common
+  one. Used for the 12-class hazard head.
