@@ -1,0 +1,77 @@
+{
+ "pool": "safeify-data/transitions/out/holdout_pool_v3.jsonl",
+ "sha256": "ea309e5678f896c18e969344baad60dc8e170d07ed3f23eb4e5467814972e09e",
+ "rows": 169,
+ "repos": 27,
+ "by_api_family": {
+  "mem::zeroed": 11,
+  "as_ref": 47,
+  "Box::from_raw": 8,
+  "ptr::deref": 20,
+  "CString::from_raw": 3,
+  "mem::transmute": 20,
+  "assume_init": 11,
+  "Vec::from_raw_parts": 11,
+  "set_len": 11,
+  "ptr::read": 4,
+  "offset_from": 1,
+  "ptr::copy_nonoverlapping": 5,
+  "ptr::write": 4,
+  "CStr::from_ptr": 3,
+  "ptr::write_bytes": 9,
+  "ptr::copy": 1
+ },
+ "by_repo": {
+  "Forestryks_process-sync-rs": 2,
+  "Nugine_wgp": 2,
+  "always-further_nono": 10,
+  "BahNahNah_rust-arch": 5,
+  "betrusted-io_xous-core": 3,
+  "XAMPPRocky_remove_dir_all": 1,
+  "pentamassiv_gtk-layer-shell-gir": 20,
+  "fermyon_spin": 24,
+  "Hexilee_BronzeDB": 2,
+  "alexcrichton_brotli2-rs": 1,
+  "guoyucode_sync-data.git": 1,
+  "danburkert_memmap-rs": 2,
+  "rust-lang_hashbrown": 24,
+  "TimelyDataflow_abomonation": 9,
+  "koute_stdweb": 1,
+  "njaard_libavif-rs": 18,
+  "djsweet_galois_2p8": 3,
+  "rustsim_nphysics": 5,
+  "KingPEPSALT_bitchomp": 1,
+  "vorot93_tokio-tar": 4,
+  "AbrarNitk_algorithmica": 12,
+  "trifectatechfoundation_bzip2-rs": 4,
+  "fitzgen_mach": 5,
+  "tirr-c_jxl-oxide": 1,
+  "quincy-rs_quincy": 1,
+  "FractalFir_memory_pages": 6,
+  "redox-os_orbtk": 2
+ },
+ "excluded_repos": {
+  "corpus": "out/mechanism_dataset_v05.jsonl repo_key",
+  "overlay": "/mnt/tc2015_p5/Code/rust_ecosystem/compiler_result_v3",
+  "other_pools": [
+   "holdout_pool_v1.jsonl",
+   "holdout_pool_v2.jsonl"
+  ]
+ },
+ "enrich": {
+  "on": true,
+  "y_bias_apis": [
+   "as_ref",
+   "CStr::from_ptr",
+   "CString::from_raw",
+   "assume_init",
+   "offset_from"
+  ],
+  "y_bias_cap": 60,
+  "other_cap": 20,
+  "basis": "APIs with Y rate >= v1 base rate 6.7 %"
+ },
+ "seed": 2027,
+ "sites": "safeify-ai/detect.py --no-lsp, api in API_FAMILY",
+ "label_target": "binary Y vs not-Y (plan-review-v0.1 \u00a73.7)"
+}

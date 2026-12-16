@@ -45,6 +45,9 @@ materials will be assembled separately.
 - **Holdout v1** — 149 fresh unsafe sites / 32 crates, blind 3-class labels.
 - **Holdout v2** — 228 fresh sites / 26 crates, 57 `Y`, blind binary labels.
   Combined with v1: 377 sites / 58 crates / 67 `Y` / 19 `U`.
+- **Holdout v3** — 169 fresh sites / 27 crates from the mirrors, closed against
+  corpus, overlay and pools v1/v2; blind labels pending. It is the untouched
+  test set and must never enter training.
 - **Sealed test split** — 130 transition rows set aside for the corpus line;
   not opened. It does not substitute for the site holdouts.
 - **Fresh sample** — sites from crates that appear in no corpus, so a model
