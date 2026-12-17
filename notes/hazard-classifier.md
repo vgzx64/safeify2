@@ -180,10 +180,13 @@ CIs, paired bootstrap differences, repository-grouped 5-fold CV.
 
 ## Next
 
-1. **Student-labelled blind hazard test set** (~100–150 rows, stratified over
-   the 10 determinable hazards) — the only annotation step left before a
-   human-accuracy claim; training may stay on rule/annotation labels if
-   disclosed.
+1. **Student-labelled blind hazard test set** — label the frozen 87-row valid
+   split; this replaces the AI annotation labels on the existing test set and
+   is the only annotation step left before a human-accuracy claim (training
+   may stay on rule/annotation labels if disclosed). Worksheets are ready at
+   `adjudication/hazard_human_valid/worksheet_01..03.md` (30 / 30 / 27 sites,
+   existing labels hidden); the rubric is in the same directory. A larger
+   fresh sample stratified over all 10 hazards can follow if needed.
 2. **Enclosing-function context** (signature / body text) and the
    FFI-boundary gap are the next feature experiments, not more model capacity;
    any new arm is reported against the rule labeller, not only against the
