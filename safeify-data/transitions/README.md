@@ -123,6 +123,8 @@ The DB is opened read-only. Parent commits come from `ext_commits`, because
 | `hazard_taxonomy.py`, `baseline_hazard.py` + `out/baseline_hazard_v0.1.{json,md}` | 12-class hazard taxonomy and classifier (the working target) |
 | `make_hazard_audit.py`, `score_hazard_agreement.py`, `make_hazard_valid_batches.py`, `hazard_human_eval.py` | rule labels, blind 60-row agreement, 87-row human valid labels, model-vs-human evaluation |
 | `make_hazard_train_batches.py`, `hazard_train_eval.py` + `out/hazard_human_train_v0.1.{json,md}` | 300 blind human hazard train labels and the human-supervised classifier run |
+| `hazard_engine_features.py` + `out/hazard_engine_features_v0.1.jsonl` | hazard study v0.2 engine evidence: 890/962 rows resolved to pre-fix source, `safeify-lint --inventory` over 665 files, region/call matched (584/745 train, 77/87 valid) |
+| `hazard_study.py` + `out/hazard_study_v0.2.{json,md}` | hazard classifier v0.2: text/API/engine blocks × LR/RF/HGB, ablations, grouped CV, paired crate-clustered CIs; text LR 0.772/0.593, rule labeller 0.772/0.650, engine evidence no gain |
 | `link_constructs.py` + `out/fix_link_v1_stats.json` | P1: fix commit -> unsafe construct linkage over `compiler_result_v3` (448 links, 66 with a positive; output git-ignored, 30+ MB) |
 | `make_fix_link_features.py` + `out/fix_link_features_v1.jsonl` | pre-fix text + structure for the 66 positive-bearing links (37 510 constructs) |
 | `baseline_ranker.py` + `out/ranker_v1.{json,md}`, `out/ranker_v1_holdout.jsonl` | ranker v1: per-crate AUC 0.633 vs 0.581 hazard prior (CI includes 0); feature ablation |
@@ -136,7 +138,7 @@ The DB is opened read-only. Parent commits come from `ext_commits`, because
 | `score_origin_v2.py` + `out/holdout_v2_origin.{json,md}` | P2 origin feature: re-detect v2 with argument/receiver origins, coverage + within-family tables + feasibility AUC (API 0.87, API+origin 0.92) |
 | `score_guard_v2.py` + `out/holdout_v2_guard.{json,md}` | P2 guard-dominance depth: 15/215 sites guarded, no marginal signal (+0.005 AUC); guards reserved for M/N triage |
 | `site_model.py` + `out/site_model_modernbert_v0.1.{json,md}`, `out/site_model_minilm_v0.1.{json,md}` | first model arm: frozen encoder + two heads on 358 combined sites; engine features 0.834 AUC, encoder adds nothing (0.828), calibration improves |
-| `make_holdout_pool.py --tag v3 --enrich` + `out/holdout_pool_v3.jsonl`, `_manifest.json` | untouched test sample: 169 fresh sites / 27 crates, excluded from corpus, overlay and pools v1/v2; labels pending |
+| `make_holdout_pool.py --tag v3 --enrich` + `out/holdout_pool_v3.jsonl`, `_manifest.json` | untouched test sample: 169 fresh sites / 27 crates, excluded from corpus, overlay and pools v1/v2; annotation stopped 2026-12-17 with the `Y` line (batch 1 recorded) |
 | `write_holdout_worksheet.py`, `import_holdout_worksheet.py`, `adjudication/holdout_v3/` | human-readable worksheets (`worksheet_NN.md`), blind 5 batches + rubric, and the importer that turns filled answers into `labels_NN.jsonl` |
 | `features_unsafe.py`, `baseline_features.py` + `out/baseline_features_v0.5.{json,md}` | fingerprint features (unsafe API, FFI, pointers, memory shape) for binary classification |
 | `make_agreement_sample.py`, `score_agreement.py` + `adjudication/agreement/` | blind 60-row re-annotation: binary κ 0.96, mechanism κ 0.80 |

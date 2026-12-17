@@ -1,6 +1,6 @@
 # ML plan and decisions
 
-> **Status: active · 2026-12-04.** This note governs the ML line. It records the
+> **Status: active · 2026-12-17.** This note governs the ML line. It records the
 > target decision, the corrections to the November 2026 planning note, the
 > amended phase plan, and the gates. Where this note and the planning PDF
 > disagree, this note is correct for this repository.
@@ -160,9 +160,50 @@ Consequence for the gates: G1 becomes a paired ranking comparison of `Y` vs
 not-`Y` on this sample; G2 becomes FP-on-not-`Y` at fixed recall, with the
 not-`Y` half ≥ 100 sites (v1's 139 not-`Y` plus v2).
 
+### 3.8 NIRM 4 target — decided: the hazard target; the `Y` line is closed (2026-12-17)
+
+The NIRM 4 ML deliverable is the **hazard / safety-property classifier**:
+input an unsafe site, output its hazard class among the frozen 12-class
+taxonomy (primary metric: the 10 locally determinable classes). The binary `Y`
+replaceability target of §3.7 is closed as a negative-result study.
+
+Reasons, in order of weight:
+
+1. **The `Y` signal is API identity.** API one-hot alone reaches AUC 0.869
+   grouped / 0.823 leave-one-crate-out; the full arms are 0.83–0.84; a frozen
+   encoder adds nothing (0.828 vs 0.834, paired −0.006 [−0.089, +0.058]), and
+   the two-head auxiliary task, guard dominance and fix-link supervision are
+   all inside noise (see [site-classifier.md](site-classifier.md)).
+2. **The independent `Y` mass is too small.** 370 labelled rows are 232
+   distinct normalised snippets, 218 usable distinct snippets and 40 distinct
+   `Y` snippets; four identical-snippet groups carry conflicting labels. A
+   test claim cannot rest on 40 distinct positives.
+3. **The hazard target has the labels and the agreement.** 962 rows; rule
+   labels on 832; 300 train + 87 valid annotation rows; rules vs blind
+   annotations agree at 0.793 (κ 0.765). The best arm is 0.772 accuracy /
+   0.593 macro-F1 on the 10-class valid set (n=79); the rule labeller is
+   0.772 / 0.650 there, so the learned model does not beat the rules yet.
+
+Consequences:
+
+- The `Y` results stay in [site-classifier.md](site-classifier.md) as a
+  negative result; holdout v3 annotation is stopped (batch 1 recorded as
+  39 `N` + 1 `U`; the pool stays frozen for the record).
+- NIRM 4 is evaluated on the hazard target: per-class precision/recall/F1,
+  macro-F1 and accuracy on a blind test set, compared with the rule labeller.
+  Because every existing annotation file was produced by the AI assistant
+  in-session (see §7), a **student-labelled blind test set** is the remaining
+  prerequisite before any human-accuracy claim.
+- The plan's NIRM 4 wording ("classification of warnings", "Safety Properties
+  and Contract Types") is met by classifying unsafe-site warnings into the
+  hazard/safety-property taxonomy. "False positives" is not the measured
+  bottleneck: the rule detector has 0/27 FP on `N` with 84–93 % abstention and
+  the linter is 17/18 correct but only 12/18 actionable. That mismatch is one
+  reason the `Y` line was aimed wrong.
+
 ## 4. What survives unchanged from our own work
 
-- The frozen v0.5 corpus (962 rows, train `Y` 318) and its 300 human hazard
+- The frozen v0.5 corpus (962 rows, train `Y` 318) and its 300 annotation hazard
   labels are **kept**: they are the rule-label baseline the learned arm has to
   beat, not waste.
 - The sealed test split (130 rows) stays sealed. It is a *transitions* test set;
@@ -183,8 +224,11 @@ not-`Y` half ≥ 100 sites (v1's 139 not-`Y` plus v2).
 | F | Binary target: Y-enriched fresh site sample, blind Y-vs-not-Y labels, re-score the rule verdict and the learned arms on it | `out/holdout_pool_v2.jsonl`, `adjudication/holdout_v2/`, `out/holdout_v2_binary.{json,md}` | **done** — 228 fresh sites / 26 crates, 57 `Y`, κ 0.788; rule AUC 0.493, fix-link ranker 0.331; see [site-classifier.md](site-classifier.md) |
 | G | First model: frozen encoder + two heads (Y + hazard) on the combined v1+v2 sites, compare with the engine-feature LR | `safeify-data/transitions/site_model.py`, `out/site_model_modernbert_v0.1.{json,md}` | **done 2026-12-05** — two heads 0.828 [0.628, 0.935] vs 0.834 feature LR; no encoder gain, calibration improves; see [site-classifier.md](site-classifier.md) §8 |
 | H | Untouched test sample: fresh crates outside corpus/overlay/v1/v2, blind `Y` labels, score all arms | `out/holdout_pool_v3.jsonl`, `adjudication/holdout_v3/worksheet_NN.md` | **pool built 2026-12-16** — 169 sites / 27 crates; annotation pending |
+| I | Hazard study v0.2: safeify-lint inventory evidence + snippet text; LR / RF / HGB, ablations, crate-grouped CV, paired CIs | `safeify-data/transitions/hazard_engine_features.py`, `hazard_study.py`, `out/hazard_study_v0.2.{json,md}` | **done 2026-12-17** — engine evidence adds nothing over text; text LR 0.772 / 0.593 (n=79); rule labeller 0.772 / 0.650; see [hazard-classifier.md](hazard-classifier.md) |
+| J | Human-labelled blind hazard test set (stratified over the 10 determinable hazards) | to be written | **pending** — the only annotation step left before a human-accuracy claim |
 
-Gates in operational form, stated for the binary target (§3.7):
+Gates in operational form, stated for the binary target (§3.7) — **retired with
+the `Y` line on 2026-12-17 (see §3.8)** and kept for the record:
 
 - **G1** — the learned arm beats the rule-label baseline on `Y` vs not-`Y` by a
   paired, crate-clustered bootstrap interval that excludes 0 (AUC; secondary
@@ -200,16 +244,22 @@ Gates in operational form, stated for the binary target (§3.7):
 
 Live, in priority order:
 
-1. **Interprocedural depth** — the last unnamed P2 feature: follow an unsafe
-   call through one caller/callee level to see whether the origin that makes a
-   site replaceable is provable at the boundary. Requires a call-graph slice in
-   the inventory, not a rewrite.
-2. **Label mass** — the binding constraint. A larger blind site sample (target
-   ~1–2 k sites) is what makes any model-capacity claim defensible; the 377
-   existing labels support feature studies, not architecture studies.
-3. **Hazard classifier integration** — the working 12-class head (0.696 acc /
-   0.550 macro-F1) can share a representation with the `Y` head; keep it as a
-   second head, not a replacement target.
+1. **Human-labelled hazard test set** — the binding prerequisite. One blind
+   round of ~100–150 rows, stratified over the 10 determinable hazards, made
+   by the student; train on rule/annotation labels, evaluate on the
+   person-labelled set.
+2. **Hazard error analysis and context features** — the FFI-boundary recall
+   gap and `unsafe_call` (42 % of rule-labelled train rows) need the enclosing
+   function signature / callee; the v0.2 study measured that origin and guard
+   evidence do not add. Test function-signature context, FFI-aware text
+   features and class grouping, and label anything new as measured.
+3. **Integration of the hazard classifier into `safeify-ai`** — the learned
+   hazard/safety-property field and confidence in the product output;
+   remediation stays rule-based.
+4. **Closed: the `Y` replaceability line** — retained as a negative result
+   ([site-classifier.md](site-classifier.md)); do not re-open without new
+   independent labels. Interprocedural depth was the last unbuilt P2 feature
+   for that line and is parked with it.
 
 Parked (do not start without a decision):
 
@@ -233,3 +283,14 @@ Parked (do not start without a decision):
   fallback.
 - The holdout labels are single-annotator with a blind second pass on a
   subsample; report κ, as for the hazard labels.
+- **Label provenance.** Every annotation file in this repository was written
+  by the AI assistant in-session (file timestamps: minutes for hundreds of
+  rows), including the ones older notes call "human". No human-labelled
+  holdout exists yet; the thesis cannot claim human accuracy until the student
+  labels a blind test set. Training may use rule/LLM labels if disclosed; the
+  reported test claim must rest on people.
+- **Hazard coverage is coarse.** `unsafe_call` is 42 % of the rule-labelled
+  train rows and `unknown` 1.7 %; the 10-class primary metric excludes them,
+  which flatters coverage. `unchecked_index` and `unsafe_contract` have no
+  support in the current valid annotations, so their per-class F1 is not
+  reportable yet.

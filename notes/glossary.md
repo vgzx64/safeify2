@@ -29,6 +29,12 @@ materials will be assembled separately.
 - **Learned target:** binary `Y` vs not-`Y` (`M` and `N` collapsed, `U`
   excluded). The `M`/`N` boundary is not reproducible (κ 0.42–0.52); `Y` vs
   not-`Y` is (κ 0.79).
+- **Rule labels** — hazard classes assigned deterministically by
+  `hazard_taxonomy.classify`; the source of most hazard training rows.
+- **Annotation labels** — labels written by the AI assistant in this working
+  session under the rubric, not by a human annotator. Older notes call these
+  "human labels"; read them as annotation labels until a person hand-labels a
+  blind sample, which is still pending.
 - **Hazard class** — why the site needs unsafe code, one of 12 frozen classes
   (FFI, raw pointer, layout/`transmute`, concurrency, …). A property of the
   input, unlike the mechanism of a fix.

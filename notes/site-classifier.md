@@ -1,7 +1,10 @@
 # Site classifier: is a safe API a drop-in replacement?
 
-> **Status: active · 2026-12-04.** Asks whether the classifier's target — a safe
-> `std`/`core` API doing the same job at this site — is measurable, and what predicts it.
+> **Status: closed for NIRM 4 · 2026-12-17.** Asks whether the target — a safe
+> `std`/`core` API doing the same job at this site — is measurable, and what
+> predicts it. The line is kept as a negative result: the effective sample is
+> small and duplicated, and the signal is dominated by API identity; see §10
+> and [ml-plan.md §3.8](ml-plan.md#38-nirm-4-target--decided-the-hazard-target-the-y-line-is-closed-2026-12-17).
 
 ## 1. What this note answers
 
@@ -15,11 +18,11 @@ added **argument origin** (who owns the memory behind each call argument) and th
 first model baseline; **v0.3** added **guard dominance** (is the operation's
 precondition checked before the site?) and returned a clean negative result.
 
-The answer supported: the target is **annotator-stable and learnable** from
+The answer supported: the target is **annotation-stable and learnable** from
 features the engine already sees — API identity first, origin second, guards not
 at all for `Y` — while the rule verdict on the same labels stays at chance. A
-classifier trained on combined v1+v2 has *not* been run yet; §8–§9 say what it
-needs. Terms are in `notes/glossary.md`, the plan in `notes/ml-plan.md`, the
+classifier trained on combined v1+v2 is reported in §8; its limits and the
+closure of the line are in §10. Terms are in `notes/glossary.md`, the plan in `notes/ml-plan.md`, the
 feature engine in `notes/semantic-engine.md`, the corpus in
 `notes/transition-corpus.md`, and the second head in `notes/hazard-classifier.md`.
 
@@ -524,6 +527,22 @@ and the two-head model adds calibration rather than ranking power.
   single-annotator; the doubled 80 sites give binary κ 0.788. Noise deflates
   rather than inflates AUC, but the interval is the result. No label is a proof
   of semantic equivalence.
+- **The labels are mostly duplicated.** Across v1+v2, 370 labelled rows are
+  only 232 distinct normalised snippets and 218 usable distinct snippets
+  (40 distinct `Y` snippets). v2 alone is 228 rows → 123 distinct snippets;
+  136 rows sit in duplicate groups, the largest being 48 rows labelled
+  28 `N` + 20 `Y`; four identical-snippet groups carry conflicting labels.
+  Every quoted `n` is an upper bound on independent evidence, and
+  out-of-fold CV lets near-duplicates straddle folds. Exact counts and the
+  matching query are in [ml-plan.md §3.8](ml-plan.md#38-nirm-4-target--decided-the-hazard-target-the-y-line-is-closed-2026-12-17).
+- **Label provenance.** The "blind labels" were produced by the AI assistant
+  in this session (hundreds of rows in minutes), not by a human annotator; the
+  "human"/"annotator" wording above describes the role, not the author. A
+  person-labelled blind sample is still the unrun prerequisite for a
+  human-accuracy claim.
+- **Holdout v3 stopped.** The untouched pool (169 sites / 27 crates) was built
+  2026-12-16 and worksheet 1 was recorded (39 `N`, 1 `U`); annotation stopped
+  when the `Y` line was closed. The pool stays frozen for the record.
 - **98 of 215 sites have no known origin**, the largest gap being
   `CStr::from_ptr`'s 19 `unknown` sites. Origin answers "is the buffer
   Rust-owned?" only when the pointer is one receiver or one `let` away.

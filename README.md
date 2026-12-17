@@ -38,23 +38,35 @@ the model's job, it is out of scope: bring it back to classification.
   baseline the learned classifier has to beat, not the takeaway.
 - **safeify-data:** frozen transition corpora (v0.2: 433 rows; v0.5: 962 rows,
   318 train `Y`) and the frozen site holdouts.
-- **NIRM 4 (active):** the deliverable is a classifier of unsafe sites, target
-  binary — `Y` = a safe `std`/`core` API does the same job here vs not-`Y`
-  (`M`/`N` collapsed, `U` excluded). The rule verdict does not predict `Y`
-  (AUC 0.49); API identity plus argument origin does (0.87 API-only, 0.92 with
-  origin on holdout v2), but the marginal over API is inconclusive
-  (+0.06 [−0.01, +0.19]). See [`notes/site-classifier.md`](notes/site-classifier.md).
+- **NIRM 4 (active, re-scoped 2026-12-17):** the deliverable is a classifier of
+  unsafe sites; the target is the **hazard / safety-property class** of the
+  site (12-class frozen taxonomy; primary metric the 10 determinable classes).
+  The binary `Y` replaceability target was closed as a negative result: API
+  identity alone carries the signal (0.869 grouped AUC), the independent sample
+  is 218 distinct snippets / 40 distinct `Y`, and frozen-encoder, two-head,
+  guard and fix-link additions are inside noise. See
+  [`notes/ml-plan.md`](notes/ml-plan.md) §3.8 and
+  [`notes/site-classifier.md`](notes/site-classifier.md).
+- **Hazard study v0.2 (2026-12-17):** joined `safeify-lint` inventory evidence
+  (argument/receiver origins, guards, region, function; 584/745 train and
+  77/87 valid rows matched) to the snippet text; LR / RF / HGB, ablations,
+  grouped CV, paired crate-clustered CIs. Text-only LR is best at **0.772
+  accuracy / 0.593 macro-F1** on the 10-class annotation valid set (n=79);
+  the rule labeller is 0.772 / 0.650; engine evidence and RF/GB add nothing
+  measurable. See [`notes/hazard-classifier.md`](notes/hazard-classifier.md).
+- **Annotation labels are AI-produced:** every annotation file in this
+  repository was written by the assistant in-session, not by a human
+  annotator. A student-labelled blind hazard test set is the remaining
+  prerequisite before any human-accuracy claim.
 - **Fix-link supervision:** linking fix commits to unsafe constructs does not
   transfer to the site target (ranker AUC 0.33 vs 0.49 rule); reported as a
   negative result. See [`notes/fix-link-supervision.md`](notes/fix-link-supervision.md).
-- **Encoder model v0.1 (2026-12-05):** the first model on the combined 358-site
-  sample — frozen ModernBERT + a shared trunk with a `Y` head and an auxiliary
-  hazard head. It matches the engine-feature baseline (0.828 vs 0.834 AUC, CI
-  includes 0) and improves calibration (ECE 0.113 vs 0.160); the frozen encoder
-  adds no ranking power at 67 positives. See [`notes/site-classifier.md`](notes/site-classifier.md) §8.
-- **Hazard target:** the 12-class hazard taxonomy is frozen and classifiable
-  (0.696 accuracy / 0.550 macro-F1 against human labels); it is a second head,
-  not the main target. See [`notes/hazard-classifier.md`](notes/hazard-classifier.md).
+- **Encoder model v0.1 (2026-12-05, closed):** the first model on the combined
+  358-site sample — frozen ModernBERT + a shared trunk with a `Y` head and an
+  auxiliary hazard head. It matches the engine-feature baseline (0.828 vs
+  0.834 AUC, CI includes 0) and improves calibration (ECE 0.113 vs 0.160);
+  the frozen encoder adds no ranking power at 67 positives. Kept as part of
+  the closed `Y` negative result. See [`notes/site-classifier.md`](notes/site-classifier.md) §8.
 - **Pair model:** dormant line, frozen data, model never trained; not the
   deliverable. See [`notes/pair-model.md`](notes/pair-model.md).
 

@@ -17,8 +17,8 @@ defined in [glossary.md](glossary.md).
    gates mean.
 2. [ml-plan.md](ml-plan.md) — the learned deliverable, target decision, phases,
    gates, parked directions.
-3. [site-classifier.md](site-classifier.md) — the current target: can a safe API
-   replace this unsafe site, what predicts it, and how it is measured.
+3. [hazard-classifier.md](hazard-classifier.md) — the current NIRM 4 target:
+   the hazard/safety-property class of an unsafe site, and what predicts it.
 4. Then the supporting note for whatever you are touching.
 
 ## Notes index
@@ -27,9 +27,9 @@ defined in [glossary.md](glossary.md).
 |---|---|---|
 | [glossary.md](glossary.md) | Active | What do the project's terms and stage names mean? |
 | [ml-plan.md](ml-plan.md) | Active | What is the learned deliverable, what is the target, what counts as success? |
-| [site-classifier.md](site-classifier.md) | Active | Is `Y` vs not-`Y` measurable, and which features predict it? |
+| [site-classifier.md](site-classifier.md) | Frozen (negative result) | Is `Y` vs not-`Y` measurable, which features predict it, and why was the line closed? |
 | [transition-corpus.md](transition-corpus.md) | Frozen | How was the unsafe→safe transition corpus built and what may it be used for? |
-| [hazard-classifier.md](hazard-classifier.md) | Frozen | What is the 12-class hazard target, how reliable are its labels, and how well does it classify? |
+| [hazard-classifier.md](hazard-classifier.md) | Active (NIRM 4 core) | What is the 12-class hazard target, how reliable are its labels, what does static-analysis evidence add, and how well does it classify? |
 | [fix-link-supervision.md](fix-link-supervision.md) | Active | Does "this construct was touched by a fix" supervise the site verdict? (No.) |
 | [semantic-engine.md](semantic-engine.md) | Active | How does the `rust-analyzer` inventory work, and what does it not implement? |
 | [counterexample-lints.md](counterexample-lints.md) | Active | Which safe-Rust counterexample lints exist, with what provenance and limits? |
