@@ -1,0 +1,328 @@
+{
+  "T001": {
+    "id": "alloc::alloc::alloc",
+    "labels": [
+      "NumericRange"
+    ]
+  },
+  "T002": {
+    "id": "alloc::alloc::alloc_zeroed",
+    "labels": [
+      "NumericRange"
+    ]
+  },
+  "T003": {
+    "id": "alloc::alloc::dealloc",
+    "labels": [
+      "Aligned",
+      "ValidPointer"
+    ]
+  },
+  "T004": {
+    "id": "alloc::alloc::realloc",
+    "labels": [
+      "Aligned",
+      "NumericRange",
+      "ValidPointer"
+    ]
+  },
+  "T005": {
+    "id": "alloc::sync::Arc::assume_init",
+    "labels": [
+      "Initialized"
+    ]
+  },
+  "T006": {
+    "id": "alloc::sync::Arc::assume_init",
+    "labels": [
+      "Initialized"
+    ]
+  },
+  "T007": {
+    "id": "alloc::sync::Arc::decrement_strong_count",
+    "labels": [
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T008": {
+    "id": "alloc::sync::Arc::decrement_strong_count_in",
+    "labels": [
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T009": {
+    "id": "alloc::sync::Arc::downcast_unchecked",
+    "labels": [
+      "ValidValue"
+    ]
+  },
+  "T010": {
+    "id": "alloc::sync::Arc::from_raw",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T011": {
+    "id": "alloc::sync::Arc::from_raw_in",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T012": {
+    "id": "alloc::sync::Arc::get_mut_unchecked",
+    "labels": [
+      "AliasOwnership",
+      "ValidValue"
+    ]
+  },
+  "T013": {
+    "id": "alloc::sync::Arc::increment_strong_count",
+    "labels": [
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T014": {
+    "id": "alloc::sync::Arc::increment_strong_count_in",
+    "labels": [
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T015": {
+    "id": "alloc::sync::UniqueArc::assume_init",
+    "labels": [
+      "Initialized"
+    ]
+  },
+  "T016": {
+    "id": "alloc::sync::UniqueArc::from_raw",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T017": {
+    "id": "alloc::sync::Weak::from_raw",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T018": {
+    "id": "alloc::sync::Weak::from_raw_in",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "ValidPointer",
+      "ValidValue"
+    ]
+  },
+  "T019": {
+    "id": "core::intrinsics::assume",
+    "labels": [
+      "NumericRange"
+    ]
+  },
+  "T020": {
+    "id": "core::intrinsics::const_allocate",
+    "labels": [
+      "NumericRange"
+    ]
+  },
+  "T021": {
+    "id": "core::intrinsics::const_deallocate",
+    "labels": [
+      "NumericRange"
+    ]
+  },
+  "T022": {
+    "id": "core::intrinsics::typed_swap_nonoverlapping",
+    "labels": [
+      "InBounds",
+      "ValidPointer"
+    ]
+  },
+  "T023": {
+    "id": "core::io::borrowed_buf::BorrowedBuf::set_init",
+    "labels": [
+      "Initialized"
+    ]
+  },
+  "T024": {
+    "id": "core::io::borrowed_buf::BorrowedCursor::as_mut",
+    "labels": [
+      "Initialized"
+    ]
+  },
+  "T025": {
+    "id": "core::io::borrowed_buf::BorrowedCursor::set_init",
+    "labels": [
+      "Initialized"
+    ]
+  },
+  "T026": {
+    "id": "core::slice::T::align_to",
+    "labels": [
+      "Aligned",
+      "ValidValue"
+    ]
+  },
+  "T027": {
+    "id": "core::slice::T::align_to_mut",
+    "labels": [
+      "Aligned",
+      "ValidValue"
+    ]
+  },
+  "T028": {
+    "id": "core::slice::T::as_chunks_unchecked",
+    "labels": [
+      "NumericRange"
+    ]
+  },
+  "T029": {
+    "id": "core::slice::T::as_chunks_unchecked_mut",
+    "labels": [
+      "NumericRange"
+    ]
+  },
+  "T030": {
+    "id": "core::slice::T::get_unchecked",
+    "labels": [
+      "InBounds"
+    ]
+  },
+  "T031": {
+    "id": "core::slice::T::get_unchecked_mut",
+    "labels": [
+      "InBounds"
+    ]
+  },
+  "T032": {
+    "id": "core::slice::T::split_at_mut_unchecked",
+    "labels": [
+      "InBounds"
+    ]
+  },
+  "T033": {
+    "id": "core::slice::T::split_at_unchecked",
+    "labels": [
+      "InBounds"
+    ]
+  },
+  "T034": {
+    "id": "core::slice::T::swap_unchecked",
+    "labels": [
+      "InBounds"
+    ]
+  },
+  "T035": {
+    "id": "core::slice::ascii::u8::as_ascii_unchecked",
+    "labels": [
+      "NumericRange"
+    ]
+  },
+  "T036": {
+    "id": "core::slice::index::SliceIndex::get_unchecked",
+    "labels": [
+      "InBounds",
+      "ValidPointer"
+    ]
+  },
+  "T037": {
+    "id": "core::slice::index::SliceIndex::get_unchecked_mut",
+    "labels": [
+      "InBounds",
+      "ValidPointer"
+    ]
+  },
+  "T038": {
+    "id": "core::slice::raw::from_mut_ptr_range",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "Initialized",
+      "NumericRange",
+      "ValidPointer"
+    ]
+  },
+  "T039": {
+    "id": "core::slice::raw::from_ptr_range",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "InBounds",
+      "Initialized",
+      "NumericRange",
+      "ValidPointer"
+    ]
+  },
+  "T040": {
+    "id": "core::slice::raw::from_raw_parts",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "Initialized",
+      "NumericRange",
+      "ValidPointer"
+    ]
+  },
+  "T041": {
+    "id": "core::slice::raw::from_raw_parts_mut",
+    "labels": [
+      "AliasOwnership",
+      "Aligned",
+      "Initialized",
+      "NumericRange",
+      "ValidPointer"
+    ]
+  },
+  "T042": {
+    "id": "std::alloc::System::Allocator::deallocate",
+    "labels": [
+      "Aligned",
+      "ValidPointer"
+    ]
+  },
+  "T043": {
+    "id": "std::alloc::System::Allocator::grow",
+    "labels": [
+      "Aligned",
+      "NumericRange",
+      "ValidPointer"
+    ]
+  },
+  "T044": {
+    "id": "std::alloc::System::Allocator::grow_zeroed",
+    "labels": [
+      "Aligned",
+      "NumericRange",
+      "ValidPointer"
+    ]
+  },
+  "T045": {
+    "id": "std::alloc::System::Allocator::shrink",
+    "labels": [
+      "Aligned",
+      "NumericRange",
+      "ValidPointer"
+    ]
+  }
+}

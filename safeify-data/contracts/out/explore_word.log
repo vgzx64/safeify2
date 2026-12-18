@@ -1,0 +1,26 @@
+/home/user/Code/safeify2/safeify-data/contracts/explore_word.py:8: UserWarning: A NumPy version >=1.23.5 and <2.5.0 is required for this version of SciPy (detected version 2.5.4)
+  import scipy.sparse as sp
+sig rules=False C=0.1 macroF1=0.504
+sig rules=False C=1.0 macroF1=0.474
+sig rules=True C=0.1 macroF1=0.603
+sig rules=True C=1.0 macroF1=0.596
+body rules=False C=0.1 macroF1=0.353
+body rules=False C=1.0 macroF1=0.343
+body rules=True C=0.1 macroF1=0.578
+body rules=True C=1.0 macroF1=0.571
+full rules=False C=0.1 macroF1=0.501
+full rules=False C=1.0 macroF1=0.460
+full rules=True C=0.1 macroF1=0.601
+full rules=True C=1.0 macroF1=0.604
+full_no_name rules=False C=0.1 macroF1=0.499
+full_no_name rules=False C=1.0 macroF1=0.466
+full_no_name rules=True C=0.1 macroF1=0.609
+full_no_name rules=True C=1.0 macroF1=0.606
+full_no_precondition rules=False C=0.1 macroF1=0.493
+full_no_precondition rules=False C=1.0 macroF1=0.453
+full_no_precondition rules=True C=0.1 macroF1=0.604
+full_no_precondition rules=True C=1.0 macroF1=0.595
+assisted rules=False C=0.1 macroF1=0.463
+assisted rules=False C=1.0 macroF1=0.465
+assisted rules=True C=0.1 macroF1=0.595
+assisted rules=True C=1.0 macroF1=0.612

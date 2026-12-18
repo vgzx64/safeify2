@@ -4,3 +4,6 @@
 [submodule "vendors/rust-analyzer"]
 	path = vendors/rust-analyzer
 	url = https://github.com/rust-lang/rust-analyzer
+[submodule "vendors/vul-LMGGNN"]
+	path = vendors/vul-LMGGNN
+	url = https://gh-proxy.com/https://github.com/Vul-LMGNN/vul-LMGGNN.git

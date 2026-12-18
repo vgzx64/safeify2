@@ -1,0 +1,4 @@
+parse safeify-data/transitions/external/rust-src/rust-src-1.99.1/rust-src/lib/rustlib/src/rust/library/core/src/io/size_hint.rs: expected one of: `fn`, `const`, `type`, identifier, `self`, `super`, `crate`, `::`
+parse safeify-data/transitions/external/rust-src/rust-src-1.99.1/rust-src/lib/rustlib/src/rust/library/core/src/clone.rs: expected one of: `fn`, `const`, `type`, identifier, `self`, `super`, `crate`, `::`
+parse safeify-data/transitions/external/rust-src/rust-src-1.99.1/rust-src/lib/rustlib/src/rust/library/std/src/macros/tests.rs: unexpected token, expected `;`
+unsafe_functions=1124 all_functions=14994

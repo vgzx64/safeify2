@@ -1,0 +1,73 @@
+{
+  "types": [
+    "ValidPointer",
+    "Aligned",
+    "InBounds",
+    "NumericRange",
+    "Initialized",
+    "AliasOwnership",
+    "ValidValue"
+  ],
+  "tag_to_type": {
+    "ValidPointer": [
+      "!Null",
+      "Allocated",
+      "Null",
+      "Ptr2Ref",
+      "ValidPtr"
+    ],
+    "Aligned": [
+      "Aligned",
+      "DoubleAligned",
+      "Layout",
+      "Size"
+    ],
+    "InBounds": [
+      "!Size",
+      "InBounded",
+      "NonOverlap"
+    ],
+    "NumericRange": [
+      "ValidNum"
+    ],
+    "Initialized": [
+      "Init"
+    ],
+    "AliasOwnership": [
+      "Alias",
+      "Alive",
+      "Owning"
+    ],
+    "ValidValue": [
+      "Typed",
+      "Unreachable",
+      "Unwrap",
+      "ValidCStr",
+      "ValidSlice",
+      "ValidString",
+      "ValidTraitObj"
+    ]
+  },
+  "unmapped_tags": [
+    "CopyTrait",
+    "Function_sp",
+    "NonVolatile",
+    "Opened",
+    "Pinned",
+    "System_sp"
+  ],
+  "rules": [
+    "Parameter-level tag lists are unioned to a function-level tag set.",
+    "Trailing '|' variants are merged; 'Ownning' is normalised to 'Owning'.",
+    "A type is positive when at least one of its mapped tags is present."
+  ],
+  "source": {
+    "path": "external/safety_tags_std_52077ed.json",
+    "repo": "https://github.com/safer-rust/safety-tags",
+    "commit": "52077ed142e618ddf2e694c9f552fc2c860644f8",
+    "paper": "https://arxiv.org/abs/2504.21312",
+    "file": "data/std.json",
+    "sha256": "0221be550ff35fb4d6a396c52a97e215a99b5e6e31f5fc9c24855d5f2521954f",
+    "license": "no repository license returned by GitHub API on 2026-12-17"
+  }
+}

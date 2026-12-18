@@ -22,9 +22,9 @@ Full rubric: RUBRIC.md
 
 ## Answers
 
-1.
-2.
-3.
+1. N
+2. N
+3. N
 4.
 5.
 6.
@@ -54,7 +54,7 @@ Full rubric: RUBRIC.md
 30.
 31.
 32.
-33.
+33. U
 34.
 35.
 36.

@@ -1,0 +1,3723 @@
+{
+  "baselines": {
+    "rules": {
+      "train": {
+        "ValidPointer": {
+          "precision": 0.8297872340425532,
+          "recall": 0.4105263157894737,
+          "f1": 0.5492957746478874,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.8,
+          "recall": 0.6567164179104478,
+          "f1": 0.7213114754098361,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.7575757575757576,
+          "recall": 0.7352941176470589,
+          "f1": 0.746268656716418,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.40217391304347827,
+          "recall": 0.7254901960784313,
+          "f1": 0.5174825174825175,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.8484848484848485,
+          "recall": 0.8235294117647058,
+          "f1": 0.835820895522388,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.5714285714285714,
+          "recall": 0.41379310344827586,
+          "f1": 0.48,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.7894736842105263,
+          "recall": 0.32608695652173914,
+          "f1": 0.46153846153846156,
+          "support": 46
+        },
+        "macro_f1": 0.6159596830453583,
+        "macro_precision": 0.714132001255105,
+        "macro_recall": 0.5844909313085903,
+        "micro_f1": 0.6097560975609756
+      },
+      "test": {
+        "ValidPointer": {
+          "precision": 0.9473684210526315,
+          "recall": 0.8181818181818182,
+          "f1": 0.8780487804878049,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.7142857142857143,
+          "recall": 0.47619047619047616,
+          "f1": 0.5714285714285714,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.2857142857142857,
+          "recall": 0.375,
+          "f1": 0.32432432432432434,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.5,
+          "recall": 0.15384615384615385,
+          "f1": 0.23529411764705882,
+          "support": 13
+        },
+        "macro_f1": 0.5964708010209137,
+        "macro_precision": 0.7424812030075189,
+        "macro_recall": 0.5271264449835878,
+        "micro_f1": 0.6033519553072626
+      }
+    },
+    "delegation": {
+      "train": {
+        "ValidPointer": {
+          "precision": 0.8333333333333334,
+          "recall": 0.2631578947368421,
+          "f1": 0.4,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5,
+          "recall": 0.31343283582089554,
+          "f1": 0.3853211009174312,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.625,
+          "recall": 0.29411764705882354,
+          "f1": 0.4,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.7619047619047619,
+          "recall": 0.3137254901960784,
+          "f1": 0.4444444444444444,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.4444444444444444,
+          "recall": 0.11764705882352941,
+          "f1": 0.18604651162790697,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.8461538461538461,
+          "recall": 0.3793103448275862,
+          "f1": 0.5238095238095238,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.5238095238095238,
+          "recall": 0.2391304347826087,
+          "f1": 0.3283582089552239,
+          "support": 46
+        },
+        "macro_f1": 0.38113996996493293,
+        "macro_precision": 0.6478065585208441,
+        "macro_recall": 0.27436024374948054,
+        "micro_f1": 0.3858267716535433
+      },
+      "test": {
+        "ValidPointer": {
+          "precision": 0.6363636363636364,
+          "recall": 0.3181818181818182,
+          "f1": 0.42424242424242425,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.6,
+          "recall": 0.2857142857142857,
+          "f1": 0.3870967741935484,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.4,
+          "recall": 0.4444444444444444,
+          "f1": 0.42105263157894735,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.2727272727272727,
+          "recall": 0.1875,
+          "f1": 0.2222222222222222,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.25,
+          "recall": 0.1,
+          "f1": 0.14285714285714285,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.2,
+          "recall": 0.1,
+          "f1": 0.13333333333333333,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 1.0,
+          "recall": 0.15384615384615385,
+          "f1": 0.26666666666666666,
+          "support": 13
+        },
+        "macro_f1": 0.2853530278706121,
+        "macro_precision": 0.4798701298701299,
+        "macro_recall": 0.22709810031238606,
+        "micro_f1": 0.3116883116883117
+      }
+    },
+    "rules_plus_delegation": {
+      "train": {
+        "ValidPointer": {
+          "precision": 0.7903225806451613,
+          "recall": 0.5157894736842106,
+          "f1": 0.6242038216560509,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.6538461538461539,
+          "recall": 0.7611940298507462,
+          "f1": 0.7034482758620689,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.6976744186046512,
+          "recall": 0.8823529411764706,
+          "f1": 0.7792207792207793,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.40594059405940597,
+          "recall": 0.803921568627451,
+          "f1": 0.5394736842105263,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.7567567567567568,
+          "recall": 0.8235294117647058,
+          "f1": 0.7887323943661971,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.6666666666666666,
+          "recall": 0.7586206896551724,
+          "f1": 0.7096774193548387,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.6571428571428571,
+          "recall": 0.5,
+          "f1": 0.5679012345679012,
+          "support": 46
+        },
+        "macro_f1": 0.6732368013197662,
+        "macro_precision": 0.6611928611030933,
+        "macro_recall": 0.7207725878226795,
+        "micro_f1": 0.6550335570469799
+      },
+      "test": {
+        "ValidPointer": {
+          "precision": 0.8,
+          "recall": 0.9090909090909091,
+          "f1": 0.851063829787234,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.6842105263157895,
+          "recall": 0.6190476190476191,
+          "f1": 0.65,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.5,
+          "recall": 0.8888888888888888,
+          "f1": 0.64,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.3076923076923077,
+          "recall": 0.5,
+          "f1": 0.38095238095238093,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.625,
+          "recall": 0.5,
+          "f1": 0.5555555555555556,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.6923076923076923,
+          "recall": 0.9,
+          "f1": 0.782608695652174,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3076923076923077,
+          "f1": 0.42105263157894735,
+          "support": 13
+        },
+        "macro_f1": 0.611604727646613,
+        "macro_precision": 0.6108395989974938,
+        "macro_recall": 0.6606742463885321,
+        "micro_f1": 0.6261682242990654
+      }
+    },
+    "frequency": {
+      "train": {
+        "ValidPointer": {
+          "precision": 0.5428571428571428,
+          "recall": 1.0,
+          "f1": 0.7037037037037037,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 46
+        },
+        "macro_f1": 0.10052910052910054,
+        "macro_precision": 0.07755102040816327,
+        "macro_recall": 0.14285714285714285,
+        "micro_f1": 0.3578154425612053
+      },
+      "test": {
+        "ValidPointer": {
+          "precision": 0.4888888888888889,
+          "recall": 1.0,
+          "f1": 0.6567164179104478,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 13
+        },
+        "macro_f1": 0.09381663113006397,
+        "macro_precision": 0.06984126984126984,
+        "macro_recall": 0.14285714285714285,
+        "micro_f1": 0.3013698630136986
+      }
+    },
+    "signature_lr": {
+      "train": {
+        "ValidPointer": {
+          "precision": 0.6756756756756757,
+          "recall": 0.5263157894736842,
+          "f1": 0.591715976331361,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5507246376811594,
+          "recall": 0.5671641791044776,
+          "f1": 0.5588235294117647,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.6333333333333333,
+          "recall": 0.5588235294117647,
+          "f1": 0.59375,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.5681818181818182,
+          "recall": 0.49019607843137253,
+          "f1": 0.5263157894736842,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.32558139534883723,
+          "recall": 0.4117647058823529,
+          "f1": 0.36363636363636365,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.3111111111111111,
+          "recall": 0.4827586206896552,
+          "f1": 0.3783783783783784,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.5,
+          "recall": 0.5869565217391305,
+          "f1": 0.54,
+          "support": 46
+        },
+        "macro_f1": 0.5075171481759361,
+        "macro_precision": 0.5092297101902765,
+        "macro_recall": 0.5177113463903482,
+        "micro_f1": 0.5230769230769231
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.5056179753418846,
+        "lo": 0.4329836689960354,
+        "hi": 0.631442866607583
+      }
+    },
+    "test": {
+      "rules": {
+        "ValidPointer": {
+          "precision": 0.9473684210526315,
+          "recall": 0.8181818181818182,
+          "f1": 0.8780487804878049,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.7142857142857143,
+          "recall": 0.47619047619047616,
+          "f1": 0.5714285714285714,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.2857142857142857,
+          "recall": 0.375,
+          "f1": 0.32432432432432434,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.5,
+          "recall": 0.15384615384615385,
+          "f1": 0.23529411764705882,
+          "support": 13
+        },
+        "macro_f1": 0.5964708010209137,
+        "macro_precision": 0.7424812030075189,
+        "macro_recall": 0.5271264449835878,
+        "micro_f1": 0.6033519553072626
+      },
+      "delegation": {
+        "ValidPointer": {
+          "precision": 0.6363636363636364,
+          "recall": 0.3181818181818182,
+          "f1": 0.42424242424242425,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.6,
+          "recall": 0.2857142857142857,
+          "f1": 0.3870967741935484,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.4,
+          "recall": 0.4444444444444444,
+          "f1": 0.42105263157894735,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.2727272727272727,
+          "recall": 0.1875,
+          "f1": 0.2222222222222222,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.25,
+          "recall": 0.1,
+          "f1": 0.14285714285714285,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.2,
+          "recall": 0.1,
+          "f1": 0.13333333333333333,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 1.0,
+          "recall": 0.15384615384615385,
+          "f1": 0.26666666666666666,
+          "support": 13
+        },
+        "macro_f1": 0.2853530278706121,
+        "macro_precision": 0.4798701298701299,
+        "macro_recall": 0.22709810031238606,
+        "micro_f1": 0.3116883116883117
+      },
+      "rules_plus_delegation": {
+        "ValidPointer": {
+          "precision": 0.8,
+          "recall": 0.9090909090909091,
+          "f1": 0.851063829787234,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.6842105263157895,
+          "recall": 0.6190476190476191,
+          "f1": 0.65,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.5,
+          "recall": 0.8888888888888888,
+          "f1": 0.64,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.3076923076923077,
+          "recall": 0.5,
+          "f1": 0.38095238095238093,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.625,
+          "recall": 0.5,
+          "f1": 0.5555555555555556,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.6923076923076923,
+          "recall": 0.9,
+          "f1": 0.782608695652174,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3076923076923077,
+          "f1": 0.42105263157894735,
+          "support": 13
+        },
+        "macro_f1": 0.611604727646613,
+        "macro_precision": 0.6108395989974938,
+        "macro_recall": 0.6606742463885321,
+        "micro_f1": 0.6261682242990654
+      },
+      "frequency": {
+        "ValidPointer": {
+          "precision": 0.4888888888888889,
+          "recall": 1.0,
+          "f1": 0.6567164179104478,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 13
+        },
+        "macro_f1": 0.09381663113006397,
+        "macro_precision": 0.06984126984126984,
+        "macro_recall": 0.14285714285714285,
+        "micro_f1": 0.3013698630136986
+      }
+    }
+  },
+  "cv": {
+    "lr:sig": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6756756756756757,
+              "recall": 0.5263157894736842,
+              "f1": 0.591715976331361,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5507246376811594,
+              "recall": 0.5671641791044776,
+              "f1": 0.5588235294117647,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.6333333333333333,
+              "recall": 0.5588235294117647,
+              "f1": 0.59375,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5681818181818182,
+              "recall": 0.49019607843137253,
+              "f1": 0.5263157894736842,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.32558139534883723,
+              "recall": 0.4117647058823529,
+              "f1": 0.36363636363636365,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.3111111111111111,
+              "recall": 0.4827586206896552,
+              "f1": 0.3783783783783784,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5,
+              "recall": 0.5869565217391305,
+              "f1": 0.54,
+              "support": 46
+            },
+            "macro_f1": 0.5075171481759361,
+            "macro_precision": 0.5092297101902765,
+            "macro_recall": 0.5177113463903482,
+            "micro_f1": 0.5230769230769231
+          },
+          "fold_macro_f1": [
+            0.377584274849352,
+            0.579297872995352,
+            0.5062794348508635,
+            0.30999622071050636,
+            0.5764550264550264
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.68,
+              "recall": 0.5368421052631579,
+              "f1": 0.6,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5571428571428572,
+              "recall": 0.582089552238806,
+              "f1": 0.5693430656934306,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.6333333333333333,
+              "recall": 0.5588235294117647,
+              "f1": 0.59375,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.54,
+              "recall": 0.5294117647058824,
+              "f1": 0.5346534653465347,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.3409090909090909,
+              "recall": 0.4411764705882353,
+              "f1": 0.38461538461538464,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.32558139534883723,
+              "recall": 0.4827586206896552,
+              "f1": 0.3888888888888889,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.48,
+              "recall": 0.5217391304347826,
+              "f1": 0.5,
+              "support": 46
+            },
+            "macro_f1": 0.5101786863634626,
+            "macro_precision": 0.5081380966763026,
+            "macro_recall": 0.5218344533331835,
+            "micro_f1": 0.5264623955431755
+          },
+          "fold_macro_f1": [
+            0.377584274849352,
+            0.5336411487671991,
+            0.5666308628714644,
+            0.39438339438339437,
+            0.5751700680272108
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6842105263157895,
+              "recall": 0.5473684210526316,
+              "f1": 0.6081871345029239,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5507246376811594,
+              "recall": 0.5671641791044776,
+              "f1": 0.5588235294117647,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.6333333333333333,
+              "recall": 0.5588235294117647,
+              "f1": 0.59375,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5555555555555556,
+              "recall": 0.49019607843137253,
+              "f1": 0.5208333333333334,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.32558139534883723,
+              "recall": 0.4117647058823529,
+              "f1": 0.36363636363636365,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.3111111111111111,
+              "recall": 0.4827586206896552,
+              "f1": 0.3783783783783784,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.49056603773584906,
+              "recall": 0.5652173913043478,
+              "f1": 0.5252525252525253,
+              "support": 46
+            },
+            "macro_f1": 0.5069801806450414,
+            "macro_precision": 0.5072975138688051,
+            "macro_recall": 0.5176132751252289,
+            "micro_f1": 0.5244072524407253
+          },
+          "fold_macro_f1": [
+            0.377584274849352,
+            0.532956912368677,
+            0.5331192616906902,
+            0.314010086793338,
+            0.5764550264550264
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.5082253383948133,
+      "std_macro_f1": 0.0013985134363026352,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.6756756756756757,
+          "recall": 0.5263157894736842,
+          "f1": 0.591715976331361,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5507246376811594,
+          "recall": 0.5671641791044776,
+          "f1": 0.5588235294117647,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.6333333333333333,
+          "recall": 0.5588235294117647,
+          "f1": 0.59375,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.5681818181818182,
+          "recall": 0.49019607843137253,
+          "f1": 0.5263157894736842,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.32558139534883723,
+          "recall": 0.4117647058823529,
+          "f1": 0.36363636363636365,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.3111111111111111,
+          "recall": 0.4827586206896552,
+          "f1": 0.3783783783783784,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.5,
+          "recall": 0.5869565217391305,
+          "f1": 0.54,
+          "support": 46
+        },
+        "macro_f1": 0.5075171481759361,
+        "macro_precision": 0.5092297101902765,
+        "macro_recall": 0.5177113463903482,
+        "micro_f1": 0.5230769230769231
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.5056179753418846,
+        "lo": 0.4329836689960354,
+        "hi": 0.631442866607583
+      },
+      "average_precision": {
+        "ValidPointer": 0.7776854102532482,
+        "Aligned": 0.6926728197442964,
+        "InBounds": 0.45048183213122633,
+        "NumericRange": 0.5479488967632916,
+        "Initialized": 0.4190094840531385,
+        "AliasOwnership": 0.3086799754920192,
+        "ValidValue": 0.579742560562696
+      }
+    },
+    "lr:body": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6515151515151515,
+              "recall": 0.45263157894736844,
+              "f1": 0.5341614906832298,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5483870967741935,
+              "recall": 0.2537313432835821,
+              "f1": 0.3469387755102041,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.4166666666666667,
+              "recall": 0.39215686274509803,
+              "f1": 0.40404040404040403,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.2857142857142857,
+              "recall": 0.11764705882352941,
+              "f1": 0.16666666666666666,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.3611111111111111,
+              "recall": 0.4482758620689655,
+              "f1": 0.4,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.28125,
+              "recall": 0.391304347826087,
+              "f1": 0.32727272727272727,
+              "support": 46
+            },
+            "macro_f1": 0.31129715202474745,
+            "macro_precision": 0.36352061596877266,
+            "macro_recall": 0.2936781505278044,
+            "micro_f1": 0.3715670436187399
+          },
+          "fold_macro_f1": [
+            0.16587228381248315,
+            0.350890356142457,
+            0.3930670361203215,
+            0.32832080200501246,
+            0.44913340627626347
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6615384615384615,
+              "recall": 0.45263157894736844,
+              "f1": 0.5375,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5588235294117647,
+              "recall": 0.2835820895522388,
+              "f1": 0.37623762376237624,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.4,
+              "recall": 0.35294117647058826,
+              "f1": 0.375,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.3333333333333333,
+              "recall": 0.14705882352941177,
+              "f1": 0.20408163265306123,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.3611111111111111,
+              "recall": 0.4482758620689655,
+              "f1": 0.4,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.30158730158730157,
+              "recall": 0.41304347826086957,
+              "f1": 0.3486238532110092,
+              "support": 46
+            },
+            "macro_f1": 0.32020615851806383,
+            "macro_precision": 0.37377053385456743,
+            "macro_recall": 0.2996475726899203,
+            "micro_f1": 0.3786407766990291
+          },
+          "fold_macro_f1": [
+            0.16587228381248315,
+            0.3912161355770379,
+            0.39745958989656477,
+            0.3771858576206402,
+            0.43307851568721134
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6515151515151515,
+              "recall": 0.45263157894736844,
+              "f1": 0.5341614906832298,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5454545454545454,
+              "recall": 0.26865671641791045,
+              "f1": 0.36,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.4166666666666667,
+              "recall": 0.39215686274509803,
+              "f1": 0.40404040404040403,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.2857142857142857,
+              "recall": 0.11764705882352941,
+              "f1": 0.16666666666666666,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.3611111111111111,
+              "recall": 0.4482758620689655,
+              "f1": 0.4,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.29850746268656714,
+              "recall": 0.43478260869565216,
+              "f1": 0.35398230088495575,
+              "support": 46
+            },
+            "macro_f1": 0.3169786946107509,
+            "macro_precision": 0.3655670318783325,
+            "macro_recall": 0.30202152681407485,
+            "micro_f1": 0.3782051282051282
+          },
+          "fold_macro_f1": [
+            0.16587228381248315,
+            0.3700874289109584,
+            0.3956015788722556,
+            0.3360544217687074,
+            0.44913340627626347
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.3161606683845207,
+      "std_macro_f1": 0.003682795528271846,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.6515151515151515,
+          "recall": 0.45263157894736844,
+          "f1": 0.5341614906832298,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5483870967741935,
+          "recall": 0.2537313432835821,
+          "f1": 0.3469387755102041,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.4166666666666667,
+          "recall": 0.39215686274509803,
+          "f1": 0.40404040404040403,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.2857142857142857,
+          "recall": 0.11764705882352941,
+          "f1": 0.16666666666666666,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.3611111111111111,
+          "recall": 0.4482758620689655,
+          "f1": 0.4,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.28125,
+          "recall": 0.391304347826087,
+          "f1": 0.32727272727272727,
+          "support": 46
+        },
+        "macro_f1": 0.31129715202474745,
+        "macro_precision": 0.36352061596877266,
+        "macro_recall": 0.2936781505278044,
+        "micro_f1": 0.3715670436187399
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.33153894707194254,
+        "lo": 0.2350840443576918,
+        "hi": 0.4699212525130013
+      },
+      "average_precision": {
+        "ValidPointer": 0.7211264426056327,
+        "Aligned": 0.5053114016344807,
+        "InBounds": 0.12484720187455745,
+        "NumericRange": 0.39971016230216794,
+        "Initialized": 0.3183133520852011,
+        "AliasOwnership": 0.34505568660357405,
+        "ValidValue": 0.3549155915877121
+      }
+    },
+    "lr:full": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6666666666666666,
+              "recall": 0.5263157894736842,
+              "f1": 0.5882352941176471,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5428571428571428,
+              "recall": 0.5671641791044776,
+              "f1": 0.5547445255474452,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.5263157894736842,
+              "recall": 0.29411764705882354,
+              "f1": 0.37735849056603776,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5084745762711864,
+              "recall": 0.5882352941176471,
+              "f1": 0.5454545454545454,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.23404255319148937,
+              "recall": 0.3235294117647059,
+              "f1": 0.2716049382716049,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.375,
+              "recall": 0.5172413793103449,
+              "f1": 0.43478260869565216,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.49019607843137253,
+              "recall": 0.5434782608695652,
+              "f1": 0.5154639175257731,
+              "support": 46
+            },
+            "macro_f1": 0.46966347431124367,
+            "macro_precision": 0.477650400984506,
+            "macro_recall": 0.4800117088141783,
+            "micro_f1": 0.499302649930265
+          },
+          "fold_macro_f1": [
+            0.34691347817124213,
+            0.5517468525871887,
+            0.5527527610234377,
+            0.3178194354664943,
+            0.5628276485419342
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6621621621621622,
+              "recall": 0.5157894736842106,
+              "f1": 0.5798816568047337,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5507246376811594,
+              "recall": 0.5671641791044776,
+              "f1": 0.5588235294117647,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.5263157894736842,
+              "recall": 0.29411764705882354,
+              "f1": 0.37735849056603776,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5178571428571429,
+              "recall": 0.5686274509803921,
+              "f1": 0.5420560747663551,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.24489795918367346,
+              "recall": 0.35294117647058826,
+              "f1": 0.2891566265060241,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.375,
+              "recall": 0.5172413793103449,
+              "f1": 0.43478260869565216,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.4489795918367347,
+              "recall": 0.4782608695652174,
+              "f1": 0.4631578947368421,
+              "support": 46
+            },
+            "macro_f1": 0.46360241164105853,
+            "macro_precision": 0.47513389759922237,
+            "macro_recall": 0.47059173945343635,
+            "micro_f1": 0.49157303370786515
+          },
+          "fold_macro_f1": [
+            0.34691347817124213,
+            0.530199772216579,
+            0.46728691476590634,
+            0.35070028011204485,
+            0.5869760674108501
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6666666666666666,
+              "recall": 0.5263157894736842,
+              "f1": 0.5882352941176471,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5428571428571428,
+              "recall": 0.5671641791044776,
+              "f1": 0.5547445255474452,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.5263157894736842,
+              "recall": 0.29411764705882354,
+              "f1": 0.37735849056603776,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5084745762711864,
+              "recall": 0.5882352941176471,
+              "f1": 0.5454545454545454,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.23404255319148937,
+              "recall": 0.3235294117647059,
+              "f1": 0.2716049382716049,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.375,
+              "recall": 0.5172413793103449,
+              "f1": 0.43478260869565216,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.48,
+              "recall": 0.5217391304347826,
+              "f1": 0.5,
+              "support": 46
+            },
+            "macro_f1": 0.4674543432361332,
+            "macro_precision": 0.47619381835145275,
+            "macro_recall": 0.47690611875206657,
+            "micro_f1": 0.4972067039106145
+          },
+          "fold_macro_f1": [
+            0.34691347817124213,
+            0.5049165262537568,
+            0.557866736438165,
+            0.32568027210884354,
+            0.5628276485419342
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.4669067430628118,
+      "std_macro_f1": 0.002504531843857473,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5263157894736842,
+          "f1": 0.5882352941176471,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5428571428571428,
+          "recall": 0.5671641791044776,
+          "f1": 0.5547445255474452,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.5263157894736842,
+          "recall": 0.29411764705882354,
+          "f1": 0.37735849056603776,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.5084745762711864,
+          "recall": 0.5882352941176471,
+          "f1": 0.5454545454545454,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.23404255319148937,
+          "recall": 0.3235294117647059,
+          "f1": 0.2716049382716049,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.375,
+          "recall": 0.5172413793103449,
+          "f1": 0.43478260869565216,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.49019607843137253,
+          "recall": 0.5434782608695652,
+          "f1": 0.5154639175257731,
+          "support": 46
+        },
+        "macro_f1": 0.46966347431124367,
+        "macro_precision": 0.477650400984506,
+        "macro_recall": 0.4800117088141783,
+        "micro_f1": 0.499302649930265
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.47972987948841994,
+        "lo": 0.407349513315197,
+        "hi": 0.6245823723394542
+      },
+      "average_precision": {
+        "ValidPointer": 0.7606593496339762,
+        "Aligned": 0.6504288864480277,
+        "InBounds": 0.39975924620305764,
+        "NumericRange": 0.5047755484395129,
+        "Initialized": 0.3462385889396664,
+        "AliasOwnership": 0.3130150507056295,
+        "ValidValue": 0.558283952992596
+      }
+    },
+    "lr:full_no_name": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6842105263157895,
+              "recall": 0.5473684210526316,
+              "f1": 0.6081871345029239,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6333333333333333,
+              "recall": 0.5671641791044776,
+              "f1": 0.5984251968503937,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.55,
+              "recall": 0.3235294117647059,
+              "f1": 0.4074074074074074,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5172413793103449,
+              "recall": 0.5882352941176471,
+              "f1": 0.5504587155963303,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.2909090909090909,
+              "recall": 0.47058823529411764,
+              "f1": 0.3595505617977528,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.275,
+              "recall": 0.3793103448275862,
+              "f1": 0.3188405797101449,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.4807692307692308,
+              "recall": 0.5434782608695652,
+              "f1": 0.5102040816326531,
+              "support": 46
+            },
+            "macro_f1": 0.4790105253568009,
+            "macro_precision": 0.4902090800911128,
+            "macro_recall": 0.4885248781472473,
+            "micro_f1": 0.5104602510460251
+          },
+          "fold_macro_f1": [
+            0.36946489250636716,
+            0.5664429874513909,
+            0.5660775314910653,
+            0.2932249823006126,
+            0.5190840905126619
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6710526315789473,
+              "recall": 0.5368421052631579,
+              "f1": 0.5964912280701754,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6333333333333333,
+              "recall": 0.5671641791044776,
+              "f1": 0.5984251968503937,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.55,
+              "recall": 0.3235294117647059,
+              "f1": 0.4074074074074074,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5454545454545454,
+              "recall": 0.5882352941176471,
+              "f1": 0.5660377358490566,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.2982456140350877,
+              "recall": 0.5,
+              "f1": 0.37362637362637363,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.2926829268292683,
+              "recall": 0.41379310344827586,
+              "f1": 0.34285714285714286,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.4489795918367347,
+              "recall": 0.4782608695652174,
+              "f1": 0.4631578947368421,
+              "support": 46
+            },
+            "macro_f1": 0.4782861399139131,
+            "macro_precision": 0.4913926632954167,
+            "macro_recall": 0.4868321376090688,
+            "micro_f1": 0.5070028011204482
+          },
+          "fold_macro_f1": [
+            0.36946489250636716,
+            0.537305178481649,
+            0.5022851245761463,
+            0.3551226551226551,
+            0.5335807050092765
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6842105263157895,
+              "recall": 0.5473684210526316,
+              "f1": 0.6081871345029239,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6229508196721312,
+              "recall": 0.5671641791044776,
+              "f1": 0.59375,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.55,
+              "recall": 0.3235294117647059,
+              "f1": 0.4074074074074074,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5172413793103449,
+              "recall": 0.5882352941176471,
+              "f1": 0.5504587155963303,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.2909090909090909,
+              "recall": 0.47058823529411764,
+              "f1": 0.3595505617977528,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.275,
+              "recall": 0.3793103448275862,
+              "f1": 0.3188405797101449,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.46,
+              "recall": 0.5,
+              "f1": 0.4791666666666667,
+              "support": 46
+            },
+            "macro_f1": 0.47390872366874653,
+            "macro_precision": 0.48575883088676525,
+            "macro_recall": 0.48231369802302376,
+            "micro_f1": 0.505586592178771
+          },
+          "fold_macro_f1": [
+            0.36946489250636716,
+            0.5021803593232165,
+            0.5717687074829934,
+            0.30187074829931976,
+            0.5190840905126619
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.47706846297982014,
+      "std_macro_f1": 0.002253759518807783,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.6842105263157895,
+          "recall": 0.5473684210526316,
+          "f1": 0.6081871345029239,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.6333333333333333,
+          "recall": 0.5671641791044776,
+          "f1": 0.5984251968503937,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.55,
+          "recall": 0.3235294117647059,
+          "f1": 0.4074074074074074,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.5172413793103449,
+          "recall": 0.5882352941176471,
+          "f1": 0.5504587155963303,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.2909090909090909,
+          "recall": 0.47058823529411764,
+          "f1": 0.3595505617977528,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.275,
+          "recall": 0.3793103448275862,
+          "f1": 0.3188405797101449,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.4807692307692308,
+          "recall": 0.5434782608695652,
+          "f1": 0.5102040816326531,
+          "support": 46
+        },
+        "macro_f1": 0.4790105253568009,
+        "macro_precision": 0.4902090800911128,
+        "macro_recall": 0.4885248781472473,
+        "micro_f1": 0.5104602510460251
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.4837256987537639,
+        "lo": 0.3971550623205676,
+        "hi": 0.639081052071332
+      },
+      "average_precision": {
+        "ValidPointer": 0.7587268358859651,
+        "Aligned": 0.6390738665157033,
+        "InBounds": 0.4094939790636358,
+        "NumericRange": 0.5029689740734051,
+        "Initialized": 0.26143859147141113,
+        "AliasOwnership": 0.29196903265080865,
+        "ValidValue": 0.5297235671270274
+      }
+    },
+    "lr:full_no_precondition": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.68,
+              "recall": 0.5368421052631579,
+              "f1": 0.6,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5507246376811594,
+              "recall": 0.5671641791044776,
+              "f1": 0.5588235294117647,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.6071428571428571,
+              "recall": 0.5,
+              "f1": 0.5483870967741935,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5714285714285714,
+              "recall": 0.5490196078431373,
+              "f1": 0.56,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.22,
+              "recall": 0.3235294117647059,
+              "f1": 0.2619047619047619,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.2727272727272727,
+              "recall": 0.41379310344827586,
+              "f1": 0.3287671232876712,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.46938775510204084,
+              "recall": 0.5,
+              "f1": 0.4842105263157895,
+              "support": 46
+            },
+            "macro_f1": 0.4774418625277401,
+            "macro_precision": 0.4816301562974145,
+            "macro_recall": 0.4843354867748221,
+            "micro_f1": 0.5
+          },
+          "fold_macro_f1": [
+            0.38000021422181307,
+            0.5183649683649684,
+            0.48957696438899445,
+            0.31261904761904763,
+            0.5325864611578897
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6710526315789473,
+              "recall": 0.5368421052631579,
+              "f1": 0.5964912280701754,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5588235294117647,
+              "recall": 0.5671641791044776,
+              "f1": 0.562962962962963,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.6071428571428571,
+              "recall": 0.5,
+              "f1": 0.5483870967741935,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.56,
+              "recall": 0.5490196078431373,
+              "f1": 0.5544554455445545,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.23529411764705882,
+              "recall": 0.35294117647058826,
+              "f1": 0.2823529411764706,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.27906976744186046,
+              "recall": 0.41379310344827586,
+              "f1": 0.3333333333333333,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.45098039215686275,
+              "recall": 0.5,
+              "f1": 0.4742268041237113,
+              "support": 46
+            },
+            "macro_f1": 0.47888711599791456,
+            "macro_precision": 0.4803376136256216,
+            "macro_recall": 0.48853716744709097,
+            "micro_f1": 0.5006915629322268
+          },
+          "fold_macro_f1": [
+            0.38000021422181307,
+            0.4868369725512583,
+            0.4889903329752954,
+            0.37407690348866823,
+            0.5585045389393216
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.68,
+              "recall": 0.5368421052631579,
+              "f1": 0.6,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5352112676056338,
+              "recall": 0.5671641791044776,
+              "f1": 0.5507246376811594,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.6071428571428571,
+              "recall": 0.5,
+              "f1": 0.5483870967741935,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5625,
+              "recall": 0.5294117647058824,
+              "f1": 0.5454545454545454,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.22,
+              "recall": 0.3235294117647059,
+              "f1": 0.2619047619047619,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.2727272727272727,
+              "recall": 0.41379310344827586,
+              "f1": 0.3287671232876712,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.46938775510204084,
+              "recall": 0.5,
+              "f1": 0.4842105263157895,
+              "support": 46
+            },
+            "macro_f1": 0.4742069559168744,
+            "macro_precision": 0.47813845036825775,
+            "macro_recall": 0.4815343663266428,
+            "micro_f1": 0.49653259361997226
+          },
+          "fold_macro_f1": [
+            0.38000021422181307,
+            0.4740824534942182,
+            0.49997691384246007,
+            0.3053665910808768,
+            0.5325864611578897
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.476845311480843,
+      "std_macro_f1": 0.0019566773639183993,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.68,
+          "recall": 0.5368421052631579,
+          "f1": 0.6,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5507246376811594,
+          "recall": 0.5671641791044776,
+          "f1": 0.5588235294117647,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.6071428571428571,
+          "recall": 0.5,
+          "f1": 0.5483870967741935,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.5714285714285714,
+          "recall": 0.5490196078431373,
+          "f1": 0.56,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.22,
+          "recall": 0.3235294117647059,
+          "f1": 0.2619047619047619,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.2727272727272727,
+          "recall": 0.41379310344827586,
+          "f1": 0.3287671232876712,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.46938775510204084,
+          "recall": 0.5,
+          "f1": 0.4842105263157895,
+          "support": 46
+        },
+        "macro_f1": 0.4774418625277401,
+        "macro_precision": 0.4816301562974145,
+        "macro_recall": 0.4843354867748221,
+        "micro_f1": 0.5
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.4743993264403067,
+        "lo": 0.40851179599221726,
+        "hi": 0.583644464998803
+      },
+      "average_precision": {
+        "ValidPointer": 0.7715302498377979,
+        "Aligned": 0.6666028346064707,
+        "InBounds": 0.4038731351228899,
+        "NumericRange": 0.4958928671006334,
+        "Initialized": 0.34645596235332066,
+        "AliasOwnership": 0.2631340181253753,
+        "ValidValue": 0.5221461761861654
+      }
+    },
+    "lr:assisted": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6716417910447762,
+              "recall": 0.47368421052631576,
+              "f1": 0.5555555555555556,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5873015873015873,
+              "recall": 0.5522388059701493,
+              "f1": 0.5692307692307692,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.5,
+              "recall": 0.29411764705882354,
+              "f1": 0.37037037037037035,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5396825396825397,
+              "recall": 0.6666666666666666,
+              "f1": 0.5964912280701754,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.3541666666666667,
+              "recall": 0.5,
+              "f1": 0.4146341463414634,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.22580645161290322,
+              "recall": 0.2413793103448276,
+              "f1": 0.23333333333333334,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5306122448979592,
+              "recall": 0.5652173913043478,
+              "f1": 0.5473684210526316,
+              "support": 46
+            },
+            "macro_f1": 0.46956911770775694,
+            "macro_precision": 0.48703018302949025,
+            "macro_recall": 0.4704720045530186,
+            "micro_f1": 0.5050215208034433
+          },
+          "fold_macro_f1": [
+            0.3766886952102899,
+            0.5808528428093646,
+            0.38311889349041056,
+            0.37176183604755036,
+            0.5138480567051996
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6716417910447762,
+              "recall": 0.47368421052631576,
+              "f1": 0.5555555555555556,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5806451612903226,
+              "recall": 0.5373134328358209,
+              "f1": 0.5581395348837209,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.47619047619047616,
+              "recall": 0.29411764705882354,
+              "f1": 0.36363636363636365,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.532258064516129,
+              "recall": 0.6470588235294118,
+              "f1": 0.584070796460177,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.36,
+              "recall": 0.5294117647058824,
+              "f1": 0.42857142857142855,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.21212121212121213,
+              "recall": 0.2413793103448276,
+              "f1": 0.22580645161290322,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5306122448979592,
+              "recall": 0.5652173913043478,
+              "f1": 0.5473684210526316,
+              "support": 46
+            },
+            "macro_f1": 0.46616407882468286,
+            "macro_precision": 0.4804955642944107,
+            "macro_recall": 0.46974036861506135,
+            "micro_f1": 0.5
+          },
+          "fold_macro_f1": [
+            0.3766886952102899,
+            0.578392265997308,
+            0.3547619047619048,
+            0.4116174055829228,
+            0.47612474941667493
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6865671641791045,
+              "recall": 0.4842105263157895,
+              "f1": 0.5679012345679012,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5873015873015873,
+              "recall": 0.5522388059701493,
+              "f1": 0.5692307692307692,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.5,
+              "recall": 0.29411764705882354,
+              "f1": 0.37037037037037035,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.532258064516129,
+              "recall": 0.6470588235294118,
+              "f1": 0.584070796460177,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.3541666666666667,
+              "recall": 0.5,
+              "f1": 0.4146341463414634,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.20588235294117646,
+              "recall": 0.2413793103448276,
+              "f1": 0.2222222222222222,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5306122448979592,
+              "recall": 0.5652173913043478,
+              "f1": 0.5473684210526316,
+              "support": 46
+            },
+            "macro_f1": 0.46797113717793354,
+            "macro_precision": 0.4852554400718033,
+            "macro_recall": 0.4691746435033356,
+            "micro_f1": 0.5035765379113019
+          },
+          "fold_macro_f1": [
+            0.3766886952102899,
+            0.5699921507064364,
+            0.3656771799628942,
+            0.3794862772695285,
+            0.5138480567051996
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.46790144457012445,
+      "std_macro_f1": 0.0013909745369102503,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.6716417910447762,
+          "recall": 0.47368421052631576,
+          "f1": 0.5555555555555556,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5873015873015873,
+          "recall": 0.5522388059701493,
+          "f1": 0.5692307692307692,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.5,
+          "recall": 0.29411764705882354,
+          "f1": 0.37037037037037035,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.5396825396825397,
+          "recall": 0.6666666666666666,
+          "f1": 0.5964912280701754,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.3541666666666667,
+          "recall": 0.5,
+          "f1": 0.4146341463414634,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.22580645161290322,
+          "recall": 0.2413793103448276,
+          "f1": 0.23333333333333334,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.5306122448979592,
+          "recall": 0.5652173913043478,
+          "f1": 0.5473684210526316,
+          "support": 46
+        },
+        "macro_f1": 0.46956911770775694,
+        "macro_precision": 0.48703018302949025,
+        "macro_recall": 0.4704720045530186,
+        "micro_f1": 0.5050215208034433
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.47047320605059983,
+        "lo": 0.4041610534389691,
+        "hi": 0.5804059343853867
+      },
+      "average_precision": {
+        "ValidPointer": 0.7731930246037892,
+        "Aligned": 0.6171045725357875,
+        "InBounds": 0.32432450988366074,
+        "NumericRange": 0.5797216171738423,
+        "Initialized": 0.34290721758350295,
+        "AliasOwnership": 0.25490391750535585,
+        "ValidValue": 0.5552467563904381
+      }
+    },
+    "rf:full": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6521739130434783,
+              "recall": 0.47368421052631576,
+              "f1": 0.5487804878048781,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5806451612903226,
+              "recall": 0.26865671641791045,
+              "f1": 0.3673469387755102,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.2,
+              "recall": 0.0196078431372549,
+              "f1": 0.03571428571428571,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.35,
+              "recall": 0.15217391304347827,
+              "f1": 0.21212121212121213,
+              "support": 46
+            },
+            "macro_f1": 0.166280417773698,
+            "macro_precision": 0.25468843919054296,
+            "macro_recall": 0.13058895473213708,
+            "micro_f1": 0.2946058091286307
+          },
+          "fold_macro_f1": [
+            0.06132602294649203,
+            0.20750360750360755,
+            0.24616977225672879,
+            0.23128538128538126,
+            0.21861471861471862
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6216216216216216,
+              "recall": 0.4842105263157895,
+              "f1": 0.5443786982248521,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.7096774193548387,
+              "recall": 0.3283582089552239,
+              "f1": 0.4489795918367347,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.4,
+              "recall": 0.0392156862745098,
+              "f1": 0.07142857142857142,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 1.0,
+              "recall": 0.034482758620689655,
+              "f1": 0.06666666666666667,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.391304347826087,
+              "recall": 0.1956521739130435,
+              "f1": 0.2608695652173913,
+              "support": 46
+            },
+            "macro_f1": 0.19890329905345944,
+            "macro_precision": 0.4460861984003639,
+            "macro_recall": 0.15455990772560804,
+            "micro_f1": 0.3258655804480652
+          },
+          "fold_macro_f1": [
+            0.07724310636578566,
+            0.30945711617980526,
+            0.2574358974358974,
+            0.3187830687830688,
+            0.2102897102897103
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6571428571428571,
+              "recall": 0.4842105263157895,
+              "f1": 0.5575757575757576,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5757575757575758,
+              "recall": 0.2835820895522388,
+              "f1": 0.38,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5714285714285714,
+              "recall": 0.0784313725490196,
+              "f1": 0.13793103448275862,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.2608695652173913,
+              "recall": 0.13043478260869565,
+              "f1": 0.17391304347826086,
+              "support": 46
+            },
+            "macro_f1": 0.17848854793382532,
+            "macro_precision": 0.2950283670780565,
+            "macro_recall": 0.13952268157510622,
+            "micro_f1": 0.30612244897959184
+          },
+          "fold_macro_f1": [
+            0.07564661166218596,
+            0.2413207707325354,
+            0.25718708536046,
+            0.25465838509316774,
+            0.154978354978355
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.1812240882536609,
+      "std_macro_f1": 0.01345797115416329,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.6521739130434783,
+          "recall": 0.47368421052631576,
+          "f1": 0.5487804878048781,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5806451612903226,
+          "recall": 0.26865671641791045,
+          "f1": 0.3673469387755102,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.2,
+          "recall": 0.0196078431372549,
+          "f1": 0.03571428571428571,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.35,
+          "recall": 0.15217391304347827,
+          "f1": 0.21212121212121213,
+          "support": 46
+        },
+        "macro_f1": 0.166280417773698,
+        "macro_precision": 0.25468843919054296,
+        "macro_recall": 0.13058895473213708,
+        "micro_f1": 0.2946058091286307
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.18110736485237167,
+        "lo": 0.10883750956454943,
+        "hi": 0.28244697141560804
+      },
+      "average_precision": {
+        "ValidPointer": 0.6894403577546518,
+        "Aligned": 0.5562730884324746,
+        "InBounds": 0.17059178827314073,
+        "NumericRange": 0.40593415892488244,
+        "Initialized": 0.37711576454687445,
+        "AliasOwnership": 0.3244193523764811,
+        "ValidValue": 0.28777960242986933
+      }
+    },
+    "rf:assisted": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.618421052631579,
+              "recall": 0.49473684210526314,
+              "f1": 0.5497076023391813,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5454545454545454,
+              "recall": 0.26865671641791045,
+              "f1": 0.36,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.38095238095238093,
+              "recall": 0.17391304347826086,
+              "f1": 0.23880597014925373,
+              "support": 46
+            },
+            "macro_f1": 0.16407336749834786,
+            "macro_precision": 0.22068971129121503,
+            "macro_recall": 0.13390094314306206,
+            "micro_f1": 0.2985685071574642
+          },
+          "fold_macro_f1": [
+            0.0963423050379572,
+            0.20750360750360755,
+            0.24395149364093463,
+            0.21046382189239332,
+            0.14523809523809522
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6025641025641025,
+              "recall": 0.49473684210526314,
+              "f1": 0.5433526011560693,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.5882352941176471,
+              "recall": 0.29850746268656714,
+              "f1": 0.39603960396039606,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.6,
+              "recall": 0.058823529411764705,
+              "f1": 0.10714285714285714,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 1.0,
+              "recall": 0.034482758620689655,
+              "f1": 0.06666666666666667,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5,
+              "recall": 0.17391304347826086,
+              "f1": 0.25806451612903225,
+              "support": 46
+            },
+            "macro_f1": 0.19589517786500307,
+            "macro_precision": 0.4701141995259642,
+            "macro_recall": 0.1514948051860779,
+            "micro_f1": 0.3224489795918367
+          },
+          "fold_macro_f1": [
+            0.07837090445786098,
+            0.31655328798185944,
+            0.2715646258503401,
+            0.305177626606198,
+            0.15909090909090912
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.6756756756756757,
+              "recall": 0.5263157894736842,
+              "f1": 0.591715976331361,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6296296296296297,
+              "recall": 0.2537313432835821,
+              "f1": 0.3617021276595745,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.5,
+              "recall": 0.13725490196078433,
+              "f1": 0.2153846153846154,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.4,
+              "recall": 0.13043478260869565,
+              "f1": 0.19672131147540983,
+              "support": 46
+            },
+            "macro_f1": 0.19507486155013726,
+            "macro_precision": 0.315043615043615,
+            "macro_recall": 0.14967668818953514,
+            "micro_f1": 0.32854209445585214
+          },
+          "fold_macro_f1": [
+            0.11489891731340422,
+            0.24598930481283424,
+            0.2377065658799405,
+            0.25465838509316774,
+            0.154978354978355
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.18501446897116272,
+      "std_macro_f1": 0.014811381386964003,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.618421052631579,
+          "recall": 0.49473684210526314,
+          "f1": 0.5497076023391813,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.5454545454545454,
+          "recall": 0.26865671641791045,
+          "f1": 0.36,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.38095238095238093,
+          "recall": 0.17391304347826086,
+          "f1": 0.23880597014925373,
+          "support": 46
+        },
+        "macro_f1": 0.16407336749834786,
+        "macro_precision": 0.22068971129121503,
+        "macro_recall": 0.13390094314306206,
+        "micro_f1": 0.2985685071574642
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.17393057530332412,
+        "lo": 0.12272612958246931,
+        "hi": 0.25244245031581813
+      },
+      "average_precision": {
+        "ValidPointer": 0.6689299502432864,
+        "Aligned": 0.5529838596528676,
+        "InBounds": 0.17750736021223254,
+        "NumericRange": 0.40480684445046594,
+        "Initialized": 0.38237146512655995,
+        "AliasOwnership": 0.30992801174837653,
+        "ValidValue": 0.2691169372516172
+      }
+    },
+    "hgb:full": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.7547169811320755,
+              "recall": 0.42105263157894735,
+              "f1": 0.5405405405405406,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6,
+              "recall": 0.44776119402985076,
+              "f1": 0.5128205128205128,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.3333333333333333,
+              "recall": 0.058823529411764705,
+              "f1": 0.1,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.3409090909090909,
+              "recall": 0.29411764705882354,
+              "f1": 0.3157894736842105,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.5,
+              "recall": 0.14705882352941177,
+              "f1": 0.22727272727272727,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.34615384615384615,
+              "recall": 0.3103448275862069,
+              "f1": 0.32727272727272727,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5277777777777778,
+              "recall": 0.41304347826086957,
+              "f1": 0.4634146341463415,
+              "support": 46
+            },
+            "macro_f1": 0.3553015165338657,
+            "macro_precision": 0.4861272899008748,
+            "macro_recall": 0.2988860187794106,
+            "micro_f1": 0.41308089500860584
+          },
+          "fold_macro_f1": [
+            0.19530566131551352,
+            0.41941391941391937,
+            0.3709183673469388,
+            0.37063492063492065,
+            0.4370645227788085
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.7192982456140351,
+              "recall": 0.43157894736842106,
+              "f1": 0.5394736842105263,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6071428571428571,
+              "recall": 0.5074626865671642,
+              "f1": 0.5528455284552846,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.16666666666666666,
+              "recall": 0.029411764705882353,
+              "f1": 0.05,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.36363636363636365,
+              "recall": 0.39215686274509803,
+              "f1": 0.37735849056603776,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.3333333333333333,
+              "recall": 0.058823529411764705,
+              "f1": 0.1,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.3870967741935484,
+              "recall": 0.41379310344827586,
+              "f1": 0.4,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.53125,
+              "recall": 0.3695652173913043,
+              "f1": 0.4358974358974359,
+              "support": 46
+            },
+            "macro_f1": 0.35079644844704067,
+            "macro_precision": 0.44406060579811496,
+            "macro_recall": 0.31468458737684435,
+            "micro_f1": 0.4240400667779633
+          },
+          "fold_macro_f1": [
+            0.21785208041365678,
+            0.45113871635610764,
+            0.45616605616605616,
+            0.3141484664041055,
+            0.4008134722420436
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.7540983606557377,
+              "recall": 0.4842105263157895,
+              "f1": 0.5897435897435898,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6470588235294118,
+              "recall": 0.4925373134328358,
+              "f1": 0.559322033898305,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.4,
+              "recall": 0.058823529411764705,
+              "f1": 0.10256410256410256,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.3728813559322034,
+              "recall": 0.43137254901960786,
+              "f1": 0.4,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.6666666666666666,
+              "recall": 0.11764705882352941,
+              "f1": 0.2,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.36666666666666664,
+              "recall": 0.3793103448275862,
+              "f1": 0.3728813559322034,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5862068965517241,
+              "recall": 0.3695652173913043,
+              "f1": 0.4533333333333333,
+              "support": 46
+            },
+            "macro_f1": 0.38254920221021915,
+            "macro_precision": 0.5419398242860586,
+            "macro_recall": 0.33335236274605967,
+            "micro_f1": 0.45226130653266333
+          },
+          "fold_macro_f1": [
+            0.22079407921513186,
+            0.39416210928815965,
+            0.5133285702945145,
+            0.3424054206662902,
+            0.45178313749742316
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.3628823890637085,
+      "std_macro_f1": 0.014027629025642103,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.7547169811320755,
+          "recall": 0.42105263157894735,
+          "f1": 0.5405405405405406,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.6,
+          "recall": 0.44776119402985076,
+          "f1": 0.5128205128205128,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.3333333333333333,
+          "recall": 0.058823529411764705,
+          "f1": 0.1,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.3409090909090909,
+          "recall": 0.29411764705882354,
+          "f1": 0.3157894736842105,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.5,
+          "recall": 0.14705882352941177,
+          "f1": 0.22727272727272727,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.34615384615384615,
+          "recall": 0.3103448275862069,
+          "f1": 0.32727272727272727,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.5277777777777778,
+          "recall": 0.41304347826086957,
+          "f1": 0.4634146341463415,
+          "support": 46
+        },
+        "macro_f1": 0.3553015165338657,
+        "macro_precision": 0.4861272899008748,
+        "macro_recall": 0.2988860187794106,
+        "micro_f1": 0.41308089500860584
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.37164491210346384,
+        "lo": 0.28597668674456816,
+        "hi": 0.4907463965498442
+      },
+      "average_precision": {
+        "ValidPointer": 0.7377086203581136,
+        "Aligned": 0.6129229119607169,
+        "InBounds": 0.24304515293687357,
+        "NumericRange": 0.36289187045810334,
+        "Initialized": 0.30901968271773855,
+        "AliasOwnership": 0.3003787447684223,
+        "ValidValue": 0.5137889274531272
+      }
+    },
+    "hgb:assisted": {
+      "repeats": [
+        {
+          "seed": 20261217,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.7692307692307693,
+              "recall": 0.42105263157894735,
+              "f1": 0.54421768707483,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6,
+              "recall": 0.44776119402985076,
+              "f1": 0.5128205128205128,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.3333333333333333,
+              "recall": 0.058823529411764705,
+              "f1": 0.1,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.3333333333333333,
+              "recall": 0.2549019607843137,
+              "f1": 0.28888888888888886,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.5,
+              "recall": 0.14705882352941177,
+              "f1": 0.22727272727272727,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.34615384615384615,
+              "recall": 0.3103448275862069,
+              "f1": 0.32727272727272727,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5277777777777778,
+              "recall": 0.41304347826086957,
+              "f1": 0.4634146341463415,
+              "support": 46
+            },
+            "macro_f1": 0.3519838824965754,
+            "macro_precision": 0.4871184371184371,
+            "macro_recall": 0.29328377788305204,
+            "micro_f1": 0.41043478260869565
+          },
+          "fold_macro_f1": [
+            0.19530566131551352,
+            0.42303710781971654,
+            0.3709183673469388,
+            0.37063492063492065,
+            0.4037311894454752
+          ]
+        },
+        {
+          "seed": 20261218,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.7068965517241379,
+              "recall": 0.43157894736842106,
+              "f1": 0.5359477124183006,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6181818181818182,
+              "recall": 0.5074626865671642,
+              "f1": 0.5573770491803278,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.16666666666666666,
+              "recall": 0.029411764705882353,
+              "f1": 0.05,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.37037037037037035,
+              "recall": 0.39215686274509803,
+              "f1": 0.38095238095238093,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.3333333333333333,
+              "recall": 0.058823529411764705,
+              "f1": 0.1,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.35714285714285715,
+              "recall": 0.3448275862068966,
+              "f1": 0.3508771929824561,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.53125,
+              "recall": 0.3695652173913043,
+              "f1": 0.4358974358974359,
+              "support": 46
+            },
+            "macro_f1": 0.3444359673472717,
+            "macro_precision": 0.440548799631312,
+            "macro_recall": 0.3048323706280759,
+            "micro_f1": 0.42016806722689076
+          },
+          "fold_macro_f1": [
+            0.21785208041365678,
+            0.45565593826463385,
+            0.4494826810616285,
+            0.3141484664041055,
+            0.3766233766233766
+          ]
+        },
+        {
+          "seed": 20261219,
+          "metrics": {
+            "ValidPointer": {
+              "precision": 0.7666666666666667,
+              "recall": 0.4842105263157895,
+              "f1": 0.5935483870967742,
+              "support": 95
+            },
+            "Aligned": {
+              "precision": 0.6470588235294118,
+              "recall": 0.4925373134328358,
+              "f1": 0.559322033898305,
+              "support": 67
+            },
+            "InBounds": {
+              "precision": 0.4,
+              "recall": 0.058823529411764705,
+              "f1": 0.10256410256410256,
+              "support": 34
+            },
+            "NumericRange": {
+              "precision": 0.3508771929824561,
+              "recall": 0.39215686274509803,
+              "f1": 0.37037037037037035,
+              "support": 51
+            },
+            "Initialized": {
+              "precision": 0.6666666666666666,
+              "recall": 0.11764705882352941,
+              "f1": 0.2,
+              "support": 34
+            },
+            "AliasOwnership": {
+              "precision": 0.3793103448275862,
+              "recall": 0.3793103448275862,
+              "f1": 0.3793103448275862,
+              "support": 29
+            },
+            "ValidValue": {
+              "precision": 0.5862068965517241,
+              "recall": 0.3695652173913043,
+              "f1": 0.4533333333333333,
+              "support": 46
+            },
+            "macro_f1": 0.3797783674414959,
+            "macro_precision": 0.5423980844606445,
+            "macro_recall": 0.3277501218497011,
+            "micro_f1": 0.448566610455312
+          },
+          "fold_macro_f1": [
+            0.22079407921513186,
+            0.3982321133581638,
+            0.5341077910737353,
+            0.3424054206662902,
+            0.4037311894454752
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.35873273909511433,
+      "std_macro_f1": 0.015197184172203,
+      "precision_at_0.5": {
+        "ValidPointer": {
+          "precision": 0.7692307692307693,
+          "recall": 0.42105263157894735,
+          "f1": 0.54421768707483,
+          "support": 95
+        },
+        "Aligned": {
+          "precision": 0.6,
+          "recall": 0.44776119402985076,
+          "f1": 0.5128205128205128,
+          "support": 67
+        },
+        "InBounds": {
+          "precision": 0.3333333333333333,
+          "recall": 0.058823529411764705,
+          "f1": 0.1,
+          "support": 34
+        },
+        "NumericRange": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2549019607843137,
+          "f1": 0.28888888888888886,
+          "support": 51
+        },
+        "Initialized": {
+          "precision": 0.5,
+          "recall": 0.14705882352941177,
+          "f1": 0.22727272727272727,
+          "support": 34
+        },
+        "AliasOwnership": {
+          "precision": 0.34615384615384615,
+          "recall": 0.3103448275862069,
+          "f1": 0.32727272727272727,
+          "support": 29
+        },
+        "ValidValue": {
+          "precision": 0.5277777777777778,
+          "recall": 0.41304347826086957,
+          "f1": 0.4634146341463415,
+          "support": 46
+        },
+        "macro_f1": 0.3519838824965754,
+        "macro_precision": 0.4871184371184371,
+        "macro_recall": 0.29328377788305204,
+        "micro_f1": 0.41043478260869565
+      },
+      "bootstrap_macro_f1": {
+        "mean": 0.3682386374626915,
+        "lo": 0.28263729375920754,
+        "hi": 0.49106362742451726
+      },
+      "average_precision": {
+        "ValidPointer": 0.7239205351028537,
+        "Aligned": 0.6129229119607169,
+        "InBounds": 0.24328673289735833,
+        "NumericRange": 0.3539141641067265,
+        "Initialized": 0.30901968271773855,
+        "AliasOwnership": 0.3265710392814719,
+        "ValidValue": 0.5137889274531272
+      }
+    }
+  },
+  "model_selection": {
+    "code_only_families": {
+      "lr": 0.4669067430628118,
+      "rf": 0.1812240882536609,
+      "hgb": 0.3628823890637085
+    },
+    "assisted_families": {
+      "lr": 0.46790144457012445,
+      "rf": 0.18501446897116272,
+      "hgb": 0.35873273909511433
+    },
+    "selected_code_only": "lr",
+    "selected_assisted": "lr",
+    "best_code_only_baseline": "rules"
+  },
+  "test": {
+    "lr:sig": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.8076923076923077,
+          "recall": 0.9545454545454546,
+          "f1": 0.875,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.9047619047619048,
+          "recall": 0.9047619047619048,
+          "f1": 0.9047619047619048,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.7142857142857143,
+          "recall": 0.5555555555555556,
+          "f1": 0.625,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1": 0.625,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.625,
+          "recall": 0.7692307692307693,
+          "f1": 0.6896551724137931,
+          "support": 13
+        },
+        "macro_f1": 0.7564535218476104,
+        "macro_precision": 0.7514390371533228,
+        "macro_recall": 0.7727276691562406,
+        "micro_f1": 0.782608695652174
+      },
+      "average_precision": {
+        "ValidPointer": 0.9507308645817143,
+        "Aligned": 0.8475503217699079,
+        "InBounds": 0.6635531135531136,
+        "NumericRange": 0.675228452273489,
+        "Initialized": 0.869512987012987,
+        "AliasOwnership": 0.9697979797979798,
+        "ValidValue": 0.8388374388374389
+      }
+    },
+    "lr:body": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.6551724137931034,
+          "recall": 0.8636363636363636,
+          "f1": 0.7450980392156863,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.76,
+          "recall": 0.9047619047619048,
+          "f1": 0.8260869565217391,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.8333333333333334,
+          "recall": 0.5555555555555556,
+          "f1": 0.6666666666666666,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.5714285714285714,
+          "recall": 0.75,
+          "f1": 0.6486486486486487,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.625,
+          "recall": 0.5,
+          "f1": 0.5555555555555556,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.625,
+          "recall": 0.7692307692307693,
+          "f1": 0.6896551724137931,
+          "support": 13
+        },
+        "macro_f1": 0.7045301484317269,
+        "macro_precision": 0.6957049026507154,
+        "macro_recall": 0.7347406561692276,
+        "micro_f1": 0.7222222222222222
+      },
+      "average_precision": {
+        "ValidPointer": 0.8668995949652412,
+        "Aligned": 0.8233984587164429,
+        "InBounds": 0.7936507936507937,
+        "NumericRange": 0.5742279336948455,
+        "Initialized": 0.6118689643689643,
+        "AliasOwnership": 0.8291302016302016,
+        "ValidValue": 0.7087066528242998
+      }
+    },
+    "lr:full": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.7916666666666666,
+          "recall": 0.8636363636363636,
+          "f1": 0.8260869565217391,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.9047619047619048,
+          "recall": 0.9047619047619048,
+          "f1": 0.9047619047619048,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4444444444444444,
+          "f1": 0.5333333333333333,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.5263157894736842,
+          "recall": 0.625,
+          "f1": 0.5714285714285714,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.5454545454545454,
+          "recall": 0.6,
+          "f1": 0.5714285714285714,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.5555555555555556,
+          "recall": 0.7692307692307693,
+          "f1": 0.6451612903225806,
+          "support": 13
+        },
+        "macro_f1": 0.6931715182566716,
+        "macro_precision": 0.6652982564636699,
+        "macro_recall": 0.7438676402962117,
+        "micro_f1": 0.7255813953488373
+      },
+      "average_precision": {
+        "ValidPointer": 0.9284413945041685,
+        "Aligned": 0.8303983607835277,
+        "InBounds": 0.69510582010582,
+        "NumericRange": 0.612630349722741,
+        "Initialized": 0.7799908424908424,
+        "AliasOwnership": 0.9133866133866132,
+        "ValidValue": 0.7539447480623951
+      }
+    },
+    "lr:full_no_name": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.8695652173913043,
+          "recall": 0.9090909090909091,
+          "f1": 0.8888888888888888,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4444444444444444,
+          "f1": 0.5333333333333333,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.55,
+          "recall": 0.6875,
+          "f1": 0.6111111111111112,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.5454545454545454,
+          "recall": 0.6,
+          "f1": 0.5714285714285714,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.5263157894736842,
+          "recall": 1.0,
+          "f1": 0.6896551724137931,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.5555555555555556,
+          "recall": 0.7692307692307693,
+          "f1": 0.6451612903225806,
+          "support": 13
+        },
+        "macro_f1": 0.6852458892344481,
+        "macro_precision": 0.652957233097802,
+        "macro_recall": 0.7524869971298542,
+        "micro_f1": 0.7214611872146118
+      },
+      "average_precision": {
+        "ValidPointer": 0.9362930471902222,
+        "Aligned": 0.8262105268894941,
+        "InBounds": 0.5712962962962964,
+        "NumericRange": 0.600699102616189,
+        "Initialized": 0.6738437001594897,
+        "AliasOwnership": 0.9018623481781377,
+        "ValidValue": 0.6733621933621934
+      }
+    },
+    "lr:full_no_precondition": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.8636363636363636,
+          "recall": 0.8636363636363636,
+          "f1": 0.8636363636363636,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.9047619047619048,
+          "recall": 0.9047619047619048,
+          "f1": 0.9047619047619048,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4444444444444444,
+          "f1": 0.5333333333333333,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.5789473684210527,
+          "recall": 0.6875,
+          "f1": 0.6285714285714286,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.5454545454545454,
+          "recall": 0.6,
+          "f1": 0.5714285714285714,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1": 0.8333333333333334,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.625,
+          "recall": 0.7692307692307693,
+          "f1": 0.6896551724137931,
+          "support": 13
+        },
+        "macro_f1": 0.7178171582112469,
+        "macro_precision": 0.6998217947466067,
+        "macro_recall": 0.7527962117247832,
+        "micro_f1": 0.7523809523809524
+      },
+      "average_precision": {
+        "ValidPointer": 0.9458282275004639,
+        "Aligned": 0.8430061674389533,
+        "InBounds": 0.6540843214756258,
+        "NumericRange": 0.6584826489757756,
+        "Initialized": 0.8198717948717948,
+        "AliasOwnership": 0.9833333333333333,
+        "ValidValue": 0.7610757805879755
+      }
+    },
+    "lr:assisted": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.8148148148148148,
+          "recall": 1.0,
+          "f1": 0.8979591836734694,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.8695652173913043,
+          "recall": 0.9523809523809523,
+          "f1": 0.9090909090909091,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.47058823529411764,
+          "recall": 0.5,
+          "f1": 0.48484848484848486,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.7272727272727273,
+          "recall": 0.8,
+          "f1": 0.7619047619047619,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8,
+          "f1": 0.6666666666666666,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.5555555555555556,
+          "recall": 0.7692307692307693,
+          "f1": 0.6451612903225806,
+          "support": 13
+        },
+        "macro_f1": 0.7245019499211499,
+        "macro_precision": 0.6798893031081558,
+        "macro_recall": 0.7840397697540554,
+        "micro_f1": 0.7488584474885844
+      },
+      "average_precision": {
+        "ValidPointer": 0.9370449334025888,
+        "Aligned": 0.8043471507729579,
+        "InBounds": 0.6782186948853617,
+        "NumericRange": 0.4722757181796083,
+        "Initialized": 0.8787484737484739,
+        "AliasOwnership": 0.8891666666666665,
+        "ValidValue": 0.7389856875150991
+      }
+    },
+    "rf:full": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.65625,
+          "recall": 0.9545454545454546,
+          "f1": 0.7777777777777778,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.8947368421052632,
+          "recall": 0.8095238095238095,
+          "f1": 0.85,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 1.0,
+          "recall": 0.2222222222222222,
+          "f1": 0.36363636363636365,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.625,
+          "recall": 0.3125,
+          "f1": 0.4166666666666667,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.46153846153846156,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 1.0,
+          "recall": 0.6153846153846154,
+          "f1": 0.7619047619047619,
+          "support": 13
+        },
+        "macro_f1": 0.6140272425986711,
+        "macro_precision": 0.8822838345864662,
+        "macro_recall": 0.5305965859537288,
+        "micro_f1": 0.6853932584269663
+      },
+      "average_precision": {
+        "ValidPointer": 0.9362949879458815,
+        "Aligned": 0.9350774712616817,
+        "InBounds": 0.7148377937851622,
+        "NumericRange": 0.6910387553790939,
+        "Initialized": 0.8884782608695654,
+        "AliasOwnership": 0.9532467532467531,
+        "ValidValue": 0.9115918803418803
+      }
+    },
+    "hgb:full": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.6774193548387096,
+          "recall": 0.9545454545454546,
+          "f1": 0.7924528301886793,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "f1": 0.8,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.5,
+          "recall": 0.375,
+          "f1": 0.42857142857142855,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.75,
+          "recall": 0.3,
+          "f1": 0.42857142857142855,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.8461538461538461,
+          "recall": 0.8461538461538461,
+          "f1": 0.8461538461538461,
+          "support": 13
+        },
+        "macro_f1": 0.6493927904979117,
+        "macro_precision": 0.7890818858560794,
+        "macro_recall": 0.6094536415964987,
+        "micro_f1": 0.7010309278350515
+      },
+      "average_precision": {
+        "ValidPointer": 0.9360572065266737,
+        "Aligned": 0.8551968335052005,
+        "InBounds": 0.8435083435083437,
+        "NumericRange": 0.5898965685185651,
+        "Initialized": 0.6845054945054944,
+        "AliasOwnership": 0.8579365079365079,
+        "ValidValue": 0.8977272727272725
+      }
+    },
+    "rf:assisted": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.625,
+          "recall": 0.9090909090909091,
+          "f1": 0.7407407407407407,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.8947368421052632,
+          "recall": 0.8095238095238095,
+          "f1": 0.85,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.625,
+          "recall": 0.3125,
+          "f1": 0.4166666666666667,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.46153846153846156,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 1.0,
+          "recall": 0.7692307692307693,
+          "f1": 0.8695652173913043,
+          "support": 13
+        },
+        "macro_f1": 0.5721682504291199,
+        "macro_precision": 0.7349624060150377,
+        "macro_recall": 0.5143350696922125,
+        "micro_f1": 0.6741573033707865
+      },
+      "average_precision": {
+        "ValidPointer": 0.9406015037593984,
+        "Aligned": 0.9521372996185509,
+        "InBounds": 0.7355545688879022,
+        "NumericRange": 0.6964957874358745,
+        "Initialized": 0.796111111111111,
+        "AliasOwnership": 0.9373737373737373,
+        "ValidValue": 0.90530303030303
+      }
+    },
+    "hgb:assisted": {
+      "metrics": {
+        "ValidPointer": {
+          "precision": 0.6774193548387096,
+          "recall": 0.9545454545454546,
+          "f1": 0.7924528301886793,
+          "support": 22
+        },
+        "Aligned": {
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "f1": 0.8,
+          "support": 21
+        },
+        "InBounds": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 9
+        },
+        "NumericRange": {
+          "precision": 0.5384615384615384,
+          "recall": 0.4375,
+          "f1": 0.4827586206896552,
+          "support": 16
+        },
+        "Initialized": {
+          "precision": 0.75,
+          "recall": 0.3,
+          "f1": 0.42857142857142855,
+          "support": 10
+        },
+        "AliasOwnership": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 10
+        },
+        "ValidValue": {
+          "precision": 0.7857142857142857,
+          "recall": 0.8461538461538461,
+          "f1": 0.8148148148148148,
+          "support": 13
+        },
+        "macro_f1": 0.6526568134663683,
+        "macro_precision": 0.7859421684306477,
+        "macro_recall": 0.6183822130250701,
+        "micro_f1": 0.7040816326530612
+      },
+      "average_precision": {
+        "ValidPointer": 0.9360572065266737,
+        "Aligned": 0.8551968335052005,
+        "InBounds": 0.8435083435083437,
+        "NumericRange": 0.5899377240094157,
+        "Initialized": 0.6845054945054944,
+        "AliasOwnership": 0.8396814361636386,
+        "ValidValue": 0.8977272727272725
+      }
+    }
+  },
+  "test_bootstrap": {
+    "mean": 0.6302542929072361,
+    "lo": 0.3618757847966773,
+    "hi": 0.7780804663982758
+  },
+  "test_paired": {
+    "rules": {
+      "mean": 0.08575763565025503,
+      "lo": -0.164617104091568,
+      "hi": 0.3044830337654789
+    },
+    "delegation": {
+      "mean": 0.36878050038765753,
+      "lo": 0.09370743402256011,
+      "hi": 0.5767093950719567
+    },
+    "rules_plus_delegation": {
+      "mean": 0.04342730589612685,
+      "lo": -0.15970924556274735,
+      "hi": 0.2298033229710249
+    }
+  },
+  "cv_paired": {
+    "rules": {
+      "mean": -0.1265977305427023,
+      "lo": -0.1936599367868758,
+      "hi": 0.014915338544075186
+    },
+    "delegation": {
+      "mean": 0.13166073706635448,
+      "lo": -0.018970732466495083,
+      "hi": 0.37351367821892134
+    },
+    "rules_plus_delegation": {
+      "mean": -0.1742155901862257,
+      "lo": -0.2783213946665774,
+      "hi": -0.008764741269890537
+    },
+    "frequency": {
+      "mean": 0.385383514070295,
+      "lo": 0.3014578806948421,
+      "hi": 0.5392037636445574
+    },
+    "signature_lr": {
+      "mean": -0.025888095853464646,
+      "lo": -0.05378240352531296,
+      "hi": 0.019436113804555087
+    }
+  }
+}

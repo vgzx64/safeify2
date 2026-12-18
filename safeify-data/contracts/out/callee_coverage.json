@@ -1,0 +1,14 @@
+{
+  "train_rows": 175,
+  "rows_with_at_least_one_resolved_callee": 62,
+  "resolved_calls": 71,
+  "rows_by_callee_type": {
+    "ValidPointer": 30,
+    "Aligned": 42,
+    "InBounds": 16,
+    "NumericRange": 21,
+    "Initialized": 9,
+    "AliasOwnership": 13,
+    "ValidValue": 21
+  }
+}

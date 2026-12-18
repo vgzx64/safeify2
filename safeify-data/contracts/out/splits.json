@@ -1,0 +1,289 @@
+{
+  "test_groups": [
+    "alloc::alloc",
+    "alloc::sync",
+    "core::intrinsics",
+    "core::io",
+    "core::slice",
+    "std::alloc"
+  ],
+  "test_size": 45,
+  "test_support": {
+    "ValidPointer": 22,
+    "Aligned": 21,
+    "InBounds": 9,
+    "NumericRange": 16,
+    "Initialized": 10,
+    "AliasOwnership": 10,
+    "ValidValue": 13
+  },
+  "test_selection_score": 0.19310571860489092,
+  "test_selection": {
+    "k": 6,
+    "target_rows": 48,
+    "min_per_type": 6,
+    "criterion": "search all 6-group subsets; minimise support/size imbalance subject to 45<=n<=51 and >=6 positives per type"
+  },
+  "cv_repeats": [
+    {
+      "seed": 20261217,
+      "groups": {
+        "core::ptr": 0,
+        "core::mem": 1,
+        "alloc::rc": 2,
+        "core::alloc": 3,
+        "core::str": 4,
+        "alloc::boxed": 4,
+        "alloc::vec": 1,
+        "alloc::string": 3,
+        "alloc::ffi": 4,
+        "core::char": 3,
+        "std::ffi": 2,
+        "core::num": 4,
+        "core::hint": 3,
+        "core::array": 2,
+        "std::sys": 1,
+        "core::sync": 4,
+        "core::result": 3,
+        "core::ffi": 1,
+        "core::ascii": 2,
+        "core::task": 2,
+        "std::os": 3,
+        "core::option": 4,
+        "core::future": 3,
+        "alloc::str": 2,
+        "core::cell": 1
+      },
+      "fold_sizes": {
+        "0": 76,
+        "1": 27,
+        "2": 23,
+        "3": 24,
+        "4": 25
+      },
+      "fold_support": {
+        "0": {
+          "ValidPointer": 58,
+          "Aligned": 36,
+          "InBounds": 23,
+          "NumericRange": 24,
+          "Initialized": 16,
+          "AliasOwnership": 12,
+          "ValidValue": 2
+        },
+        "1": {
+          "ValidPointer": 8,
+          "Aligned": 8,
+          "InBounds": 5,
+          "NumericRange": 7,
+          "Initialized": 9,
+          "AliasOwnership": 3,
+          "ValidValue": 9
+        },
+        "2": {
+          "ValidPointer": 11,
+          "Aligned": 9,
+          "InBounds": 0,
+          "NumericRange": 4,
+          "Initialized": 4,
+          "AliasOwnership": 5,
+          "ValidValue": 13
+        },
+        "3": {
+          "ValidPointer": 9,
+          "Aligned": 10,
+          "InBounds": 0,
+          "NumericRange": 12,
+          "Initialized": 1,
+          "AliasOwnership": 0,
+          "ValidValue": 10
+        },
+        "4": {
+          "ValidPointer": 9,
+          "Aligned": 4,
+          "InBounds": 6,
+          "NumericRange": 4,
+          "Initialized": 4,
+          "AliasOwnership": 9,
+          "ValidValue": 12
+        }
+      }
+    },
+    {
+      "seed": 20261218,
+      "groups": {
+        "core::ptr": 0,
+        "core::mem": 1,
+        "alloc::rc": 2,
+        "core::alloc": 3,
+        "core::str": 4,
+        "alloc::boxed": 4,
+        "alloc::vec": 1,
+        "std::ffi": 3,
+        "alloc::ffi": 3,
+        "core::char": 4,
+        "alloc::string": 2,
+        "core::result": 3,
+        "std::sys": 3,
+        "core::array": 4,
+        "core::ffi": 1,
+        "core::num": 2,
+        "core::sync": 4,
+        "core::hint": 2,
+        "core::task": 3,
+        "core::ascii": 1,
+        "core::future": 4,
+        "std::os": 2,
+        "core::option": 3,
+        "alloc::str": 1,
+        "core::cell": 2
+      },
+      "fold_sizes": {
+        "0": 76,
+        "1": 27,
+        "2": 22,
+        "3": 25,
+        "4": 25
+      },
+      "fold_support": {
+        "0": {
+          "ValidPointer": 58,
+          "Aligned": 36,
+          "InBounds": 23,
+          "NumericRange": 24,
+          "Initialized": 16,
+          "AliasOwnership": 12,
+          "ValidValue": 2
+        },
+        "1": {
+          "ValidPointer": 8,
+          "Aligned": 8,
+          "InBounds": 5,
+          "NumericRange": 9,
+          "Initialized": 9,
+          "AliasOwnership": 2,
+          "ValidValue": 8
+        },
+        "2": {
+          "ValidPointer": 9,
+          "Aligned": 9,
+          "InBounds": 0,
+          "NumericRange": 5,
+          "Initialized": 3,
+          "AliasOwnership": 6,
+          "ValidValue": 14
+        },
+        "3": {
+          "ValidPointer": 11,
+          "Aligned": 9,
+          "InBounds": 0,
+          "NumericRange": 9,
+          "Initialized": 1,
+          "AliasOwnership": 1,
+          "ValidValue": 10
+        },
+        "4": {
+          "ValidPointer": 9,
+          "Aligned": 5,
+          "InBounds": 6,
+          "NumericRange": 4,
+          "Initialized": 5,
+          "AliasOwnership": 8,
+          "ValidValue": 12
+        }
+      }
+    },
+    {
+      "seed": 20261219,
+      "groups": {
+        "core::ptr": 0,
+        "core::mem": 1,
+        "alloc::rc": 2,
+        "core::alloc": 3,
+        "core::str": 4,
+        "alloc::boxed": 4,
+        "alloc::vec": 1,
+        "core::char": 3,
+        "alloc::string": 3,
+        "alloc::ffi": 4,
+        "std::ffi": 2,
+        "core::num": 4,
+        "core::ascii": 2,
+        "core::hint": 3,
+        "core::ffi": 1,
+        "core::sync": 4,
+        "core::result": 3,
+        "std::sys": 2,
+        "core::array": 2,
+        "core::task": 1,
+        "core::future": 3,
+        "core::option": 4,
+        "alloc::str": 3,
+        "std::os": 2,
+        "core::cell": 1
+      },
+      "fold_sizes": {
+        "0": 76,
+        "1": 27,
+        "2": 23,
+        "3": 24,
+        "4": 25
+      },
+      "fold_support": {
+        "0": {
+          "ValidPointer": 58,
+          "Aligned": 36,
+          "InBounds": 23,
+          "NumericRange": 24,
+          "Initialized": 16,
+          "AliasOwnership": 12,
+          "ValidValue": 2
+        },
+        "1": {
+          "ValidPointer": 10,
+          "Aligned": 8,
+          "InBounds": 5,
+          "NumericRange": 7,
+          "Initialized": 9,
+          "AliasOwnership": 3,
+          "ValidValue": 7
+        },
+        "2": {
+          "ValidPointer": 9,
+          "Aligned": 9,
+          "InBounds": 0,
+          "NumericRange": 5,
+          "Initialized": 4,
+          "AliasOwnership": 5,
+          "ValidValue": 14
+        },
+        "3": {
+          "ValidPointer": 9,
+          "Aligned": 10,
+          "InBounds": 0,
+          "NumericRange": 11,
+          "Initialized": 1,
+          "AliasOwnership": 0,
+          "ValidValue": 11
+        },
+        "4": {
+          "ValidPointer": 9,
+          "Aligned": 4,
+          "InBounds": 6,
+          "NumericRange": 4,
+          "Initialized": 4,
+          "AliasOwnership": 9,
+          "ValidValue": 12
+        }
+      }
+    }
+  ],
+  "group_counts": {
+    "all_typed": 220,
+    "train": 175,
+    "test": 45,
+    "groups_all": 31,
+    "groups_train": 25,
+    "groups_test": 6
+  }
+}
