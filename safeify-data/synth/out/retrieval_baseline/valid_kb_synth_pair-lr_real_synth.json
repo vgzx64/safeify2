@@ -1,0 +1,3610 @@
+{
+  "task": "SafeNet safe-code retrieval; exact (api, pattern_id) is a proxy relevance label",
+  "split": "valid",
+  "candidate_pool": "kb+synth",
+  "method": "char_wb TF-IDF pairwise LogisticRegression, within-API ranking, safe/Y filter; train_queries=real+synth",
+  "n_candidates": 119,
+  "candidates_filtered_for_unsafe_syntax": 1,
+  "candidate_sources": {
+    "template": 75,
+    "safenet_kb": 14,
+    "counterfactual_injection": 30
+  },
+  "candidate_apis": 20,
+  "selected_threshold_on_valid": 0.1388425937405663,
+  "valid_metrics_at_selected_threshold": {
+    "queries": 69,
+    "candidate_coverage": 58,
+    "candidate_coverage_rate": 0.8405797101449275,
+    "Y_queries_with_candidates": 38,
+    "M_or_N_queries_with_candidates": 20,
+    "recall_at_k_on_Y": {
+      "1": {
+        "hits": 15,
+        "n": 38,
+        "recall": 0.39473684210526316
+      },
+      "3": {
+        "hits": 15,
+        "n": 38,
+        "recall": 0.39473684210526316
+      },
+      "5": {
+        "hits": 17,
+        "n": 38,
+        "recall": 0.4473684210526316
+      }
+    },
+    "mrr_on_Y": 0.4052631578947368,
+    "threshold": 0.1388425937405663,
+    "coverage": 0.782608695652174,
+    "accepted_precision": 0.2777777777777778,
+    "Y_recall": 0.3409090909090909,
+    "recommendation_rate_on_MN": 0.9
+  },
+  "valid_risk_coverage_curve": [
+    {
+      "threshold": null,
+      "coverage": 0.0,
+      "accepted_precision": 0.0,
+      "Y_recall": 0.0,
+      "recommendation_rate_on_MN": 0.0
+    },
+    {
+      "threshold": 0.8727825262674239,
+      "coverage": 0.014492753623188406,
+      "accepted_precision": 1.0,
+      "Y_recall": 0.022727272727272728,
+      "recommendation_rate_on_MN": 0.0
+    },
+    {
+      "threshold": 0.8158618413601842,
+      "coverage": 0.028985507246376812,
+      "accepted_precision": 1.0,
+      "Y_recall": 0.045454545454545456,
+      "recommendation_rate_on_MN": 0.0
+    },
+    {
+      "threshold": 0.7540399080022822,
+      "coverage": 0.043478260869565216,
+      "accepted_precision": 0.6666666666666666,
+      "Y_recall": 0.045454545454545456,
+      "recommendation_rate_on_MN": 0.0
+    },
+    {
+      "threshold": 0.73283817458059,
+      "coverage": 0.057971014492753624,
+      "accepted_precision": 0.75,
+      "Y_recall": 0.06818181818181818,
+      "recommendation_rate_on_MN": 0.0
+    },
+    {
+      "threshold": 0.7044576645669023,
+      "coverage": 0.07246376811594203,
+      "accepted_precision": 0.6,
+      "Y_recall": 0.06818181818181818,
+      "recommendation_rate_on_MN": 0.05
+    },
+    {
+      "threshold": 0.685965192103544,
+      "coverage": 0.08695652173913043,
+      "accepted_precision": 0.5,
+      "Y_recall": 0.06818181818181818,
+      "recommendation_rate_on_MN": 0.05
+    },
+    {
+      "threshold": 0.6604940814658157,
+      "coverage": 0.10144927536231885,
+      "accepted_precision": 0.5714285714285714,
+      "Y_recall": 0.09090909090909091,
+      "recommendation_rate_on_MN": 0.05
+    },
+    {
+      "threshold": 0.5835837152734594,
+      "coverage": 0.11594202898550725,
+      "accepted_precision": 0.5,
+      "Y_recall": 0.09090909090909091,
+      "recommendation_rate_on_MN": 0.1
+    },
+    {
+      "threshold": 0.5768314088057875,
+      "coverage": 0.13043478260869565,
+      "accepted_precision": 0.4444444444444444,
+      "Y_recall": 0.09090909090909091,
+      "recommendation_rate_on_MN": 0.15
+    },
+    {
+      "threshold": 0.5729954419363777,
+      "coverage": 0.14492753623188406,
+      "accepted_precision": 0.4,
+      "Y_recall": 0.09090909090909091,
+      "recommendation_rate_on_MN": 0.15
+    },
+    {
+      "threshold": 0.5534107570502509,
+      "coverage": 0.15942028985507245,
+      "accepted_precision": 0.45454545454545453,
+      "Y_recall": 0.11363636363636363,
+      "recommendation_rate_on_MN": 0.15
+    },
+    {
+      "threshold": 0.5160168708120115,
+      "coverage": 0.17391304347826086,
+      "accepted_precision": 0.4166666666666667,
+      "Y_recall": 0.11363636363636363,
+      "recommendation_rate_on_MN": 0.15
+    },
+    {
+      "threshold": 0.49289458535768377,
+      "coverage": 0.18840579710144928,
+      "accepted_precision": 0.38461538461538464,
+      "Y_recall": 0.11363636363636363,
+      "recommendation_rate_on_MN": 0.15
+    },
+    {
+      "threshold": 0.4602122118698176,
+      "coverage": 0.2028985507246377,
+      "accepted_precision": 0.42857142857142855,
+      "Y_recall": 0.13636363636363635,
+      "recommendation_rate_on_MN": 0.15
+    },
+    {
+      "threshold": 0.44954268889639787,
+      "coverage": 0.21739130434782608,
+      "accepted_precision": 0.4,
+      "Y_recall": 0.13636363636363635,
+      "recommendation_rate_on_MN": 0.2
+    },
+    {
+      "threshold": 0.4407314780647334,
+      "coverage": 0.2318840579710145,
+      "accepted_precision": 0.375,
+      "Y_recall": 0.13636363636363635,
+      "recommendation_rate_on_MN": 0.2
+    },
+    {
+      "threshold": 0.4353080801406124,
+      "coverage": 0.2463768115942029,
+      "accepted_precision": 0.4117647058823529,
+      "Y_recall": 0.1590909090909091,
+      "recommendation_rate_on_MN": 0.2
+    },
+    {
+      "threshold": 0.43089987741773056,
+      "coverage": 0.2608695652173913,
+      "accepted_precision": 0.4444444444444444,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.2
+    },
+    {
+      "threshold": 0.4080907893340328,
+      "coverage": 0.2753623188405797,
+      "accepted_precision": 0.42105263157894735,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.25
+    },
+    {
+      "threshold": 0.39370440014868696,
+      "coverage": 0.2898550724637681,
+      "accepted_precision": 0.4,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.25
+    },
+    {
+      "threshold": 0.372524415661854,
+      "coverage": 0.30434782608695654,
+      "accepted_precision": 0.38095238095238093,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.3
+    },
+    {
+      "threshold": 0.3720733036460813,
+      "coverage": 0.3188405797101449,
+      "accepted_precision": 0.36363636363636365,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.3
+    },
+    {
+      "threshold": 0.3501853553841324,
+      "coverage": 0.3333333333333333,
+      "accepted_precision": 0.34782608695652173,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.35
+    },
+    {
+      "threshold": 0.34647738736316885,
+      "coverage": 0.34782608695652173,
+      "accepted_precision": 0.3333333333333333,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.4
+    },
+    {
+      "threshold": 0.3391922291525034,
+      "coverage": 0.36231884057971014,
+      "accepted_precision": 0.32,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.45
+    },
+    {
+      "threshold": 0.3271098592015997,
+      "coverage": 0.37681159420289856,
+      "accepted_precision": 0.3076923076923077,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.5
+    },
+    {
+      "threshold": 0.32562243968843535,
+      "coverage": 0.391304347826087,
+      "accepted_precision": 0.2962962962962963,
+      "Y_recall": 0.18181818181818182,
+      "recommendation_rate_on_MN": 0.5
+    },
+    {
+      "threshold": 0.2996922392911842,
+      "coverage": 0.43478260869565216,
+      "accepted_precision": 0.3,
+      "Y_recall": 0.20454545454545456,
+      "recommendation_rate_on_MN": 0.5
+    },
+    {
+      "threshold": 0.29157105527587285,
+      "coverage": 0.4492753623188406,
+      "accepted_precision": 0.2903225806451613,
+      "Y_recall": 0.20454545454545456,
+      "recommendation_rate_on_MN": 0.55
+    },
+    {
+      "threshold": 0.278321035027231,
+      "coverage": 0.463768115942029,
+      "accepted_precision": 0.28125,
+      "Y_recall": 0.20454545454545456,
+      "recommendation_rate_on_MN": 0.55
+    },
+    {
+      "threshold": 0.2659483420815862,
+      "coverage": 0.4782608695652174,
+      "accepted_precision": 0.2727272727272727,
+      "Y_recall": 0.20454545454545456,
+      "recommendation_rate_on_MN": 0.6
+    },
+    {
+      "threshold": 0.2655592870897275,
+      "coverage": 0.4927536231884058,
+      "accepted_precision": 0.29411764705882354,
+      "Y_recall": 0.22727272727272727,
+      "recommendation_rate_on_MN": 0.6
+    },
+    {
+      "threshold": 0.26196227658333177,
+      "coverage": 0.5072463768115942,
+      "accepted_precision": 0.2857142857142857,
+      "Y_recall": 0.22727272727272727,
+      "recommendation_rate_on_MN": 0.6
+    },
+    {
+      "threshold": 0.2577935860332962,
+      "coverage": 0.5217391304347826,
+      "accepted_precision": 0.2777777777777778,
+      "Y_recall": 0.22727272727272727,
+      "recommendation_rate_on_MN": 0.6
+    },
+    {
+      "threshold": 0.25291474389315727,
+      "coverage": 0.5362318840579711,
+      "accepted_precision": 0.2702702702702703,
+      "Y_recall": 0.22727272727272727,
+      "recommendation_rate_on_MN": 0.65
+    },
+    {
+      "threshold": 0.24854552993466078,
+      "coverage": 0.5507246376811594,
+      "accepted_precision": 0.2631578947368421,
+      "Y_recall": 0.22727272727272727,
+      "recommendation_rate_on_MN": 0.65
+    },
+    {
+      "threshold": 0.23869121418001332,
+      "coverage": 0.5652173913043478,
+      "accepted_precision": 0.2564102564102564,
+      "Y_recall": 0.22727272727272727,
+      "recommendation_rate_on_MN": 0.7
+    },
+    {
+      "threshold": 0.23425364211796665,
+      "coverage": 0.5797101449275363,
+      "accepted_precision": 0.275,
+      "Y_recall": 0.25,
+      "recommendation_rate_on_MN": 0.7
+    },
+    {
+      "threshold": 0.2257808870496234,
+      "coverage": 0.5942028985507246,
+      "accepted_precision": 0.2682926829268293,
+      "Y_recall": 0.25,
+      "recommendation_rate_on_MN": 0.75
+    },
+    {
+      "threshold": 0.21206160289354892,
+      "coverage": 0.6086956521739131,
+      "accepted_precision": 0.2619047619047619,
+      "Y_recall": 0.25,
+      "recommendation_rate_on_MN": 0.75
+    },
+    {
+      "threshold": 0.1957491859390462,
+      "coverage": 0.6231884057971014,
+      "accepted_precision": 0.2558139534883721,
+      "Y_recall": 0.25,
+      "recommendation_rate_on_MN": 0.8
+    },
+    {
+      "threshold": 0.18309999548300504,
+      "coverage": 0.6376811594202898,
+      "accepted_precision": 0.25,
+      "Y_recall": 0.25,
+      "recommendation_rate_on_MN": 0.85
+    },
+    {
+      "threshold": 0.18294245861927086,
+      "coverage": 0.6521739130434783,
+      "accepted_precision": 0.24444444444444444,
+      "Y_recall": 0.25,
+      "recommendation_rate_on_MN": 0.85
+    },
+    {
+      "threshold": 0.18098361145117256,
+      "coverage": 0.6666666666666666,
+      "accepted_precision": 0.2391304347826087,
+      "Y_recall": 0.25,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.1805610818569142,
+      "coverage": 0.6811594202898551,
+      "accepted_precision": 0.23404255319148937,
+      "Y_recall": 0.25,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.17252294421820732,
+      "coverage": 0.6956521739130435,
+      "accepted_precision": 0.25,
+      "Y_recall": 0.2727272727272727,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.17130231050778705,
+      "coverage": 0.7101449275362319,
+      "accepted_precision": 0.2653061224489796,
+      "Y_recall": 0.29545454545454547,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.16691531178482436,
+      "coverage": 0.7246376811594203,
+      "accepted_precision": 0.26,
+      "Y_recall": 0.29545454545454547,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.1635111859351895,
+      "coverage": 0.7391304347826086,
+      "accepted_precision": 0.2549019607843137,
+      "Y_recall": 0.29545454545454547,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.1388425937405663,
+      "coverage": 0.782608695652174,
+      "accepted_precision": 0.2777777777777778,
+      "Y_recall": 0.3409090909090909,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.11489858041053985,
+      "coverage": 0.7971014492753623,
+      "accepted_precision": 0.2727272727272727,
+      "Y_recall": 0.3409090909090909,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.09867889289108386,
+      "coverage": 0.8115942028985508,
+      "accepted_precision": 0.26785714285714285,
+      "Y_recall": 0.3409090909090909,
+      "recommendation_rate_on_MN": 0.9
+    },
+    {
+      "threshold": 0.06332678063068212,
+      "coverage": 0.8260869565217391,
+      "accepted_precision": 0.2631578947368421,
+      "Y_recall": 0.3409090909090909,
+      "recommendation_rate_on_MN": 0.95
+    },
+    {
+      "threshold": 0.04885517135767068,
+      "coverage": 0.8405797101449275,
+      "accepted_precision": 0.25862068965517243,
+      "Y_recall": 0.3409090909090909,
+      "recommendation_rate_on_MN": 1.0
+    }
+  ],
+  "split_metrics": {
+    "queries": 69,
+    "candidate_coverage": 58,
+    "candidate_coverage_rate": 0.8405797101449275,
+    "Y_queries_with_candidates": 38,
+    "M_or_N_queries_with_candidates": 20,
+    "recall_at_k_on_Y": {
+      "1": {
+        "hits": 15,
+        "n": 38,
+        "recall": 0.39473684210526316
+      },
+      "3": {
+        "hits": 15,
+        "n": 38,
+        "recall": 0.39473684210526316
+      },
+      "5": {
+        "hits": 17,
+        "n": 38,
+        "recall": 0.4473684210526316
+      }
+    },
+    "mrr_on_Y": 0.4052631578947368,
+    "threshold": 0.1388425937405663,
+    "coverage": 0.782608695652174,
+    "accepted_precision": 0.2777777777777778,
+    "Y_recall": 0.3409090909090909,
+    "recommendation_rate_on_MN": 0.9
+  },
+  "limitations": [
+    "SafeNet pattern labels are not independent review of candidate correctness.",
+    "Synthetic candidates are generated from the same API/pattern taxonomy; this is a development baseline, not external generalization.",
+    "The test corpus was inspected during dataset construction; use a fresh real repository/fix-commit holdout for publication claims.",
+    "API family is taken from benchmark metadata, so this is API-conditioned retrieval, not end-to-end API identification."
+  ],
+  "predictions": [
+    {
+      "id": "Box::from_raw/1-3.rs",
+      "api": "Box::from_raw",
+      "pattern_id": 1,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Box::from_raw/5-synth-1049-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 5,
+          "score": 0.29157105527587285,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/5-synth-1049-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/5-synth-2049-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 5,
+          "score": 0.2896464556241479,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/5-synth-2049-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/4-synth-1037-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 4,
+          "score": 0.28402034510376356,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/4-synth-1037-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/4-synth-2037-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 4,
+          "score": 0.28151670879828034,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/4-synth-2037-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/5-synth-049-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 5,
+          "score": 0.2639418205081821,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/5-synth-049-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Box::from_raw/3-3.rs",
+      "api": "Box::from_raw",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Box::from_raw/5-synth-1049-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 5,
+          "score": 0.1957491859390462,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/5-synth-1049-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/5-synth-2049-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 5,
+          "score": 0.19485011293712387,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/5-synth-2049-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/5-synth-049-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 5,
+          "score": 0.18485323196896394,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/5-synth-049-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/4-synth-1037-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 4,
+          "score": 0.1803550000124632,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/4-synth-1037-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/4-synth-2037-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 4,
+          "score": 0.17925192897560846,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/4-synth-2037-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Box::from_raw/4-3.rs",
+      "api": "Box::from_raw",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Box::from_raw/4-synth-1037-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 4,
+          "score": 0.17252294421820732,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/4-synth-1037-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Box::from_raw/4-synth-2037-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 4,
+          "score": 0.17111712839702872,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/4-synth-2037-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Box::from_raw/5-synth-1049-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 5,
+          "score": 0.16378253543349025,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/5-synth-1049-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/5-synth-2049-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 5,
+          "score": 0.1630915943650682,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/5-synth-2049-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Box::from_raw/4-synth-037-safe",
+          "api": "Box::from_raw",
+          "pattern_id": 4,
+          "score": 0.1561680210339497,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Box::from_raw/4-synth-037-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "CStr::from_ptr/1-15.rs",
+      "api": "CStr::from_ptr",
+      "pattern_id": 1,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CStr::from_ptr/4-synth-2073-safe",
+          "api": "CStr::from_ptr",
+          "pattern_id": 4,
+          "score": 0.2659483420815862,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CStr::from_ptr/4-synth-2073-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CStr::from_ptr/4-synth-1073-safe",
+          "api": "CStr::from_ptr",
+          "pattern_id": 4,
+          "score": 0.26483404753567313,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CStr::from_ptr/4-synth-1073-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CStr::from_ptr/4-synth-073-safe",
+          "api": "CStr::from_ptr",
+          "pattern_id": 4,
+          "score": 0.2562464354389718,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CStr::from_ptr/4-synth-073-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "CStr::from_ptr/3-4.rs",
+      "api": "CStr::from_ptr",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CStr::from_ptr/4-synth-2073-safe",
+          "api": "CStr::from_ptr",
+          "pattern_id": 4,
+          "score": 0.5768314088057875,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CStr::from_ptr/4-synth-2073-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CStr::from_ptr/4-synth-1073-safe",
+          "api": "CStr::from_ptr",
+          "pattern_id": 4,
+          "score": 0.5453940108072728,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CStr::from_ptr/4-synth-1073-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CStr::from_ptr/4-synth-073-safe",
+          "api": "CStr::from_ptr",
+          "pattern_id": 4,
+          "score": 0.53857643453665,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CStr::from_ptr/4-synth-073-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "CString::from_raw/1-4.rs",
+      "api": "CString::from_raw",
+      "pattern_id": 1,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CString::from_raw/4-synth-2079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.3391922291525034,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-2079-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/4-synth-1079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.3107763997580783,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-1079-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/4-synth-079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.3018807913301377,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-079-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/6-synth-082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.2007800227949472,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-082-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/6-synth-2082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.19267885236728793,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-2082-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "CString::from_raw/2-1.rs",
+      "api": "CString::from_raw",
+      "pattern_id": 2,
+      "verdict": "M",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CString::from_raw/4-synth-2079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.04885517135767068,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-2079-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/6-synth-082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.04344373775144477,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-082-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/6-synth-2082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.04265837644619918,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-2082-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/4-synth-1079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.042611163149748416,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-1079-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/6-synth-1082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.04081729127683074,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-1082-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "CString::from_raw/3-1.rs",
+      "api": "CString::from_raw",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CString::from_raw/4-synth-2079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.3501853553841324,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-2079-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/4-synth-1079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.3407049580087366,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-1079-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/4-synth-079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.33057131527503336,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-079-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/6-synth-082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.22287047670702337,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-082-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/6-synth-1082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.20547885008351424,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-1082-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "CString::from_raw/4-6.rs",
+      "api": "CString::from_raw",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CString::from_raw/4-synth-2079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.23425364211796665,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-2079-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "CString::from_raw/4-synth-1079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.22548693974057515,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-1079-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "CString::from_raw/4-synth-079-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 4,
+          "score": 0.21614869015981727,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/4-synth-079-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "CString::from_raw/6-synth-082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.1565878989325331,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-082-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "CString::from_raw/6-synth-1082-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.14829857101745478,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/CString::from_raw/6-synth-1082-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Rc::from_raw/1-4.rs",
+      "api": "Rc::from_raw",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Rc::from_raw/1-synth-2020-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.6604940814658157,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2020-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2019-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.6578596316630644,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2019-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2018-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.6558985165990635,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2018-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2017-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.6500255941209248,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2017-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Rc::from_raw/1-synth-1020-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.6435070214250376,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-1020-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "Rc::from_raw/2-1.rs",
+      "api": "Rc::from_raw",
+      "pattern_id": 2,
+      "verdict": "M",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Rc::from_raw/1-synth-2020-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.7044576645669023,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2020-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2019-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.7030737340532902,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2019-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2018-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.7017893411541921,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2018-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2017-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.6979391800359509,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2017-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/1-synth-1020-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.6938962922647055,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-1020-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Rc::from_raw/4-3.rs",
+      "api": "Rc::from_raw",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Rc::from_raw/1-synth-2020-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.4407314780647334,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2020-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2019-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.43911510811845894,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2019-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2018-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.43778264835996744,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2018-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/1-synth-2017-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.43379050495246246,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-2017-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/1-synth-019-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 1,
+          "score": 0.4274074099457437,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Rc::from_raw/1-synth-019-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/1-1.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 1,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/6-synth-2103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.18098361145117256,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-2103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-iteminc-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.1641085785965776,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/6-iteminc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-synth-1103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.15891609929674358,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-1103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-2094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.15608239577829755,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-2094-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-1094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.1397581587164312,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-1094-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/2-4.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 2,
+      "verdict": "M",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/6-synth-2103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.06332678063068212,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-2103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-iteminc-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.05790791632436425,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/6-iteminc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-synth-1103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.057229827006847984,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-1103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-2094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.0567573933104337,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-2094-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-1094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.05254346012845779,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-1094-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/3-8.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/6-synth-2103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.18309999548300504,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-2103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-synth-1103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.17545478908386752,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-1103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-2094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.161107663317011,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-2094-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-1094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.15549007116355054,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-1094-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/5-frommem-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 5,
+          "score": 0.15357629939572087,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/5-frommem-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/4-1.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/6-synth-2103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.2577935860332962,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-2103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-synth-1103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.2550680083081183,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-1103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/5-frommem-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 5,
+          "score": 0.24717316685741597,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/5-frommem-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-iteminc-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.2400767438916227,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/6-iteminc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-2094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.23939410287666069,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-2094-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/5-3.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/6-synth-2103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.21206160289354892,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-2103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-synth-1103-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.20086714767281996,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/6-synth-1103-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-2094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.19544020408945859,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-2094-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/4-synth-1094-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 4,
+          "score": 0.1875926762667336,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/Vec::from_raw_parts/4-synth-1094-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/5-frommem-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 5,
+          "score": 0.18229551449569661,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/5-frommem-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "as_ref/1-3.rs",
+      "api": "as_ref",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "as_ref/1-synth-1112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.5534107570502509,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-1112-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "as_ref/1-synth-2112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.5505425661298884,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-2112-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "as_ref/1-synth-112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.5372490453270734,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-112-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "as_ref/2-4.rs",
+      "api": "as_ref",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "as_ref/1-synth-1112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.3271098592015997,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-1112-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "as_ref/1-synth-2112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.3188754310605507,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-2112-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "as_ref/1-synth-112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.2941719361725068,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-112-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "as_ref/3-2.rs",
+      "api": "as_ref",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "as_ref/1-synth-1112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.39370440014868696,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-1112-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "as_ref/1-synth-2112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.38429020982105716,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-2112-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "as_ref/1-synth-112-safe",
+          "api": "as_ref",
+          "pattern_id": 1,
+          "score": 0.36582007173953546,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/as_ref/1-synth-112-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "assume_init /1-1.rs",
+      "api": "assume_init",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "assume_init/1-synth-1136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.8727825262674239,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-1136-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "assume_init/1-synth-2136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.8682770641889459,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-2136-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "assume_init/1-synth-136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.8648471209017988,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-136-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "assume_init /1-14.rs",
+      "api": "assume_init",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "assume_init/1-synth-1136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.43089987741773056,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-1136-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "assume_init/1-synth-2136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.43003224191380957,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-2136-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "assume_init/1-synth-136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.4170091411259044,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-136-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "assume_init /3-1.rs",
+      "api": "assume_init",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "assume_init/1-synth-2136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.372524415661854,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-2136-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "assume_init/1-synth-1136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.3720654639349059,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-1136-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "assume_init/1-synth-136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.34604138001923096,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-136-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "assume_init /4-2.rs",
+      "api": "assume_init",
+      "pattern_id": 4,
+      "verdict": "M",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "assume_init/1-synth-2136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.4080907893340328,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-2136-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "assume_init/1-synth-1136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.4080324126510373,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-1136-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "assume_init/1-synth-136-safe",
+          "api": "assume_init",
+          "pattern_id": 1,
+          "score": 0.39874871661864875,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/assume_init/1-synth-136-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "mem::transmute/1-13.rs",
+      "api": "mem::transmute",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::transmute/1-synth-1001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.73283817458059,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-1001-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::transmute/1-synth-2001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.7316913599865318,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-2001-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::transmute/1-synth-001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.7136149515355077,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-001-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::transmute/1-synth-2008-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.6566090345498271,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-2008-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::transmute/1-synth-1008-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.6560550974935596,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-1008-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "mem::transmute/2-4.rs",
+      "api": "mem::transmute",
+      "pattern_id": 2,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::transmute/1-synth-1001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.7540399080022822,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-1001-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-synth-2001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.7528667970275569,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-2001-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-synth-001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.7464186391558129,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-001-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-synth-2008-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.6431464906428455,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-2008-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-synth-1008-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.6424760960498698,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-1008-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "mem::transmute/6-3.rs",
+      "api": "mem::transmute",
+      "pattern_id": 6,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::transmute/1-synth-2001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.5835837152734594,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-2001-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-synth-1001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.5825279992299095,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-1001-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-synth-001-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.5723624636956329,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-001-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/2-str2slice-safe",
+          "api": "mem::transmute",
+          "pattern_id": 2,
+          "score": 0.5427773420546913,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/2-str2slice-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-synth-2008-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.5195641840963144,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::transmute/1-synth-2008-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "mem::transmute_copy/1-1.rs",
+      "api": "mem::transmute_copy",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::transmute_copy/2-1.rs",
+      "api": "mem::transmute_copy",
+      "pattern_id": 2,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::transmute_copy/4-4.rs",
+      "api": "mem::transmute_copy",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::transmute_copy/6-4.rs",
+      "api": "mem::transmute_copy",
+      "pattern_id": 6,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::zeroed/1-3.rs",
+      "api": "mem::zeroed",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::zeroed/1-synth-1021-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.4353080801406124,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-1021-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::zeroed/1-synth-1027-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.4352714665339935,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-1027-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::zeroed/1-synth-2021-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.434075545637761,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-2021-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::zeroed/1-synth-2027-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.43403908981076245,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-2027-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::zeroed/1-synth-021-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.42855423111906726,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-021-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "mem::zeroed/2-4.rs",
+      "api": "mem::zeroed",
+      "pattern_id": 2,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::zeroed/1-synth-1021-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.685965192103544,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-1021-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::zeroed/1-synth-1027-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.685894552539571,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-1027-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::zeroed/1-synth-2021-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.6849581592086456,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-2021-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::zeroed/1-synth-2027-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.6848873356234437,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-2027-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::zeroed/1-synth-021-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.6838221904510201,
+          "sources": [
+            "counterfactual_injection"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/mem::zeroed/1-synth-021-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "offset_from/1-3.rs",
+      "api": "offset_from",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "offset_from/1-synth-2205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.4602122118698176,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-2205-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "offset_from/1-synth-2211-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.4597251424458294,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-2211-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "offset_from/1-synth-1205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.4577194092094554,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-1205-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "offset_from/1-synth-205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.45624908424531496,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-205-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "offset_from/1-synth-211-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.45518956384324644,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-211-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "offset_from/3-11.rs",
+      "api": "offset_from",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "offset_from/1-synth-2205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.18294245861927086,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-2205-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-2211-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.18108372070449463,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-2211-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-1205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.17894618130982712,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-1205-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-1211-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.17735269768811204,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-1211-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.17038430643043356,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-205-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "offset_from/4-9.rs",
+      "api": "offset_from",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "offset_from/1-synth-2205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.1635111859351895,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-2205-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-2211-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.16244270528214974,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-2211-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-1205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.16028776443843892,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-1205-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-1211-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.15872048319636353,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-1211-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.15535978351042756,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-205-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "offset_from/5-2.rs",
+      "api": "offset_from",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "offset_from/1-synth-2211-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.1805610818569142,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-2211-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-2205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.18000502202039623,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-2205-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-1205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.178623407121224,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-1205-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-1211-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.17702473190451415,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-1211-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "offset_from/1-synth-205-safe",
+          "api": "offset_from",
+          "pattern_id": 1,
+          "score": 0.17051333411511824,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/offset_from/1-synth-205-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy/1-2(4-14).rs",
+      "api": "ptr::copy",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy/1-synth-2223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.1388425937405663,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-2223-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::copy/1-synth-1223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.13192579943692684,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-1223-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::copy/1-synth-223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.11850130670885567,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-223-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy/1-6(4-13).rs",
+      "api": "ptr::copy",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy/1-synth-2223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.1388425937405663,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-2223-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::copy/1-synth-1223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.13192579943692684,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-1223-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::copy/1-synth-223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.11850130670885567,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-223-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy/2-4.rs",
+      "api": "ptr::copy",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy/1-synth-2223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.34647738736316885,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-2223-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy/1-synth-1223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.3453802021088223,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-1223-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy/1-synth-223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.32624036075917845,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-223-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy/3-3.rs",
+      "api": "ptr::copy",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy/1-synth-2223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.24854552993466078,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-2223-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy/1-synth-1223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.24640964578221106,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-1223-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy/1-synth-223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.2296448975365252,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-223-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy/4-13.rs",
+      "api": "ptr::copy",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy/1-synth-2223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.1388425937405663,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-2223-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy/1-synth-1223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.13192579943692684,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-1223-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy/1-synth-223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.11850130670885567,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-223-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy/4-5.rs",
+      "api": "ptr::copy",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy/1-synth-1223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.5160168708120115,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-1223-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy/1-synth-2223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.5061619587874445,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-2223-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy/1-synth-223-safe",
+          "api": "ptr::copy",
+          "pattern_id": 1,
+          "score": 0.4980658388896091,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy/1-synth-223-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/1-2(4-3).rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-2247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2996922392911842,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-2247-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-1247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.29922992141052257,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-1247-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2774122598126468,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-247-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/2-1.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-2247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2257808870496234,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-2247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-1247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.21408773454485655,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-1247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.1831092799386272,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-247-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/3-6.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-2247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.26196227658333177,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-2247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-1247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.26182698191180437,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-1247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2443810607033423,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-247-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/4-1.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-2247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2996922392911842,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-2247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-1247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.29922992141052257,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-1247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2774122598126468,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-247-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/4-4.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-1247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.278321035027231,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-1247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-2247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2763214516682169,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-2247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.265263724766843,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-247-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/5-2.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-2247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2996922392911842,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-2247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-1247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.29922992141052257,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-1247-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::copy_nonoverlapping/1-synth-247-safe",
+          "api": "ptr::copy_nonoverlapping",
+          "pattern_id": 1,
+          "score": 0.2774122598126468,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::copy_nonoverlapping/1-synth-247-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::deref/1-5.rs",
+      "api": "ptr::deref",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::deref/1-synth-1271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.8158618413601842,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-1271-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::deref/1-synth-2271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.8063772380373817,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-2271-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::deref/1-synth-271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.805120520080913,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-271-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "ptr::deref/2-5.rs",
+      "api": "ptr::deref",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::deref/1-synth-1271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.23869121418001332,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-1271-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::deref/1-synth-2271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.2350528374073006,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-2271-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::deref/1-synth-271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.20728673171094428,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-271-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::deref/3-5.rs",
+      "api": "ptr::deref",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::deref/1-synth-1271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.32562243968843535,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-1271-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::deref/1-synth-2271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.3253880503650363,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-2271-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::deref/1-synth-271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.31221264951926264,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-271-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::deref/4-10.rs",
+      "api": "ptr::deref",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::deref/1-synth-1271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.5729954419363777,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-1271-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::deref/1-synth-2271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.5694114173452592,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-2271-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::deref/1-synth-271-safe",
+          "api": "ptr::deref",
+          "pattern_id": 1,
+          "score": 0.5563584928107179,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::deref/1-synth-271-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::read/1-4.rs",
+      "api": "ptr::read",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::read/1-synth-2295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.2655592870897275,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-2295-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::read/1-synth-1295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.265038930699337,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-1295-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::read/1-synth-1301-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.25430091259983284,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-1301-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::read/1-synth-295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.2529611883185672,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-295-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::read/1-synth-2301-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.25255533958043946,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-2301-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "ptr::read/2-6.rs",
+      "api": "ptr::read",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::read/1-synth-1295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.44954268889639787,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-1295-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-2295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.4487583395625732,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-2295-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-1301-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.4276928446251162,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-1301-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-2301-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.4221755226705218,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-2301-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.41258423341133865,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-295-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::read/4-5.rs",
+      "api": "ptr::read",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::read/1-synth-1295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.49289458535768377,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-1295-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-2295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.4890334277594257,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-2295-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-1301-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.4748963392531805,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-1301-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-2301-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.4687341898195557,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-2301-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.4684897940332321,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-295-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::read/5-1.rs",
+      "api": "ptr::read",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::read/1-synth-1295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.16691531178482436,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-1295-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-2295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.1668261695902804,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-2295-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-295-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.1585894814189831,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-295-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-1301-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.1541819259003571,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-1301-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::read/1-synth-2301-safe",
+          "api": "ptr::read",
+          "pattern_id": 1,
+          "score": 0.15272254040894853,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::read/1-synth-2301-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::write/1-3.rs",
+      "api": "ptr::write",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write/2-2.rs",
+      "api": "ptr::write",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write/4-3.rs",
+      "api": "ptr::write",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write/5-4.rs",
+      "api": "ptr::write",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write_bytes/1-3.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::write_bytes/1-synth-2325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.17130231050778705,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-2325-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-1325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.16861802671250534,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-1325-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.14899453322099707,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-325-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "ptr::write_bytes/2-2.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::write_bytes/1-synth-2325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.25291474389315727,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-2325-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-1325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.2506873277717674,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-1325-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.22059917732040063,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-325-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::write_bytes/4-13.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::write_bytes/1-synth-2325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.11489858041053985,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-2325-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-1325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.11487767047452972,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-1325-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.11375720050716727,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-325-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::write_bytes/4-8.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::write_bytes/1-synth-2325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.09867889289108386,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-2325-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-1325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.09698205375996817,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-1325-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.0857918422736237,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-325-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "ptr::write_bytes/5-3.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "ptr::write_bytes/1-synth-2325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.3720733036460813,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-2325-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-1325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.37154483253882864,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-1325-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "ptr::write_bytes/1-synth-325-safe",
+          "api": "ptr::write_bytes",
+          "pattern_id": 1,
+          "score": 0.35209980879098884,
+          "sources": [
+            "template"
+          ],
+          "code_path": "/home/user/Code/safeify2/safeify-data/synth/out/snippets/ptr::write_bytes/1-synth-325-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "set_len/1-6.rs",
+      "api": "set_len",
+      "pattern_id": 1,
+      "verdict": "M",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "set_len/2-10.rs",
+      "api": "set_len",
+      "pattern_id": 2,
+      "verdict": "M",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "set_len/3-2.rs",
+      "api": "set_len",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    }
+  ]
+}

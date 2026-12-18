@@ -1,44 +1,37 @@
-# Pair model (dormant): SafeNet-style unsafe→safe snippet pairs
+# Pair model: SafeNet-style unsafe→safe snippet retrieval
 
-> **Status: frozen, not pursued · 2026-12-04.** This note records a dormant
-> research line: a binary pair classifier deciding whether two Rust snippets
-> instantiate the same unsafe-API pattern, trained on synthetic-plus-real pairs
-> derived from the SafeNet benchmark.
+> **Status: retrieval study revived · 2026-12-18.** The approved task is SafeNet's
+> original goal: recommend safe Rust code for an unsafe query. A new
+> safety-filtered retrieval baseline now runs on the rebuilt corpus. No sealed
+> test was scored.
 
-Nothing here is a plan to act on: the line froze a leakage-checked dataset and
-chose a model, then stopped.
+The rebuilt data pipeline and held-out artifacts are retained; this note now
+records the active retrieval experiment, proxy labels, and limitations.
 
 ## 1. What this note answers
 
-- **What was the pair model?** Given two Rust snippets, score whether they
-  express the same `(api, pattern_id)` cell — i.e. whether one is a plausible
-  replacement for the other. Input is a preorder AST token sequence, never raw
-  source.
+- **What is the task?** Given an unsafe Rust query, rank safe candidate examples.
+  The current development relevance proxy is same `(api, pattern_id)` with a
+  SafeNet `Y` verdict; this is not independent proof of semantic equivalence.
 - **What data existed?** A deterministic synthesis pipeline plus vendored
   SafeNet: 595 real snippets, 333 surviving synthetic snippets, and four pair
   CSVs whose largest holds **8,580 clean pairs** (2026-11-18 rebuild).
-- **What model was planned?** A frozen-BERT embedding cache plus a small pair
-  head — the only CPU-feasible baseline here. No model was ever trained.
-- **Why frozen?** The ML deliverable is a *site classifier*
-  (`notes/site-classifier.md`), not a pair/retrieval model; building this out
-  would duplicate its data work for a weaker evaluation story.
-- **What would revive it?** §9: GPU access, a pinned checkpoint, a fresh real
-  hold-out.
+- **What runs now?** Safe-only/Y-only TF-IDF retrieval and a pairwise
+  logistic-regression reranker, with a validation-selected abstention threshold.
+- **What remains?** A fresh real query/candidate holdout and independent
+  relevance judgments before making recommendation-quality claims.
 
-**Do not build on this note.** The CSVs are reproducible and the split is
-frozen, but no result depends on them and no model consumes them. This note
-replaces three retired ones: the dataset description, the model plan, and the
-durable synthetic-data rules.
+**Do not use the vendor SafeNet pair scores as a baseline.** The new script is a
+separate implementation over the rebuilt Safeify corpus. The SafeNet test
+examples were inspected during data construction, so their results are only
+development evidence.
 
 ## 2. Why this line exists but is not the deliverable
 
-- The deliverable is a **classifier of unsafe usage sites**: given one site,
-  predict its hazard/remediation class, or `retain` when none applies. See
-  `notes/site-classifier.md` and `notes/ml-plan.md`.
-- This line is a **pair classifier over two snippets** in a retrieval frame —
-  query versus a fixed gallery of knowledge-base entries: auxiliary ranking, not
-  the product. It looked cheap because SafeNet ships exactly this data shape plus
-  a pair-classification script; the data was cheap, the model was blocked (§6).
+- The site hazard/replaceability classifiers remain separate from this work.
+- This study is **candidate retrieval**: an unsafe query is ranked against a
+  gallery of safe examples, and the system may abstain. A pairwise model scores
+  query/candidate relevance; the retrieved artifact must be safe and applicable.
 - An earlier auxiliary pair-ranker on another construction stayed auxiliary
   too: hard-negative AUC 0.97, shallow signal, near-miss at chance.
 
@@ -224,7 +217,44 @@ identical.
   mismatch is rejected, and `make_eval_full.py --check` rebuilds all four
   artifacts byte-for-byte.
 
-## 6. Planned model (never trained)
+## 6. Retrieval baseline (validation only, 2026-12-18)
+
+Implemented in `safeify-data/synth/splits/retrieval_baseline.py`:
+
+- Candidate eligibility requires `kind=safe`, SafeNet verdict `Y`, and no
+  `unsafe_token` in the normalized AST sequence. Exact duplicate candidates are
+  collapsed. Held-out valid/test query sequences are excluded from synthetic
+  candidates.
+- `kb` uses only the vendored SafeNet gallery. `kb+synth` adds compile-checked,
+  train-side safe template and counterfactual examples from the rebuilt corpus.
+  These candidate labels still come from the benchmark taxonomy, not
+  independent reviewer judgments.
+- `cosine` ranks char-boundary TF-IDF vectors. `pair-lr` trains a sparse
+  pairwise logistic-regression reranker on API-matched candidate pairs.
+- Threshold selection uses validation only. A test run requires
+  `--score-test-once`; the sealed test was not scored.
+
+The `kb+synth` pool contains 119 candidates across 20 API groups after
+filtering one safe-labelled sequence that still contains `unsafe`. The
+69-query validation set has candidate coverage 58/69. On the KB-derived proxy
+relevance labels:
+
+| model | Recall@1 (38 Y queries with candidates) | Recall@5 | accepted precision at selected threshold | M/N recommendation rate |
+|---|---:|---:|---:|---:|
+| TF-IDF cosine | 0.421 | 0.500 | 0.296 | 1.000 |
+| pairwise LR, real+synth | 0.395 | 0.447 | 0.278 | 0.900 |
+
+These are **development baselines, not performance claims**: the sample is
+small, SafeNet examples/rules informed construction, labels are pattern-cell
+proxies, and testdata is not a fresh external holdout. Low accepted precision
+and high M/N recommendation rates show that safe-syntax filtering alone does
+not establish applicability. The next architecture/data work must improve
+contextual matching and abstention, not pair accuracy alone.
+
+The original SafeNet model was not reused. Its pair labels, split, training
+path, and candidate-safety behavior remain unsuitable as evidence.
+
+## 7. Original planned model (never trained)
 
 The chosen first approach was a **frozen-BERT embedding cache plus a pair
 head** — explicitly the smallest CPU-feasible baseline, not the final model.
@@ -259,7 +289,7 @@ Unresolved at freeze: checkpoint/tokenizer, head and loss, acceptance metrics.
 Input stays the preorder AST-token sequence; raw Rust would forfeit SafeNet
 comparability.
 
-## 7. Synthetic data rules (the durable part)
+## 8. Synthetic data rules (the durable part)
 
 These rules apply to any synthetic-data work in this project, not just this
 line. **The one rule.** Train/augment on synthetic **plus** real; validate on real,
@@ -302,7 +332,7 @@ encapsulatable = unsafe is necessary but can be wrapped with checks;
 irreplaceable = no safe replacement is known, and those need manual review,
 because LLMs are bad at proving impossibility.
 
-## 8. Where the artifacts live
+## 9. Where the artifacts live
 
 All paths are repository-relative; everything sits under `safeify-data/synth/`.
 
@@ -323,28 +353,23 @@ failures, one pattern-less), one unusable knowledge-base file, 14 label-conflict
 groups, six cross-API duplicates removed from training, 15 knowledge-base-only
 cells, no MIRI run, and `slice::from_raw_parts` excluded (no KB entry).
 
-## 9. What would have to change to revive it
+## 10. Remaining work and stop conditions
 
-1. **Decide against the deliverable first.** The line only makes sense as an
-   auxiliary retriever for `notes/site-classifier.md`; if that classifier needs
-   no gallery retrieval, the line stays dead.
-2. **Pin a checkpoint and tokenizer before training** — `bert-base-uncased`,
-   CodeBERT, or SafeNet's MLM pretraining on AST token sequences.
-3. **Get GPU access or accept a much smaller encoder.** The ~62.7 s BERT-base
-   forward makes the cache-only plan painful at 715 unique snippets and
-   unfreezing impossible; repairing the vendor pipeline is separate work.
-4. **Build a fresh, real, held-out set this pipeline never touched.** The
-   current test split is SafeNet `testdata`, inspected during construction and
-   partly mirrored by the synthetic rules. Under §7, a real post-2024 or
-   fix-commit hold-out is mandatory: no hold-out, no reportable number.
-5. **Re-validate the gates after any data change:** `make_splits.py --check`,
-   `check_train_leakage.py` (0/69, 0/97), `make_eval_full.py --check`. New
-   synthetic rows must go through compile, extraction, dedup and per-cell
-   labelling again.
-6. **Train the head only, test sealed**, then score the full test set once and
-   record result plus limitations — macro-F1, per-pattern recall, both-N FP
-   rate against a TF-IDF or constant baseline. Only afterwards consider
-   unfreezing BERT, with a recorded GPU/time budget; unfreezing invalidates the
-   embedding cache.
-
-If item 1 fails, stop at item 1. That is the current state of the line.
+1. **Build a fresh real query/candidate holdout** this pipeline never touched.
+  The current test split is SafeNet `testdata`, inspected during construction
+  and partly mirrored by synthetic rules. A fresh fix-commit/repository holdout
+  is mandatory for a publication claim.
+2. Independently judge whether each candidate is safe and applicable to its
+  query; retain rejected/ambiguous candidates and reasons for error analysis.
+  Compiler success is useful evidence but not proof of semantic equivalence.
+3. **Re-validate the gates after data changes:** `make_splits.py --check`,
+  `check_train_leakage.py`, and `make_eval_full.py --check`. New synthetic rows
+  must pass compilation, AST extraction, deduplication, and label checks.
+4. Compare safe-filtered TF-IDF, the pairwise LR, and then one architecture
+  change at a time (context-aware cross-encoder/reranker before graph models).
+  Report Recall@k, accepted-safe precision, unsafe/M/N recommendation rate,
+  risk–coverage, per-API support, and grouped uncertainty.
+5. Only after a fresh external test and stable baselines consider pinning a
+  pretrained encoder or GPU fine-tuning. Stop if candidate labels cannot be
+  independently supported or the new architecture fails to improve accepted
+  recommendations at comparable coverage.

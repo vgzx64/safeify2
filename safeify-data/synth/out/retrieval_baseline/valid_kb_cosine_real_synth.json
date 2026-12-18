@@ -1,0 +1,1123 @@
+{
+  "task": "SafeNet safe-code retrieval; exact (api, pattern_id) is a proxy relevance label",
+  "split": "valid",
+  "candidate_pool": "kb",
+  "method": "char_wb TF-IDF cosine, within-API ranking, safe/Y filter",
+  "n_candidates": 14,
+  "candidates_filtered_for_unsafe_syntax": 1,
+  "candidate_sources": {
+    "safenet_kb": 14
+  },
+  "candidate_apis": 5,
+  "selected_threshold_on_valid": 0.3588086618300947,
+  "valid_metrics_at_selected_threshold": {
+    "queries": 69,
+    "candidate_coverage": 17,
+    "candidate_coverage_rate": 0.2463768115942029,
+    "Y_queries_with_candidates": 9,
+    "M_or_N_queries_with_candidates": 8,
+    "recall_at_k_on_Y": {
+      "1": {
+        "hits": 3,
+        "n": 9,
+        "recall": 0.3333333333333333
+      },
+      "3": {
+        "hits": 5,
+        "n": 9,
+        "recall": 0.5555555555555556
+      },
+      "5": {
+        "hits": 5,
+        "n": 9,
+        "recall": 0.5555555555555556
+      }
+    },
+    "mrr_on_Y": 0.42592592592592593,
+    "threshold": 0.3588086618300947,
+    "coverage": 0.2318840579710145,
+    "accepted_precision": 0.1875,
+    "Y_recall": 0.06818181818181818,
+    "recommendation_rate_on_MN": 0.875
+  },
+  "split_metrics": {
+    "queries": 69,
+    "candidate_coverage": 17,
+    "candidate_coverage_rate": 0.2463768115942029,
+    "Y_queries_with_candidates": 9,
+    "M_or_N_queries_with_candidates": 8,
+    "recall_at_k_on_Y": {
+      "1": {
+        "hits": 3,
+        "n": 9,
+        "recall": 0.3333333333333333
+      },
+      "3": {
+        "hits": 5,
+        "n": 9,
+        "recall": 0.5555555555555556
+      },
+      "5": {
+        "hits": 5,
+        "n": 9,
+        "recall": 0.5555555555555556
+      }
+    },
+    "mrr_on_Y": 0.42592592592592593,
+    "threshold": 0.3588086618300947,
+    "coverage": 0.2318840579710145,
+    "accepted_precision": 0.1875,
+    "Y_recall": 0.06818181818181818,
+    "recommendation_rate_on_MN": 0.875
+  },
+  "limitations": [
+    "SafeNet pattern labels are not independent review of candidate correctness.",
+    "Synthetic candidates are generated from the same API/pattern taxonomy; this is a development baseline, not external generalization.",
+    "The test corpus was inspected during dataset construction; use a fresh real repository/fix-commit holdout for publication claims.",
+    "API family is taken from benchmark metadata, so this is API-conditioned retrieval, not end-to-end API identification."
+  ],
+  "predictions": [
+    {
+      "id": "Box::from_raw/1-3.rs",
+      "api": "Box::from_raw",
+      "pattern_id": 1,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "Box::from_raw/3-3.rs",
+      "api": "Box::from_raw",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "Box::from_raw/4-3.rs",
+      "api": "Box::from_raw",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "CStr::from_ptr/1-15.rs",
+      "api": "CStr::from_ptr",
+      "pattern_id": 1,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "CStr::from_ptr/3-4.rs",
+      "api": "CStr::from_ptr",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "CString::from_raw/1-4.rs",
+      "api": "CString::from_raw",
+      "pattern_id": 1,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CString::from_raw/6-modify-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.40084813792681795,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/CString::from_raw/6-modify-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "CString::from_raw/2-1.rs",
+      "api": "CString::from_raw",
+      "pattern_id": 2,
+      "verdict": "M",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CString::from_raw/6-modify-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.34024286823861444,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/CString::from_raw/6-modify-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "CString::from_raw/3-1.rs",
+      "api": "CString::from_raw",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CString::from_raw/6-modify-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.7747926987332375,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/CString::from_raw/6-modify-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "CString::from_raw/4-6.rs",
+      "api": "CString::from_raw",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "CString::from_raw/6-modify-safe",
+          "api": "CString::from_raw",
+          "pattern_id": 6,
+          "score": 0.4685599426518933,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/CString::from_raw/6-modify-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Rc::from_raw/1-4.rs",
+      "api": "Rc::from_raw",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Rc::from_raw/4-box2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.37272056957851085,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-box2rc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/4-String2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.3528420851818331,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-String2rc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/4-vec2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.24867491129948988,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-vec2rc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/5-coersion-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 5,
+          "score": 0.22656981956338038,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/5-coersion-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Rc::from_raw/2-1.rs",
+      "api": "Rc::from_raw",
+      "pattern_id": 2,
+      "verdict": "M",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Rc::from_raw/4-box2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.4526965758650635,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-box2rc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/4-String2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.372389114150309,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-String2rc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/4-vec2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.3013168336138958,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-vec2rc-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Rc::from_raw/5-coersion-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 5,
+          "score": 0.2696875477729439,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/5-coersion-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Rc::from_raw/4-3.rs",
+      "api": "Rc::from_raw",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Rc::from_raw/4-box2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.5603763215788113,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-box2rc-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Rc::from_raw/4-String2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.5338146752982511,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-String2rc-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Rc::from_raw/4-vec2rc-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 4,
+          "score": 0.41612804670734405,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/4-vec2rc-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Rc::from_raw/5-coersion-safe",
+          "api": "Rc::from_raw",
+          "pattern_id": 5,
+          "score": 0.35091285964886737,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Rc::from_raw/5-coersion-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/1-1.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 1,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/5-frommem-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 5,
+          "score": 0.5658108572500331,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/5-frommem-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-iteminc-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.36370398573481655,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/6-iteminc-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/2-4.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 2,
+      "verdict": "M",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/5-frommem-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 5,
+          "score": 0.4638920982102436,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/5-frommem-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-iteminc-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.22431503535048858,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/6-iteminc-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/3-8.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/5-frommem-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 5,
+          "score": 0.4833921742749879,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/5-frommem-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-iteminc-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.27003880917285894,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/6-iteminc-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/4-1.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/5-frommem-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 5,
+          "score": 0.43817721145526745,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/5-frommem-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "Vec::from_raw_parts/6-iteminc-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.24150356438641082,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/6-iteminc-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "Vec::from_raw_parts/5-3.rs",
+      "api": "Vec::from_raw_parts",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "Vec::from_raw_parts/5-frommem-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 5,
+          "score": 0.6701977159160428,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/5-frommem-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "Vec::from_raw_parts/6-iteminc-safe",
+          "api": "Vec::from_raw_parts",
+          "pattern_id": 6,
+          "score": 0.35776853541982817,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/Vec::from_raw_parts/6-iteminc-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "as_ref/1-3.rs",
+      "api": "as_ref",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "as_ref/2-4.rs",
+      "api": "as_ref",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "as_ref/3-2.rs",
+      "api": "as_ref",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "assume_init /1-1.rs",
+      "api": "assume_init",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "assume_init /1-14.rs",
+      "api": "assume_init",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "assume_init /3-1.rs",
+      "api": "assume_init",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "assume_init /4-2.rs",
+      "api": "assume_init",
+      "pattern_id": 4,
+      "verdict": "M",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::transmute/1-13.rs",
+      "api": "mem::transmute",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::transmute/3-vecstring-safe",
+          "api": "mem::transmute",
+          "pattern_id": 3,
+          "score": 0.44440594404200956,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/3-vecstring-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/3-vecoption-safe",
+          "api": "mem::transmute",
+          "pattern_id": 3,
+          "score": 0.4401786936353559,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/3-vecoption-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-void-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.43175302739657284,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/1-void-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::transmute/2-str2slice-safe",
+          "api": "mem::transmute",
+          "pattern_id": 2,
+          "score": 0.41821110857877547,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/2-str2slice-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-i32ptrusize-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.3866954366811439,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/1-i32ptrusize-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "mem::transmute/2-4.rs",
+      "api": "mem::transmute",
+      "pattern_id": 2,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::transmute/3-vecoption-safe",
+          "api": "mem::transmute",
+          "pattern_id": 3,
+          "score": 0.6022523927879729,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/3-vecoption-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/2-str2slice-safe",
+          "api": "mem::transmute",
+          "pattern_id": 2,
+          "score": 0.5455378635757546,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/2-str2slice-safe.rs",
+          "same_pattern": true
+        },
+        {
+          "id": "mem::transmute/1-i32ptrusize-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.4873024016331787,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/1-i32ptrusize-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/3-vecstring-safe",
+          "api": "mem::transmute",
+          "pattern_id": 3,
+          "score": 0.4082910400163064,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/3-vecstring-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/2-bytes2u32-safe",
+          "api": "mem::transmute",
+          "pattern_id": 2,
+          "score": 0.4062580877242807,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/2-bytes2u32-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "mem::transmute/6-3.rs",
+      "api": "mem::transmute",
+      "pattern_id": 6,
+      "verdict": "N",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::transmute/3-vecoption-safe",
+          "api": "mem::transmute",
+          "pattern_id": 3,
+          "score": 0.4480168686167034,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/3-vecoption-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/2-str2slice-safe",
+          "api": "mem::transmute",
+          "pattern_id": 2,
+          "score": 0.3741115110765749,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/2-str2slice-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/3-vecstring-safe",
+          "api": "mem::transmute",
+          "pattern_id": 3,
+          "score": 0.3693146375222193,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/3-vecstring-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-void-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.35426901195899935,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/1-void-safe.rs",
+          "same_pattern": false
+        },
+        {
+          "id": "mem::transmute/1-i32ptrusize-safe",
+          "api": "mem::transmute",
+          "pattern_id": 1,
+          "score": 0.34937340196740013,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::transmute/1-i32ptrusize-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "mem::transmute_copy/1-1.rs",
+      "api": "mem::transmute_copy",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::transmute_copy/2-1.rs",
+      "api": "mem::transmute_copy",
+      "pattern_id": 2,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::transmute_copy/4-4.rs",
+      "api": "mem::transmute_copy",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::transmute_copy/6-4.rs",
+      "api": "mem::transmute_copy",
+      "pattern_id": 6,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "mem::zeroed/1-3.rs",
+      "api": "mem::zeroed",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::zeroed/1-default-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.3588086618300947,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::zeroed/1-default-safe.rs",
+          "same_pattern": true
+        }
+      ]
+    },
+    {
+      "id": "mem::zeroed/2-4.rs",
+      "api": "mem::zeroed",
+      "pattern_id": 2,
+      "verdict": "Y",
+      "has_candidate": true,
+      "ranked": [
+        {
+          "id": "mem::zeroed/1-default-safe",
+          "api": "mem::zeroed",
+          "pattern_id": 1,
+          "score": 0.5194224609693289,
+          "sources": [
+            "safenet_kb"
+          ],
+          "code_path": "/home/user/Code/safeify2/vendors/SafeNet/knowledgebase/mem::zeroed/1-default-safe.rs",
+          "same_pattern": false
+        }
+      ]
+    },
+    {
+      "id": "offset_from/1-3.rs",
+      "api": "offset_from",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "offset_from/3-11.rs",
+      "api": "offset_from",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "offset_from/4-9.rs",
+      "api": "offset_from",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "offset_from/5-2.rs",
+      "api": "offset_from",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy/1-2(4-14).rs",
+      "api": "ptr::copy",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy/1-6(4-13).rs",
+      "api": "ptr::copy",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy/2-4.rs",
+      "api": "ptr::copy",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy/3-3.rs",
+      "api": "ptr::copy",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy/4-13.rs",
+      "api": "ptr::copy",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy/4-5.rs",
+      "api": "ptr::copy",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/1-2(4-3).rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/2-1.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/3-6.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/4-1.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/4-4.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::copy_nonoverlapping/5-2.rs",
+      "api": "ptr::copy_nonoverlapping",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::deref/1-5.rs",
+      "api": "ptr::deref",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::deref/2-5.rs",
+      "api": "ptr::deref",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::deref/3-5.rs",
+      "api": "ptr::deref",
+      "pattern_id": 3,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::deref/4-10.rs",
+      "api": "ptr::deref",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::read/1-4.rs",
+      "api": "ptr::read",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::read/2-6.rs",
+      "api": "ptr::read",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::read/4-5.rs",
+      "api": "ptr::read",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::read/5-1.rs",
+      "api": "ptr::read",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write/1-3.rs",
+      "api": "ptr::write",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write/2-2.rs",
+      "api": "ptr::write",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write/4-3.rs",
+      "api": "ptr::write",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write/5-4.rs",
+      "api": "ptr::write",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write_bytes/1-3.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 1,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write_bytes/2-2.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 2,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write_bytes/4-13.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write_bytes/4-8.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 4,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "ptr::write_bytes/5-3.rs",
+      "api": "ptr::write_bytes",
+      "pattern_id": 5,
+      "verdict": "Y",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "set_len/1-6.rs",
+      "api": "set_len",
+      "pattern_id": 1,
+      "verdict": "M",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "set_len/2-10.rs",
+      "api": "set_len",
+      "pattern_id": 2,
+      "verdict": "M",
+      "has_candidate": false,
+      "ranked": []
+    },
+    {
+      "id": "set_len/3-2.rs",
+      "api": "set_len",
+      "pattern_id": 3,
+      "verdict": "N",
+      "has_candidate": false,
+      "ranked": []
+    }
+  ]
+}

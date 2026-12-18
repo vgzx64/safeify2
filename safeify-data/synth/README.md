@@ -1,6 +1,6 @@
 # safeify-data/synth — deterministic synthetic dataset
 
-> **Status: data ready · Updated: 2026-11-18 · no model trained**
+> **Status: data ready; retrieval baseline added · Updated: 2026-12-18**
 >
 > Training data is leakage-gated against valid/test. The pair-model plan and
 > remaining blockers are in
@@ -27,7 +27,17 @@ python splits/make_eval.py --split valid  # selection pairs (valid only)
 python splits/make_eval.py --split test   # report-once pairs (test only)
 python splits/check_train_leakage.py      # all training CSVs must print OK
 python splits/eval_protocol.py            # audit: sizes, leakage, verdict coverage
+python splits/retrieval_baseline.py --split valid --pool kb+synth --model cosine
+python splits/retrieval_baseline.py --split valid --pool kb+synth --model pair-lr
 ```
+
+The retrieval baseline filters the gallery to safe/Y examples, ranks within the
+known API family, and saves validation results under `out/retrieval_baseline/`.
+It uses SafeNet `(api, pattern_id)` as a proxy relevance label, not independent
+evidence of semantic correctness. The sealed test cannot be scored unless
+`--score-test-once` is supplied; do not use that flag before freezing the model
+and threshold. See [the pair-model note](../../notes/pair-model.md) for results
+and limits.
 
 Requires: `rustc`, cargo-built `tools/extract_ast` (`cargo build --release`
 inside it), Python with `pandas` + `pyyaml` (repo venv).
